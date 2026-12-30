@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { BLOOD_LEVELS } from "./data";
 import type { AppState, Character } from "./types";
-import { fullName, isPure, plural, primarySpeciesId, raceShareList, speciesShares } from "./utils";
+import { fullName, isPure, plural, primarySpeciesId, racesForSpecies, speciesShares } from "./utils";
 
 type Tab = "info" | "mixtures" | "species";
 
@@ -88,20 +88,26 @@ function SpeciesDetails({
   const rules = state.pairRules.filter((rule) => rule.key.split("|").includes(species.id));
   const totalWeight = BLOOD_LEVELS.reduce((sum, blood) => sum + (Number(species.bloodFreq[blood]) || 0), 0) || 1;
   const bloodCount = (blood: string) => members.filter((character) => character.blood === blood).length;
-  const raceRows = species.races.map((race) => ({
+  const availableRaces = racesForSpecies(species.id, state.species, state.characters);
+  const raceRows = availableRaces.map((race) => ({
     race,
-    count: pure.filter((character) => character.comp[0]?.race === race).length,
+    // Считаем персонажа, если раса встречается в любом компоненте крови:
+    // у чистых представителей, химер или персонажей с примесью.
+    count: state.characters.filter((character) =>
+      character.comp.some((part) =>
+        part.speciesId === species.id && (part.race.trim() || species.single || species.name) === race && part.percent > 0,
+      ),
+    ).length,
+    // Без родителей генератор выбирает равновероятно одну из доступных рас.
+    chance: 100 / availableRaces.length,
   }));
-  const noRace = pure.filter((character) => !character.comp[0]?.race || !species.races.includes(character.comp[0].race)).length;
 
   return (
     <div className="mt-4 border-t border-[#666] pt-3 pb-5">
       <div className="mb-2 h-[3px] rounded-full" style={{ background: species.color }} />
       <div className="text-[21px] font-bold uppercase leading-none text-[#f2eeee]">{species.name}</div>
       <div className="mt-1 text-[11px] uppercase leading-snug text-[#c9c4c3]">
-        {species.races.length
-          ? raceShareList(species).map((r) => `${r.race} ${Math.round(r.percent)}%`).join(" | ")
-          : "Расы не заданы"}
+        {availableRaces.join(" | ")}
       </div>
 
       <div className="mt-4 text-[12px] font-bold uppercase">
@@ -113,14 +119,16 @@ function SpeciesDetails({
         {admix.length > 0 && <Expandable label="с примесью в других видах" list={admix} onJump={onJump} />}
       </div>
 
-      <div className="mt-3 space-y-0.5 text-[11px] uppercase leading-snug text-[#e4dfde]">
-        {raceRows.map(({ race, count }) => (
-          <div key={race}>
-            {count} · {race} <span className="text-[#aaa5a4]">({Math.round(raceShareList(species).find((r) => r.race === race)?.percent ?? 0)}% в виде)</span>
+      <div className="mt-3 text-[11px] font-bold uppercase text-[#c9c4c3]">Шанс родиться таким · случайная генерация</div>
+      <div className="mt-1 space-y-0.5 text-[11px] uppercase leading-snug text-[#e4dfde]">
+        {raceRows.map(({ race, count, chance }) => (
+          <div key={race} className="flex items-baseline justify-between gap-2">
+            <span className="min-w-0">{race} <span className="text-[#aaa5a4]">· {count} чел.</span></span>
+            <b className="shrink-0 text-[#e6c27a]">{chance.toFixed(1)}%</b>
           </div>
         ))}
-        {!species.races.length && <div>{noRace} · без расы (чистые)</div>}
-        <div>{chim.length} · химер</div>
+        {!raceRows.length && <div className="text-[#aaa5a4]">Для вида не удалось определить ни одной расы.</div>}
+        <div className="text-[#aaa5a4]">{chim.length} · химер</div>
       </div>
 
       <div className="mt-5 text-[14px] font-bold uppercase">Для статистики</div>
@@ -144,10 +152,6 @@ function SpeciesDetails({
         </div>
         <div>Токсичность: {species.toxicity}/10 (±{species.toxicityRandom})</div>
         <div>Запах: {species.scents.join(" / ") || "—"}</div>
-        <div>
-          Интенсивность: {species.scentIntensity ?? 3}/5 (±{species.scentIntensityRandom ?? 1}) · стойкость: {species.scentPersistence ?? 3}/5 (±{species.scentPersistenceRandom ?? 1})
-        </div>
-        <div>Характер: {species.scentTraits?.length ? species.scentTraits.join(", ") : "—"}</div>
         <div className="text-[#aaa5a4]">
           Смешение цветов: {species.colorBlendChance}% · смешение рас: {species.raceMixChance}%
         </div>

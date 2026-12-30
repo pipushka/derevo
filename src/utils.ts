@@ -83,9 +83,7 @@ export function colorAtBloodRange(range: BloodColorRange, position: number): str
   const ah = a.s < 0.015 ? b.h : a.h;
   const bh = b.s < 0.015 ? ah : b.h;
   const forward = (bh - ah + 360) % 360;
-  let delta = range.direction === "backward" ? (forward === 0 ? 0 : forward - 360) : forward;
-  // «Полный оборот» растягивает диапазон ещё на весь цветовой круг (360°) в выбранную сторону.
-  if (range.fullTurn) delta += range.direction === "backward" ? -360 : 360;
+  const delta = range.direction === "backward" ? (forward === 0 ? 0 : forward - 360) : forward;
   return hslToHex({
     h: ah + delta * t,
     s: a.s + (b.s - a.s) * t,
@@ -114,73 +112,15 @@ function legacyBloodColorForLevel(species: Species, blood: string): string {
   });
 }
 
-export type BloodZone = { from: number; to: number };
-
-/** Зоны по умолчанию: «−» занимает первую половину спектра, «+» — вторую. */
-export const DEFAULT_MINUS_ZONE: BloodZone = { from: 0, to: 50 };
-export const DEFAULT_PLUS_ZONE: BloodZone = { from: 50, to: 100 };
-
-const zoneNum = (v: unknown, fallback: number) => (Number.isFinite(Number(v)) && v !== null && v !== "" ? clamp(Number(v), 0, 100) : fallback);
-
-/** Допустимый участок спектра для знака «−» или «+» внутри заданной градации. */
-export function bloodZone(range: BloodColorRange, sign: "minus" | "plus"): BloodZone {
-  const def = sign === "minus" ? DEFAULT_MINUS_ZONE : DEFAULT_PLUS_ZONE;
-  const a = zoneNum(sign === "minus" ? range.minusFrom : range.plusFrom, def.from);
-  const b = zoneNum(sign === "minus" ? range.minusTo : range.plusTo, def.to);
-  return { from: Math.min(a, b), to: Math.max(a, b) };
-}
-
-export function bloodZoneForLevel(species: Species, blood: string): { range: BloodColorRange; zone: BloodZone } | null {
+export function bloodColorForLevel(species: Species, blood: string): string {
   const group = blood.replace(/[+-]$/, "") as "R" | "RE" | "E";
   const range = species.bloodRanges?.[group];
-  if (!range) return null;
-  return { range, zone: bloodZone(range, blood.endsWith("+") ? "plus" : "minus") };
-}
-
-/** Базовый (центральный) цвет допустимой зоны градации. */
-export function bloodColorForLevel(species: Species, blood: string): string {
-  const found = bloodZoneForLevel(species, blood);
-  if (found) return colorAtBloodRange(found.range, (found.zone.from + found.zone.to) / 2);
+  if (range) {
+    const position = blood.endsWith("+") ? range.plusPosition : range.minusPosition;
+    return colorAtBloodRange(range, position);
+  }
   // Совместимость со старыми сохранениями: до настройки нового спектра цвета остаются прежними.
   return legacyBloodColorForLevel(species, blood);
-}
-
-/** Случайный цвет строго внутри допустимой зоны градации (для генерации потомков). */
-export function randomBloodColor(species: Species, blood: string): string {
-  const found = bloodZoneForLevel(species, blood);
-  if (!found) return legacyBloodColorForLevel(species, blood);
-  const { zone, range } = found;
-  return colorAtBloodRange(range, zone.from + Math.random() * (zone.to - zone.from));
-}
-
-/** Ряд оттенков, равномерно взятых по допустимой зоне градации. */
-export function bloodZoneTones(species: Species, blood: string, count = 11): string[] {
-  const found = bloodZoneForLevel(species, blood);
-  if (!found) return spectrumTones(legacyBloodColorForLevel(species, blood));
-  const { zone, range } = found;
-  return Array.from({ length: count }, (_, i) => colorAtBloodRange(range, zone.from + ((zone.to - zone.from) * i) / Math.max(1, count - 1)));
-}
-
-/**
- * Если цвет выходит за допустимую зону градации — возвращает ближайший допустимый оттенок
- * (чуть заглубляясь в зону), иначе оставляет цвет как есть.
- */
-export function snapToBloodZone(species: Species, blood: string, hex: string): string {
-  const found = bloodZoneForLevel(species, blood);
-  if (!found) return hex;
-  const { zone, range } = found;
-  const src = toRgb(hex);
-  let best = 0, bestDist = Infinity;
-  for (let i = 0; i <= 200; i++) {
-    const rgb = toRgb(colorAtBloodRange(range, i / 2));
-    const dist = rgb.reduce((n, v, k) => n + (v - src[k]) ** 2, 0);
-    if (dist < bestDist) { bestDist = dist; best = i / 2; }
-  }
-  if (best >= zone.from - 0.01 && best <= zone.to + 0.01) return hex;
-  const width = zone.to - zone.from;
-  const inward = Math.random() * Math.min(width, 100) * 0.15;
-  const pos = best < zone.from ? zone.from + inward : zone.to - inward;
-  return colorAtBloodRange(range, pos);
 }
 
 export function textOn(hex: string) {
@@ -235,6 +175,27 @@ export function speciesShares(comp: Component[]) {
 }
 export const primarySpeciesId = (c: { comp: Component[] }) => speciesShares(c.comp)[0]?.speciesId || "";
 export const isPure = (c: { comp: Component[] }) => c.comp.length <= 1;
+
+/**
+ * Единый список рас вида.
+ * Включает и значения из справочника, и расы, уже записанные у персонажей
+ * (в том числе у химер и примесей). Это не даёт старым/смешанным записям
+ * исчезать из статистики и случайной генерации.
+ */
+export function racesForSpecies(speciesId: string, species: Species[], characters: Pick<Character, "comp">[] = []): string[] {
+  const speciesItem = species.find((item) => item.id === speciesId);
+  if (!speciesItem) return [];
+  const configured = speciesItem.races || [];
+  const recorded = characters.flatMap((character) =>
+    character.comp
+      .filter((part) => part.speciesId === speciesId && typeof part.race === "string")
+      .map((part) => part.race.trim() || speciesItem.single),
+  );
+  const races = Array.from(new Set([...configured, ...recorded].map((race) => race.trim()).filter(Boolean)));
+  // Если у вида не заведены отдельные подрасы, сам вид выступает базовой расой.
+  // Благодаря этому у каждого вида есть вариант в таблице вероятностей и рандоме.
+  return races.length ? races : [speciesItem.single || speciesItem.name];
+}
 
 /**
  * Мистранцы могут иметь трёх биологических родителей.
@@ -348,51 +309,9 @@ export function fullName(c: Character) {
   return `${c.name}${c.surname ? " " + c.surname : ""}`;
 }
 
-/* ---------- расы: проценты внутри вида ---------- */
-/** Нормализованные до 100% доли рас вида. Расы без заданной доли получают равную долю. */
-export function raceShareList(sp: Pick<Species, "races" | "raceShares">): { race: string; percent: number }[] {
-  const races = sp.races || [];
-  if (!races.length) return [];
-  const given = races.filter((r) => Number.isFinite(Number(sp.raceShares?.[r])));
-  const fallback = given.length ? given.reduce((n, r) => n + Number(sp.raceShares![r]), 0) / given.length : 100 / races.length;
-  const raw = races.map((race) => ({ race, w: Math.max(0, Number.isFinite(Number(sp.raceShares?.[race])) ? Number(sp.raceShares![race]) : fallback) }));
-  const total = raw.reduce((n, r) => n + r.w, 0);
-  if (total <= 0) return raw.map((r) => ({ race: r.race, percent: 100 / races.length }));
-  return raw.map((r) => ({ race: r.race, percent: (r.w / total) * 100 }));
-}
-
-/** Случайная раса с учётом процентов. */
-export function pickRaceWeighted(sp: Pick<Species, "races" | "raceShares">): string {
-  const list = raceShareList(sp);
-  if (!list.length) return "";
-  let r = Math.random() * 100;
-  for (const item of list) {
-    r -= item.percent;
-    if (r <= 0) return item.race;
-  }
-  return list[list.length - 1].race;
-}
-
-/** Целые проценты с суммой ровно 100 для сохранения. */
-export function integerRaceShares(sp: Pick<Species, "races" | "raceShares">): Record<string, number> {
-  const list = raceShareList(sp);
-  const ints = list.map((x) => Math.floor(x.percent));
-  let rest = 100 - ints.reduce((n, v) => n + v, 0);
-  const order = list.map((x, i) => ({ i, f: x.percent - Math.floor(x.percent) })).sort((a, b) => b.f - a.f);
-  for (let k = 0; list.length && rest > 0; k = (k + 1) % order.length, rest--) ints[order[k].i]++;
-  return Object.fromEntries(list.map((x, i) => [x.race, ints[i]]));
-}
-
-/* ---------- запах ---------- */
-export const SCENT_SCALE_MAX = 5;
-export const clampScent = (n: unknown, fallback = 3) => clamp(Math.round(Number.isFinite(Number(n)) && n !== null && n !== "" ? Number(n) : fallback), 1, SCENT_SCALE_MAX);
-
 export function sanitizeState(s: AppState): AppState {
   const ids = new Set(s.characters.map((c) => c.id));
   s.characters.forEach((c) => {
-    c.scentIntensity = clampScent(c.scentIntensity);
-    c.scentPersistence = clampScent(c.scentPersistence);
-    c.scentTraits = Array.isArray(c.scentTraits) ? Array.from(new Set(c.scentTraits.filter((t) => typeof t === "string" && t.trim()))) : [];
     c.parents = Array.from(new Set((c.parents || []).filter((p) => ids.has(p) && p !== c.id)))
       .slice(0, maxParentsFor(c, s.species));
     c.partners = (c.partners || []).filter((p) => ids.has(p) && p !== c.id);
