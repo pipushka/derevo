@@ -1,3 +1,4 @@
+import { describeColorMix } from "./colorMix";
 import { useMemo, useState } from "react";
 import { BLOOD_LEVELS } from "./data";
 import type { AppState, Character } from "./types";
@@ -151,6 +152,7 @@ function SpeciesDetails({
         <div className="text-[#aaa5a4]">
           Смешение цветов: {species.colorBlendChance}% · смешение рас: {species.raceMixChance}%
         </div>
+        {describeColorMix(species.colorMix) && <div className="text-[#e6c27a]">Цвет смесей: {describeColorMix(species.colorMix)}</div>}
       </div>
 
       <div className="mt-5 text-[14px] font-bold uppercase">Факты крови</div>
@@ -282,6 +284,7 @@ function MixturesTab({ props }: { props: Props }) {
                 <span className="mt-0.5 block text-[10px] uppercase leading-snug text-[#c4bfbe]">
                   Здоровых: {rule.healthyChance}% · Химера: {rule.chimeraAllowed ? `${rule.chimeraChance}%` : "запрещена"} · Дебафф: {rule.debuffChance}%
                 </span>
+                {describeColorMix(rule.colorMix) && <span className="mt-0.5 block text-[10px] uppercase leading-snug text-[#e6c27a]">Цвет смеси: {describeColorMix(rule.colorMix)}</span>}
                 {rule.facts.length > 0 && <span className="mt-0.5 block text-[9px] uppercase text-[#aaa5a4]">Фактов связи: {rule.facts.length}</span>}
               </button>
               <button className="btn btn-sm" onClick={() => onOpenPairs(a, b)}>Изменить</button>

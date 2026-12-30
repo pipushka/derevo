@@ -1,9 +1,11 @@
 import { useRef, useState } from "react";
 import { BLOOD_LEVELS, SCENT_TRAITS, equalRaceShares, makeSpecies } from "./data";
 import { getPairRule } from "./genetics";
+import { describeColorMix } from "./colorMix";
 import type { AppState, BloodColorRange, BloodGrade, Fact, PairRule, Sentiment, Species } from "./types";
 import { bloodColorForLevel, bloodRangeGradient, bloodZone, clamp, colorAtBloodRange, integerRaceShares, normColor, pairKey, raceShareList, uid } from "./utils";
 import { Field, Modal, NumberInput, Section, TraitChips } from "./ui";
+import { ColorMixEditor } from "./ColorMixEditor";
 
 function FactRows({ facts, onChange, hint }: { facts: Fact[]; onChange: (f: Fact[]) => void; hint: string }) {
   const upd = (i: number, p: Partial<Fact>) => onChange(facts.map((f, k) => (k === i ? { ...f, ...p } : f)));
@@ -470,6 +472,13 @@ export function SpeciesDialog({
         <Field label={`Шанс смешения рас внутри вида: ${s.raceMixChance}%`}>
           <input className="inp !p-0" type="range" min={0} max={100} value={s.raceMixChance} onChange={(e) => set({ raceMixChance: Number(e.target.value) })} />
         </Field>
+        <ColorMixEditor
+          variant="species"
+          value={s.colorMix}
+          onChange={(colorMix) => set({ colorMix })}
+          sampleColors={[s.bloodColor, "#4f7fe0"]}
+        />
+        <Section>Запах</Section>
         <Field label="Варианты запаха (с новой строки)">
           <textarea
             className="inp"
@@ -573,6 +582,12 @@ export function PairDialog({
         <Field label="Шанс химеры, %">
           <NumberInput value={rule.chimeraChance} onChange={(n) => set({ chimeraChance: n })} />
         </Field>
+        <ColorMixEditor
+          variant="pair"
+          value={rule.colorMix}
+          onChange={(colorMix) => set({ colorMix })}
+          sampleColors={[sp.find((x) => x.id === a)?.bloodColor || "#ff6f69", sp.find((x) => x.id === b)?.bloodColor || "#4f7fe0"]}
+        />
         <Section>Факты этой связи (приколы смешения)</Section>
         <FactRows
           facts={rule.facts}
@@ -600,6 +615,7 @@ export function PairDialog({
                   <b>{name(x)}</b> × <b>{name(y)}</b>
                   <span className="ml-2 text-[11px] text-[#a9a5a4]">
                     здоровых {r.healthyChance}% · химера {r.chimeraAllowed ? r.chimeraChance + "%" : "запрещена"} · дебафф {r.debuffChance}%
+                    {describeColorMix(r.colorMix) && ` · цвет: ${describeColorMix(r.colorMix)}`}
                   </span>
                 </button>
                 <button className="btn btn-sm btn-danger" onClick={() => onDelete(r.key)}>

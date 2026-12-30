@@ -1,5 +1,6 @@
 import type { AppState, Character, Species } from "./types";
 import { OLD_STORAGE_KEY, STORAGE_KEY, initialState, makeSpecies } from "./data";
+import { normalizeColorMix } from "./colorMix";
 import { clamp, integerRaceShares, normColor, sanitizeState } from "./utils";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -49,6 +50,7 @@ function fixSpecies(raw: any[]): Species[] {
       scentTraits: Array.isArray(r.scentTraits) ? r.scentTraits.filter((t: unknown) => typeof t === "string") : d.scentTraits,
       scents: Array.isArray(r.scents) && r.scents.length ? r.scents : d.scents,
       facts: Array.isArray(r.facts) ? r.facts : [],
+      colorMix: r.colorMix ? normalizeColorMix(r.colorMix) : undefined,
     } as Species;
   });
 }
@@ -126,7 +128,9 @@ export function parseState(v: any): AppState | null {
     return sanitizeState({
       version: 2,
       species: fixSpecies(v.species),
-      pairRules: Array.isArray(v.pairRules) ? v.pairRules : [],
+      pairRules: Array.isArray(v.pairRules)
+        ? v.pairRules.map((r: any) => ({ ...r, colorMix: r?.colorMix ? normalizeColorMix(r.colorMix) : undefined }))
+        : [],
       characters: v.characters,
       nextId: Number(v.nextId) || v.characters.length + 1,
     });

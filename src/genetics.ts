@@ -1,5 +1,6 @@
 import type { AppState, CharDraft, CharFact, Character, Component, PairRule, Species } from "./types";
 import { BLOOD_LEVELS, DEFAULT_PAIR, SCENT_TRAITS } from "./data";
+import { adjustColor, describeColorMix, finishColorMix, mixColorsByRule, resolveColorMix } from "./colorMix";
 import {
   blend,
   chance,
@@ -182,6 +183,8 @@ export function rollCharacter(state: AppState, input: RollInput): RollResult {
   let color: string, color2: string, gradient = false;
   const eff = (p: Character) => (p.gradient ? blend(p.color, p.color2, 0.5) : p.color);
   const hasZones = !!ms.bloodRanges?.[blood.replace(/[+-]$/, "") as "R" | "RE" | "E"];
+  const colorRule = resolveColorMix(state, parents, comp);
+  const ruleOwnsColor = !!colorRule && colorRule.rule.mode !== "default";
   const gradeColor = hasZones ? randomBloodColor(ms, blood) : bloodColorForLevel(ms, blood);
   if (!parents.length) {
     color = hasZones ? gradeColor : jitterColor(gradeColor, 12);
@@ -191,6 +194,9 @@ export function rollCharacter(state: AppState, input: RollInput): RollResult {
     color = jitterColor(A.color, 8);
     color2 = jitterColor(A.color2 || A.color, 8);
     gradient = A.gradient;
+  } else if (colorRule && colorRule.rule.mode !== "default") {
+    // Настроенное правило смешения цветов (вид или сочетание видов) полностью заменяет шансы вида.
+    ({ color, color2, gradient } = mixColorsByRule(parents, colorRule.rule, wA, anyVisc));
   } else if (parents.length === 2) {
     const dom = wA >= 0.5 ? A : B;
     if (chance(pg)) {
@@ -228,14 +234,25 @@ export function rollCharacter(state: AppState, input: RollInput): RollResult {
   // Градация насыщенности задаёт допустимый участок спектра: если унаследованный цвет
   // выходит за его пределы, он сдвигается к ближайшей допустимой границе.
   // Для старых видов без настроенных спектров сохраняется прежнее мягкое смешивание.
+  if (colorRule && parents.length > 1 && colorRule.rule.mode === "default" && colorRule.rule.hueShift) {
+    color = adjustColor(color, colorRule.rule, { hue: true, tone: false });
+    color2 = adjustColor(color2, colorRule.rule, { hue: true, tone: false });
+  }
   if (parents.length) {
     if (hasZones) {
       color = snapToBloodZone(ms, blood, color);
       color2 = gradient ? snapToBloodZone(ms, blood, color2 || color) : color;
-    } else {
+    } else if (!ruleOwnsColor) {
       color = jitterColor(blend(color, gradeColor, 0.22), 5);
       color2 = gradient ? jitterColor(blend(color2 || color, gradeColor, 0.16), 5) : color;
     }
+  }
+
+  // Тональная коррекция (затемнение / осветление / насыщенность) идёт после привязки к зоне крови,
+  // чтобы зона не «съедала» результат.
+  if (colorRule && parents.length > 1) {
+    ({ color, color2 } = finishColorMix({ color, color2, gradient }, colorRule.rule));
+    notes.push(`Цвет смешан по правилу: ${colorRule.source} (${describeColorMix(colorRule.rule)})`);
   }
 
   /* запах */

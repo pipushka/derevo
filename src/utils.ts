@@ -45,7 +45,7 @@ export function spectrumTones(hex: string): string[] {
 
 type HslColor = { h: number; s: number; l: number };
 
-function hexToHsl(hex: string): HslColor {
+export function hexToHsl(hex: string): HslColor {
   const [r, g, b] = toRgb(hex).map((v) => v / 255);
   const max = Math.max(r, g, b), min = Math.min(r, g, b);
   const delta = max - min;
@@ -61,7 +61,7 @@ function hexToHsl(hex: string): HslColor {
   return { h: (h + 360) % 360, s: saturation, l };
 }
 
-function hslToHex({ h, s, l }: HslColor): string {
+export function hslToHex({ h, s, l }: HslColor): string {
   const hue = ((h % 360) + 360) % 360;
   const c = (1 - Math.abs(2 * l - 1)) * s;
   const x = c * (1 - Math.abs(((hue / 60) % 2) - 1));

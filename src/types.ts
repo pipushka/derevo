@@ -24,6 +24,33 @@ export interface BloodColorRange {
   plusTo: number;
 }
 
+/** Как именно смешивается цвет крови у потомка-смеси. */
+export type ColorMixMode = "default" | "blend" | "gradient" | "dominant";
+/** Тональная коррекция итогового цвета смеси. */
+export type ColorMixTone = "none" | "darken" | "lighten";
+/** Пропорция родительских цветов при смешении. */
+export type ColorMixWeight = "random" | "equal" | "strong";
+/** К каким потомкам применяется правило. */
+export type ColorMixScope = "mix" | "all";
+/** Порядок цветов в градиенте. */
+export type ColorMixGradientOrder = "dominant" | "random";
+
+/** Правило смешения цветов — задаётся на уровне вида или конкретного сочетания видов. */
+export interface ColorMixRule {
+  enabled: boolean;
+  /** default — прежняя логика шансов; blend — всегда сплошной смешанный цвет; gradient — только градиент; dominant — цвет доминирующего родителя. */
+  mode: ColorMixMode;
+  tone: ColorMixTone;
+  toneStrength: number; // 0..100 — сила затемнения / осветления
+  weight: ColorMixWeight;
+  gradientOrder: ColorMixGradientOrder;
+  saturationShift: number; // -60..60, пункты насыщенности
+  hueShift: number; // -90..90, градусы по цветовому кругу
+  jitter: number; // 0..30, случайный разброс цвета
+  scope: ColorMixScope; // mix — только если потомок реально смесь (в составе 2+ частей); all — любой потомок двух и более родителей
+  priority: number; // 0..10 — побеждает при конфликте правил разных видов
+}
+
 export interface Species {
   id: string;
   name: string; // во множественном числе — для списка
@@ -50,6 +77,7 @@ export interface Species {
   scentTraits?: string[]; // возможные характеры запаха вида
   colorBlendChance: number; // шанс смешать цвета родителей, %
   raceMixChance: number; // шанс смешения рас внутри вида, %
+  colorMix?: ColorMixRule; // правило смешения цветов для всех смесей с участием этого вида
   facts: Fact[];
 }
 
@@ -60,6 +88,7 @@ export interface PairRule {
   chimeraAllowed: boolean;
   debuffChance: number;
   facts: Fact[];
+  colorMix?: ColorMixRule; // особое правило смешения цветов именно для этой пары видов (приоритетнее правил видов)
 }
 
 export interface Component {

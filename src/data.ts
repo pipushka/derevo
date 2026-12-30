@@ -1,4 +1,4 @@
-import type { AppState, Species } from "./types";
+import type { AppState, ColorMixRule, Species } from "./types";
 
 export const STORAGE_KEY = "blood-archive-v2";
 export const OLD_STORAGE_KEY = "blood-archive-v1";
@@ -18,6 +18,20 @@ const PRESETS: { name: string; single: string; races: string[] }[] = [
   { name: "Крали", single: "Крали", races: [] },
   { name: "Врао", single: "Врао", races: [] },
 ];
+
+export const COLOR_MIX_DEFAULT: ColorMixRule = {
+  enabled: false,
+  mode: "default",
+  tone: "none",
+  toneStrength: 30,
+  weight: "random",
+  gradientOrder: "dominant",
+  saturationShift: 0,
+  hueShift: 0,
+  jitter: 8,
+  scope: "mix",
+  priority: 5,
+};
 
 export function defaultFacts() {
   return [];
