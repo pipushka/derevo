@@ -103,15 +103,13 @@ export function birthChance(state: AppState, c: Character): BirthChance {
         detail: same ? "Единственный родитель передаёт состав целиком." : "При одном родителе состав обычно повторяется — такой исход не предусмотрен.",
       });
     } else {
-      // Основатель: раса выбирается по долям внутри вида.
-      // В список включены расы из справочника и из составов всех персонажей,
-      // поэтому ранее записанные смешанные расы не выпадают из расчёта.
+      // основатель: раса выбирается по долям внутри вида
       const parts = c.comp.filter((x) => x.percent > 0);
       let p = 1;
       const names: string[] = [];
       parts.forEach((part) => {
         const s = sp(part.speciesId);
-        const list = s ? raceShareList(s, state.characters) : [];
+        const list = s ? raceShareList(s) : [];
         const entry = list.find((x) => x.race === part.race);
         const share = entry ? entry.percent / 100 : 1;
         p *= share;
@@ -163,7 +161,7 @@ export function birthChance(state: AppState, c: Character): BirthChance {
     }
     add({ key: "comp", label: parents.length > 2 ? "Состав крови (3 родителя)" : "Состав крови", value, p, detail });
 
-    // Совместимость.
+    // совместимость
     if (pairRules.length) {
       const h = pairRules.reduce((n, x) => n * clamp(x.rule.healthyChance, 0, 100) / 100, 1);
       const weak = c.condition !== "Здоров";

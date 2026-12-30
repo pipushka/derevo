@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { BLOOD_LEVELS } from "./data";
+import { BLOOD_LEVELS, SCENT_TRAITS } from "./data";
 import type { AppState, CharDraft, Component, Sentiment, SocialRelationType } from "./types";
-import { bloodColorForLevel, descendantsOf, fullName, maxParentsFor, normColor, plateBackground, primarySpeciesId, racesForSpecies, spectrumTones, textOn, uid } from "./utils";
-import { Field, NumberInput, Section } from "./ui";
+import { bloodColorForLevel, bloodZoneForLevel, bloodZoneTones, descendantsOf, fullName, maxParentsFor, normColor, plateBackground, primarySpeciesId, textOn, uid } from "./utils";
+import { Field, NumberInput, Section, TraitChips } from "./ui";
 
 type Set = (patch: Partial<CharDraft>) => void;
 
@@ -239,17 +239,7 @@ export function StatsFields({ d, set, state }: { d: CharDraft; set: Set; state: 
           const sp = state.species.find((s) => s.id === c.speciesId);
           return (
             <div key={i} className="mb-2 grid grid-cols-[1fr_1fr_70px_auto] items-center gap-2">
-              <select
-                className="inp"
-                value={c.speciesId}
-                onChange={(e) => {
-                  const nextSpecies = state.species.find((item) => item.id === e.target.value);
-                  setComp(i, {
-                    speciesId: e.target.value,
-                    race: nextSpecies ? (racesForSpecies(nextSpecies.id, state.species, state.characters)[0] || nextSpecies.single || "") : "",
-                  });
-                }}
-              >
+              <select className="inp" value={c.speciesId} onChange={(e) => setComp(i, { speciesId: e.target.value, race: "" })}>
                 {state.species.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.name}
@@ -258,7 +248,7 @@ export function StatsFields({ d, set, state }: { d: CharDraft; set: Set; state: 
               </select>
               <select className="inp" value={c.race} onChange={(e) => setComp(i, { race: e.target.value })}>
                 <option value="">— без расы —</option>
-                {(sp ? racesForSpecies(sp.id, state.species, state.characters) : []).map((r) => (
+                {(sp?.races || []).map((r) => (
                   <option key={r}>{r}</option>
                 ))}
               </select>
@@ -272,10 +262,7 @@ export function StatsFields({ d, set, state }: { d: CharDraft; set: Set; state: 
         <div className="flex items-center justify-between">
           <button
             className="btn btn-sm"
-            onClick={() => {
-              const firstSpecies = state.species[0];
-              set({ comp: [...d.comp, { speciesId: firstSpecies.id, race: racesForSpecies(firstSpecies.id, state.species, state.characters)[0] || firstSpecies.single || "", percent: 10 }] });
-            }}
+            onClick={() => set({ comp: [...d.comp, { speciesId: state.species[0].id, race: "", percent: 10 }] })}
           >
             ＋ Добавить компонент (химера)
           </button>
@@ -296,9 +283,9 @@ export function StatsFields({ d, set, state }: { d: CharDraft; set: Set; state: 
       <Field label="Основной цвет">
         <input className="inp" type="color" value={normColor(d.color)} onChange={(e) => set({ color: e.target.value })} />
       </Field>
-      <Field label={`Спектр градации ${d.blood} · выбрать оттенок`}>
+      <Field label={`Допустимые цвета ${d.blood}${(() => { const z = bloodZoneForLevel(mainSp, d.blood)?.zone; return z ? ` · ${z.from}–${z.to}% спектра` : ""; })()} · выбрать оттенок`}>
         <div className="flex flex-wrap gap-1.5">
-          {spectrumTones(bloodColorForLevel(mainSp, d.blood)).map((tone) => (
+          {bloodZoneTones(mainSp, d.blood).map((tone) => (
             <button key={tone} type="button" className="h-6 w-6 border border-white/40" title={tone} style={{ background: tone, outline: d.color.toLowerCase() === tone.toLowerCase() ? "2px solid white" : "none", outlineOffset: 1 }} onClick={() => set({ color: tone, color2: d.gradient ? d.color2 : tone })} />
           ))}
         </div>
@@ -321,13 +308,22 @@ export function StatsFields({ d, set, state }: { d: CharDraft; set: Set; state: 
       <Field label={`Токсичность: ${d.toxicity}/10`}>
         <input className="inp !p-0" type="range" min={0} max={10} value={d.toxicity} onChange={(e) => set({ toxicity: Number(e.target.value) })} />
       </Field>
-      <Field label="Запах" className="sm:col-span-2">
+      <Field label="Запах (описание)" className="sm:col-span-2">
         <input className="inp" list="scent-list" value={d.scent} onChange={(e) => set({ scent: e.target.value })} />
         <datalist id="scent-list">
           {mainSp.scents.map((s) => (
             <option key={s} value={s} />
           ))}
         </datalist>
+      </Field>
+      <Field label={`Интенсивность запаха: ${d.scentIntensity ?? 3}/5`}>
+        <input className="inp !p-0" type="range" min={1} max={5} value={d.scentIntensity ?? 3} onChange={(e) => set({ scentIntensity: Number(e.target.value) })} />
+      </Field>
+      <Field label={`Стойкость запаха: ${d.scentPersistence ?? 3}/5`}>
+        <input className="inp !p-0" type="range" min={1} max={5} value={d.scentPersistence ?? 3} onChange={(e) => set({ scentPersistence: Number(e.target.value) })} />
+      </Field>
+      <Field label="Характер запаха" className="sm:col-span-2">
+        <TraitChips options={SCENT_TRAITS} value={d.scentTraits ?? []} onChange={(scentTraits) => set({ scentTraits })} />
       </Field>
 
       <Section>Факты крови</Section>
@@ -390,7 +386,7 @@ export function emptyDraft(state: AppState, speciesId?: string): CharDraft {
   return {
     name: "",
     surname: "",
-    comp: [{ speciesId: sp.id, race: racesForSpecies(sp.id, state.species, state.characters)[0] || sp.single || "", percent: 100 }],
+    comp: [{ speciesId: sp.id, race: sp.races[0] || "", percent: 100 }],
     blood: "RE+",
     color: bloodColorForLevel(sp, "RE+"),
     color2: bloodColorForLevel(sp, "RE+"),
@@ -398,6 +394,9 @@ export function emptyDraft(state: AppState, speciesId?: string): CharDraft {
     viscosity: sp.viscosity,
     toxicity: sp.toxicity,
     scent: sp.scents[0] || "",
+    scentIntensity: sp.scentIntensity ?? 3,
+    scentPersistence: sp.scentPersistence ?? 3,
+    scentTraits: (sp.scentTraits ?? []).slice(0, 1),
     facts: [],
     condition: "Здоров",
     parents: [],

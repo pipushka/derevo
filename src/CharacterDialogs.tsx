@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { BLOOD_LEVELS } from "./data";
 import { rollCharacter } from "./genetics";
 import type { AppState, CharDraft, Character } from "./types";
-import { compText, maxParentsFor, normalizeComp, primarySpeciesId, racesForSpecies, speciesLabel } from "./utils";
+import { compText, maxParentsFor, normalizeComp, primarySpeciesId, speciesLabel } from "./utils";
 import { GenerationPlacementField, IdentityFields, NotesField, PlatePreview, RelationFields, StatsFields, emptyDraft } from "./CharacterForm";
 import { computeLayout } from "./layout";
 import { Field, Modal, Section } from "./ui";
@@ -54,7 +54,7 @@ export function CreateDialog({
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [parentKey, base.speciesId, base.race, base.blood, seed, state.species, state.pairRules],
   );
-  const availableRaces = racesForSpecies(base.speciesId, state.species, state.characters);
+  const speciesObj = state.species.find((s) => s.id === base.speciesId) || state.species[0];
   const currentLayout = useMemo(() => computeLayout(state.characters, state.species), [state.characters, state.species]);
   // При ручном размещении нового потомка предлагаем следующую строку после
   // самого нижнего из выбранных родителей. Пользователь по-прежнему может
@@ -145,7 +145,7 @@ export function CreateDialog({
               <Field label="Раса">
                 <select className="inp" value={base.race} onChange={(e) => setBase({ ...base, race: e.target.value })}>
                   <option value="__any__">Случайная</option>
-                  {availableRaces.map((r) => (
+                  {speciesObj.races.map((r) => (
                     <option key={r}>{r}</option>
                   ))}
                 </select>
@@ -176,6 +176,9 @@ export function CreateDialog({
               <span>Вязкость: {rolled.viscosity}/10</span>
               <span>Токсичность: {rolled.toxicity}/10</span>
               <span>Запах: {rolled.scent || "—"}</span>
+              <span>Интенсивность: {rolled.scentIntensity}/5</span>
+              <span>Стойкость: {rolled.scentPersistence}/5</span>
+              <span>Характер: {rolled.scentTraits?.length ? rolled.scentTraits.join(", ") : "—"}</span>
             </div>
             <div className="mt-2 text-[12px] uppercase">
               {rolled.facts.length ? (

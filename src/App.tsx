@@ -15,7 +15,7 @@ import {
   updateSpecies,
 } from "./store";
 import type { AppState, CharDraft } from "./types";
-import { clamp, primarySpeciesId, racesForSpecies, speciesShares } from "./utils";
+import { clamp, primarySpeciesId, speciesShares } from "./utils";
 
 type Dialog =
   | { t: "create"; parents?: string[]; partners?: string[]; speciesId?: string }
@@ -369,7 +369,6 @@ export default function App() {
         <SpeciesDialog
           species={state.species[speciesIdx]}
           index={speciesIdx}
-          knownRaces={racesForSpecies(state.species[speciesIdx].id, state.species, state.characters)}
           onClose={() => setDialog(null)}
           onSave={(s) => {
             setState(updateSpecies(state, s));
