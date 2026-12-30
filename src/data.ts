@@ -5,6 +5,8 @@ export const OLD_STORAGE_KEY = "blood-archive-v1";
 
 export const BLOOD_LEVELS = ["R+", "R-", "RE+", "RE-", "E+", "E-"];
 
+export const SCENT_TRAITS = ["Резкий", "Мягкий", "Тяжёлый", "Сухой", "Влажный"];
+
 const LABEL_COLORS = [
   "#ff8f8a", "#7fc4df", "#8fd19e", "#b99be0", "#e6c27a", "#e79bc4", "#7fd1c4",
   "#e3a06c", "#a6b7f0", "#c9d283", "#d98f8f", "#9cc7a6", "#c4a0d9",
@@ -21,6 +23,18 @@ export function defaultFacts() {
   return [];
 }
 
+/** Поровну делит 100% между расами (остаток отдаётся первым расам). */
+export function equalRaceShares(races: string[]): Record<string, number> {
+  const out: Record<string, number> = {};
+  if (!races.length) return out;
+  const base = Math.floor(100 / races.length);
+  let rest = 100 - base * races.length;
+  races.forEach((r) => {
+    out[r] = base + (rest-- > 0 ? 1 : 0);
+  });
+  return out;
+}
+
 export function makeSpecies(i: number): Species {
   const p = PRESETS[i];
   const n = String(i + 1).padStart(2, "0");
@@ -32,6 +46,7 @@ export function makeSpecies(i: number): Species {
     bloodColor: "#ff6f69",
     bloodBaseColors: { R: "#ff6f69", RE: "#ff6f69", E: "#ff6f69" },
     races: p?.races ?? [],
+    raceShares: equalRaceShares(p?.races ?? []),
     bloodFreq: { "R+": 20, "R-": 10, "RE+": 25, "RE-": 15, "E+": 20, "E-": 10 },
     viscosityEnabled: true,
     viscosity: 3,
@@ -40,6 +55,11 @@ export function makeSpecies(i: number): Species {
     toxicity: 5,
     toxicityRandom: 2,
     scents: ["Едкий"],
+    scentIntensity: 3,
+    scentIntensityRandom: 1,
+    scentPersistence: 3,
+    scentPersistenceRandom: 1,
+    scentTraits: ["Резкий"],
     colorBlendChance: 55,
     raceMixChance: 50,
     facts: [],

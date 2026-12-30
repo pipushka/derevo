@@ -1,5 +1,5 @@
 import type { AppState, CharDraft, CharFact, Character, Component, PairRule, Species } from "./types";
-import { BLOOD_LEVELS, DEFAULT_PAIR } from "./data";
+import { BLOOD_LEVELS, DEFAULT_PAIR, SCENT_TRAITS } from "./data";
 import {
   blend,
   chance,
@@ -13,6 +13,8 @@ import {
   speciesShares,
   uid,
   bloodColorForLevel,
+  clampScent,
+  pickRaceWeighted,
 } from "./utils";
 
 export function getPairRule(state: AppState, a: string, b: string): PairRule {
@@ -42,7 +44,7 @@ export interface RollInput {
 
 export type RollResult = Pick<
   CharDraft,
-  "comp" | "blood" | "color" | "color2" | "gradient" | "viscosity" | "toxicity" | "scent" | "facts" | "condition" | "geneticNote" | "birthYear"
+  "comp" | "blood" | "color" | "color2" | "gradient" | "viscosity" | "toxicity" | "scent" | "scentIntensity" | "scentPersistence" | "scentTraits" | "facts" | "condition" | "geneticNote" | "birthYear"
 >;
 
 const compSig = (c: Component[]) =>
@@ -65,7 +67,7 @@ export function rollCharacter(state: AppState, input: RollInput): RollResult {
 
   if (!parents.length) {
     const s = sp(input.speciesId) || state.species[0];
-    const race = input.race === "__any__" ? (s.races.length ? pick(s.races) : "") : input.race;
+    const race = input.race === "__any__" ? pickRaceWeighted(s) : input.race;
     comp = [{ speciesId: s.id, race, percent: 100 }];
   } else if (parents.length === 1) {
     comp = A.comp.map((c) => ({ ...c }));
@@ -239,6 +241,36 @@ export function rollCharacter(state: AppState, input: RollInput): RollResult {
       : pick(scentPool);
   } else scent = pick(scentPool);
 
+  // интенсивность и стойкость: средневзвешенное родителей либо базовые значения вида, плюс разброс
+  const scentScale = (key: "scentIntensity" | "scentPersistence", base: number | undefined, spread: number | undefined) => {
+    const own = clampScent(base, 3);
+    const spr = spread ?? 1;
+    let v: number;
+    if (parents.length === 1) v = clampScent(A[key], own);
+    else if (parents.length === 2) v = clampScent(A[key], own) * wA + clampScent(B![key], own) * (1 - wA);
+    else if (parents.length > 2) v = parents.reduce((n, p) => n + clampScent(p[key], own), 0) / parents.length;
+    else v = own;
+    return clampScent(v + rnd(-spr, spr), own);
+  };
+  let scentIntensity = scentScale("scentIntensity", ms.scentIntensity, ms.scentIntensityRandom);
+  let scentPersistence = scentScale("scentPersistence", ms.scentPersistence, ms.scentPersistenceRandom);
+  if (dampened) {
+    scentIntensity = Math.max(1, Math.round(scentIntensity * 0.7));
+    scentPersistence = Math.max(1, Math.round(scentPersistence * 0.7));
+  }
+  const traitPool = ms.scentTraits?.length ? ms.scentTraits : SCENT_TRAITS;
+  let scentTraits: string[] = [];
+  if (parents.length) {
+    const inherited = Array.from(new Set(parents.flatMap((p) => p.scentTraits || [])));
+    scentTraits = inherited.filter(() => chance(65));
+    if (!scentTraits.length && inherited.length) scentTraits = [pick(inherited)];
+  }
+  if (!scentTraits.length) {
+    const count = Math.random() < 0.35 && traitPool.length > 1 ? 2 : 1;
+    const bag = [...traitPool];
+    while (scentTraits.length < count && bag.length) scentTraits.push(bag.splice(Math.floor(Math.random() * bag.length), 1)[0]);
+  }
+
   /* факты */
   const facts: CharFact[] = [];
   const seen = new Set<string>();
@@ -298,6 +330,9 @@ export function rollCharacter(state: AppState, input: RollInput): RollResult {
     viscosity,
     toxicity,
     scent,
+    scentIntensity,
+    scentPersistence,
+    scentTraits,
     facts,
     condition: healthy ? "Здоров" : "Ослаблен",
     geneticNote: notes.join(". "),

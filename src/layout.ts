@@ -12,6 +12,10 @@ export const SAME_ROW_YEAR_GAP = 25;
 const ROW_GAP = 42;
 const FAMILY_TRACK_GAP = 12;
 const BLOCK_GAP = 24;
+/** Зазор между разными независимыми семьями одного вида. */
+const FAMILY_GAP = 64;
+/** Зазор между семьями разных видов: виды стоят обособленно и сближаются только через союзы. */
+const SPECIES_GAP = 170;
 export const PARTNER_GAP = 20;
 const PARTNER_STACK_GAP = 8;
 const PAD = 48;
@@ -35,6 +39,8 @@ interface Block {
   height: number;
   offsets: Record<string, { x: number; y: number }>;
   componentRank: number;
+  /** Индекс основного вида блока (для разведения видов по горизонтали). */
+  speciesRank: number;
   firstOrder: number;
 }
 
@@ -216,6 +222,7 @@ export function computeLayout(chars: Character[], species: Species[]): Layout {
       height: Math.max(height, maxBottom),
       offsets: actualOffsets,
       componentRank: Math.min(...validMembers.map(componentRank)),
+      speciesRank: speciesIndex(primarySpeciesId(byId.get(validMembers[0])!)),
       firstOrder: Math.min(...validMembers.map((id) => order.get(id)!)),
     });
   };
@@ -324,13 +331,23 @@ export function computeLayout(chars: Character[], species: Species[]): Layout {
 
   const rowHeights = rows.map((row) => Math.max(NODE_H, ...row.map((block) => block.height)));
 
+  // Расстояние между соседними блоками в ряду: внутри одной связной семьи (родство или союз)
+  // блоки стоят близко, независимые семьи одного вида — чуть дальше, а семьи разных видов —
+  // заметно поодаль. Виды «переплетаются» только там, где образовался союз и семья стала общей.
+  const blockGap = (a: Block, b: Block) => {
+    if (a.componentRank === b.componentRank) return BLOCK_GAP;
+    return a.speciesRank === b.speciesRank ? FAMILY_GAP : SPECIES_GAP;
+  };
+
   // Начальная раскладка: независимые семьи группируются по доминирующему виду.
   rows.forEach((row) => {
     row.sort((a, b) => a.componentRank - b.componentRank || a.firstOrder - b.firstOrder);
     let cursor = 0;
+    let prev: Block | undefined;
     row.forEach((block) => {
-      block.left = cursor;
-      cursor += block.width + BLOCK_GAP;
+      block.left = prev ? cursor + blockGap(prev, block) : cursor;
+      cursor = block.left + block.width;
+      prev = block;
     });
   });
 
@@ -338,7 +355,7 @@ export function computeLayout(chars: Character[], species: Species[]): Layout {
     // Дети одной и той же пары родителей сначала собираются в единый кластер.
     // Так несколько братьев/сестёр остаются центрированы под своей парой,
     // а не выстраиваются длинной цепочкой вправо от родительского центра.
-    type RowUnit = { blocks: Block[]; width: number; target: number; rank: number; first: number };
+    type RowUnit = { blocks: Block[]; width: number; target: number; rank: number; first: number; species: number };
     const siblingGroups = new Map<string, Block[]>();
     const looseBlocks: Block[] = [];
 
@@ -364,6 +381,7 @@ export function computeLayout(chars: Character[], species: Species[]): Layout {
         target: group.reduce((sum, block) => sum + (desired.get(block) ?? block.left + block.width / 2), 0) / group.length,
         rank: Math.min(...group.map((block) => block.componentRank)),
         first: Math.min(...group.map((block) => block.firstOrder)),
+        species: group[0].speciesRank,
       });
     });
     looseBlocks.forEach((block) => units.push({
@@ -372,20 +390,24 @@ export function computeLayout(chars: Character[], species: Species[]): Layout {
       target: desired.get(block) ?? block.left + block.width / 2,
       rank: block.componentRank,
       first: block.firstOrder,
+      species: block.speciesRank,
     }));
 
     units.sort((a, b) => a.target - b.target || a.rank - b.rank || a.first - b.first);
     let cursor = 0;
+    let prevUnit: RowUnit | undefined;
     units.forEach((unit) => {
       // Центрируем целую группу под родителями; если места не хватает,
       // сдвигаем группу целиком, сохраняя порядок и расстояния между детьми.
-      const unitLeft = Math.max(cursor, unit.target - unit.width / 2);
+      const minLeft = prevUnit ? cursor + blockGap(prevUnit.blocks[prevUnit.blocks.length - 1], unit.blocks[0]) : cursor;
+      const unitLeft = Math.max(minLeft, unit.target - unit.width / 2);
       let blockLeft = unitLeft;
       unit.blocks.forEach((block) => {
         block.left = blockLeft;
         blockLeft += block.width + BLOCK_GAP;
       });
-      cursor = unitLeft + unit.width + BLOCK_GAP;
+      cursor = unitLeft + unit.width;
+      prevUnit = unit;
     });
   };
 

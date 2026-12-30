@@ -15,6 +15,7 @@ export interface BloodColorRange {
   start: string;
   end: string;
   direction: SpectrumDirection;
+  fullTurn?: boolean; // добавить полный оборот по цветовому кругу — диапазон охватывает весь спектр
   minusPosition: number; // положение насыщенности со знаком «−», 0..100
   plusPosition: number; // положение насыщенности со знаком «+», 0..100
 }
@@ -28,6 +29,8 @@ export interface Species {
   bloodBaseColors?: { R: string; RE: string; E: string }; // legacy: базовые цвета старого формата
   bloodRanges?: Record<BloodGrade, BloodColorRange>; // независимые настраиваемые спектры R / RE / E
   races: string[];
+  /** Доля каждой расы внутри вида, % (ключ — название расы). Сумма нормализуется до 100. */
+  raceShares?: Record<string, number>;
   bloodFreq: Record<string, number>; // R+, R-, RE+, ...
   viscosityEnabled: boolean;
   viscosity: number; // 0..10
@@ -36,6 +39,11 @@ export interface Species {
   toxicity: number; // 0..10
   toxicityRandom: number;
   scents: string[];
+  scentIntensity?: number; // базовая интенсивность запаха, 1..5
+  scentIntensityRandom?: number; // разброс интенсивности, 0..4
+  scentPersistence?: number; // базовая стойкость запаха, 1..5
+  scentPersistenceRandom?: number; // разброс стойкости, 0..4
+  scentTraits?: string[]; // возможные характеры запаха вида
   colorBlendChance: number; // шанс смешать цвета родителей, %
   raceMixChance: number; // шанс смешения рас внутри вида, %
   facts: Fact[];
@@ -92,6 +100,9 @@ export interface Character {
   viscosity: number;
   toxicity: number;
   scent: string;
+  scentIntensity?: number; // интенсивность запаха, 1..5
+  scentPersistence?: number; // стойкость запаха, 1..5
+  scentTraits?: string[]; // характер запаха: резкий, мягкий, тяжёлый, сухой, влажный
   facts: CharFact[];
   condition: "Здоров" | "Ослаблен";
   parents: string[];

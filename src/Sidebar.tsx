@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { BLOOD_LEVELS } from "./data";
 import type { AppState, Character } from "./types";
-import { fullName, isPure, plural, primarySpeciesId, speciesShares } from "./utils";
+import { fullName, isPure, plural, primarySpeciesId, raceShareList, speciesShares } from "./utils";
 
 type Tab = "info" | "mixtures" | "species";
 
@@ -99,7 +99,9 @@ function SpeciesDetails({
       <div className="mb-2 h-[3px] rounded-full" style={{ background: species.color }} />
       <div className="text-[21px] font-bold uppercase leading-none text-[#f2eeee]">{species.name}</div>
       <div className="mt-1 text-[11px] uppercase leading-snug text-[#c9c4c3]">
-        {species.races.length ? species.races.join(" | ") : "Расы не заданы"}
+        {species.races.length
+          ? raceShareList(species).map((r) => `${r.race} ${Math.round(r.percent)}%`).join(" | ")
+          : "Расы не заданы"}
       </div>
 
       <div className="mt-4 text-[12px] font-bold uppercase">
@@ -114,7 +116,7 @@ function SpeciesDetails({
       <div className="mt-3 space-y-0.5 text-[11px] uppercase leading-snug text-[#e4dfde]">
         {raceRows.map(({ race, count }) => (
           <div key={race}>
-            {count} · {race}
+            {count} · {race} <span className="text-[#aaa5a4]">({Math.round(raceShareList(species).find((r) => r.race === race)?.percent ?? 0)}% в виде)</span>
           </div>
         ))}
         {!species.races.length && <div>{noRace} · без расы (чистые)</div>}
@@ -142,6 +144,10 @@ function SpeciesDetails({
         </div>
         <div>Токсичность: {species.toxicity}/10 (±{species.toxicityRandom})</div>
         <div>Запах: {species.scents.join(" / ") || "—"}</div>
+        <div>
+          Интенсивность: {species.scentIntensity ?? 3}/5 (±{species.scentIntensityRandom ?? 1}) · стойкость: {species.scentPersistence ?? 3}/5 (±{species.scentPersistenceRandom ?? 1})
+        </div>
+        <div>Характер: {species.scentTraits?.length ? species.scentTraits.join(", ") : "—"}</div>
         <div className="text-[#aaa5a4]">
           Смешение цветов: {species.colorBlendChance}% · смешение рас: {species.raceMixChance}%
         </div>

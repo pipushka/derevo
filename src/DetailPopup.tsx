@@ -4,6 +4,7 @@ import type { AppState, Character } from "./types";
 import { compText, fullName, normColor, speciesLabel } from "./utils";
 import { getInbreedingReport, getRelativeGroups } from "./kinship";
 import type { View } from "./TreeCanvas";
+import { ScaleDots } from "./ui";
 
 interface Props {
   state: AppState;
@@ -104,6 +105,9 @@ export default function DetailPopup({ state, char: c, layout, view, box, ...cb }
         </div>
         <div>Токсичность: {c.toxicity}/10</div>
         <div>Запах: {c.scent || "—"}</div>
+        <div>Интенсивность: {c.scentIntensity ?? 3}/5 <ScaleDots value={c.scentIntensity ?? 3} /></div>
+        <div>Стойкость: {c.scentPersistence ?? 3}/5 <ScaleDots value={c.scentPersistence ?? 3} /></div>
+        <div>Характер: {c.scentTraits?.length ? c.scentTraits.join(", ") : "—"}</div>
       </div>
 
       <div className="mt-4 border-t border-[#454545] pt-3">

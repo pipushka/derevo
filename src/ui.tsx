@@ -86,3 +86,46 @@ export function NumberInput({
     />
   );
 }
+
+/** Компактная шкала «X/5» из точек. */
+export function ScaleDots({ value, max = 5 }: { value: number; max?: number }) {
+  return (
+    <span className="inline-flex items-center gap-[3px] align-middle">
+      {Array.from({ length: max }, (_, i) => (
+        <i key={i} className={`inline-block h-[8px] w-[8px] rounded-full border border-white/40 ${i < value ? "bg-[#ffb4af]" : "bg-transparent"}`} />
+      ))}
+    </span>
+  );
+}
+
+/** Выбор характера запаха — переключаемые чипы. */
+export function TraitChips({
+  options,
+  value,
+  onChange,
+}: {
+  options: string[];
+  value: string[];
+  onChange: (v: string[]) => void;
+}) {
+  const all = Array.from(new Set([...options, ...value]));
+  return (
+    <div className="flex flex-wrap gap-1.5">
+      {all.map((t) => {
+        const on = value.includes(t);
+        return (
+          <button
+            key={t}
+            type="button"
+            onClick={() => onChange(on ? value.filter((x) => x !== t) : [...value, t])}
+            className={`border px-2.5 py-1 text-[12px] uppercase tracking-wide ${
+              on ? "border-[#ff6f69] bg-[#4a3333] text-white" : "border-[#5f5f5f] bg-[#363636] text-[#b3afae]"
+            }`}
+          >
+            {t}
+          </button>
+        );
+      })}
+    </div>
+  );
+}

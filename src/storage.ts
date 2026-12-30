@@ -1,8 +1,16 @@
 import type { AppState, Character, Species } from "./types";
 import { OLD_STORAGE_KEY, STORAGE_KEY, initialState, makeSpecies } from "./data";
-import { clamp, normColor, sanitizeState } from "./utils";
+import { clamp, integerRaceShares, normColor, sanitizeState } from "./utils";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
+function normalizeShares(races: string[], raw: any): Record<string, number> {
+  const tmp = {
+    races,
+    raceShares: raw && typeof raw === "object" ? (raw as Record<string, number>) : undefined,
+  };
+  return integerRaceShares(tmp);
+}
+
 function fixSpecies(raw: any[]): Species[] {
   const base = Array.from({ length: Math.max(13, raw.length) }, (_, i) => makeSpecies(i));
   return raw.map((r, i) => {
@@ -15,6 +23,7 @@ function fixSpecies(raw: any[]): Species[] {
         start: normColor(range.start, r.bloodColor || d.bloodColor),
         end: normColor(range.end, r.bloodColor || d.bloodColor),
         direction: range.direction === "backward" ? "backward" : "forward",
+        fullTurn: range.fullTurn === true,
         minusPosition: clamp(Number(range.minusPosition ?? 0), 0, 100),
         plusPosition: clamp(Number(range.plusPosition ?? 100), 0, 100),
       }]];
@@ -28,6 +37,12 @@ function fixSpecies(raw: any[]): Species[] {
         : { R: r.bloodColor || d.bloodColor, RE: r.bloodColor || d.bloodColor, E: r.bloodColor || d.bloodColor },
       bloodRanges: bloodRanges as Species["bloodRanges"],
       races: Array.isArray(r.races) ? r.races : d.races,
+      raceShares: normalizeShares(Array.isArray(r.races) ? r.races : d.races, r.raceShares),
+      scentIntensity: clamp(Math.round(Number(r.scentIntensity ?? d.scentIntensity)), 1, 5),
+      scentIntensityRandom: clamp(Math.round(Number(r.scentIntensityRandom ?? d.scentIntensityRandom)), 0, 4),
+      scentPersistence: clamp(Math.round(Number(r.scentPersistence ?? d.scentPersistence)), 1, 5),
+      scentPersistenceRandom: clamp(Math.round(Number(r.scentPersistenceRandom ?? d.scentPersistenceRandom)), 0, 4),
+      scentTraits: Array.isArray(r.scentTraits) ? r.scentTraits.filter((t: unknown) => typeof t === "string") : d.scentTraits,
       scents: Array.isArray(r.scents) && r.scents.length ? r.scents : d.scents,
       facts: Array.isArray(r.facts) ? r.facts : [],
     } as Species;

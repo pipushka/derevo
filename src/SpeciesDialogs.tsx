@@ -1,9 +1,9 @@
-import { useState } from "react";
-import { BLOOD_LEVELS, makeSpecies } from "./data";
+import { useRef, useState } from "react";
+import { BLOOD_LEVELS, SCENT_TRAITS, equalRaceShares, makeSpecies } from "./data";
 import { getPairRule } from "./genetics";
 import type { AppState, BloodColorRange, BloodGrade, Fact, PairRule, Sentiment, Species } from "./types";
-import { bloodColorForLevel, bloodRangeGradient, clamp, colorAtBloodRange, normColor, pairKey, uid } from "./utils";
-import { Field, Modal, NumberInput, Section } from "./ui";
+import { bloodColorForLevel, bloodRangeGradient, clamp, colorAtBloodRange, integerRaceShares, normColor, pairKey, raceShareList, uid } from "./utils";
+import { Field, Modal, NumberInput, Section, TraitChips } from "./ui";
 
 function FactRows({ facts, onChange, hint }: { facts: Fact[]; onChange: (f: Fact[]) => void; hint: string }) {
   const upd = (i: number, p: Partial<Fact>) => onChange(facts.map((f, k) => (k === i ? { ...f, ...p } : f)));
@@ -40,6 +40,70 @@ function FactRows({ facts, onChange, hint }: { facts: Fact[]; onChange: (f: Fact
   );
 }
 
+/**
+ * Большая полоса спектра: захватываемые маркеры «−» и «+» можно перетаскивать по всему диапазону (0–100%).
+ * Область между маркерами подсвечивается, всё остальное слегка затемняется.
+ */
+function SpectrumBar({ range, onChange }: { range: BloodColorRange; onChange: (patch: Partial<BloodColorRange>) => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const active = useRef<"minus" | "plus" | null>(null);
+  const posFrom = (clientX: number) => {
+    const rect = ref.current!.getBoundingClientRect();
+    return Math.round(clamp(((clientX - rect.left) / rect.width) * 100, 0, 100) * 2) / 2;
+  };
+  const apply = (which: "minus" | "plus", pos: number) =>
+    onChange(which === "minus" ? { minusPosition: pos } : { plusPosition: pos });
+  const lo = Math.min(range.minusPosition, range.plusPosition);
+  const hi = Math.max(range.minusPosition, range.plusPosition);
+  const handle = (which: "minus" | "plus") => {
+    const pos = which === "minus" ? range.minusPosition : range.plusPosition;
+    const isMinus = which === "minus";
+    return (
+      <div
+        key={which}
+        className="pointer-events-none absolute top-0 z-10 h-full -translate-x-1/2"
+        style={{ left: `${pos}%` }}
+      >
+        <div className={`flex h-full w-7 items-center justify-center border-x-[3px] text-[18px] font-bold shadow-[0_0_0_1px_rgba(0,0,0,0.6)] ${isMinus ? "border-white bg-black/45 text-white" : "border-black bg-white/60 text-black"}`}>
+          {isMinus ? "−" : "+"}
+        </div>
+      </div>
+    );
+  };
+  return (
+    <div className="px-3.5">
+      <div
+        ref={ref}
+        className="relative -mx-0 h-20 cursor-ew-resize touch-none select-none rounded border border-white/40"
+        style={{ background: bloodRangeGradient(range) }}
+        onPointerDown={(e) => {
+          const pos = posFrom(e.clientX);
+          const dm = Math.abs(pos - range.minusPosition);
+          const dp = Math.abs(pos - range.plusPosition);
+          const which = dm < dp || (dm === dp && pos <= range.minusPosition) ? "minus" : "plus";
+          active.current = which;
+          e.currentTarget.setPointerCapture(e.pointerId);
+          apply(which, pos);
+        }}
+        onPointerMove={(e) => active.current && apply(active.current, posFrom(e.clientX))}
+        onPointerUp={() => (active.current = null)}
+        onPointerCancel={() => (active.current = null)}
+      >
+        <div className="pointer-events-none absolute inset-y-0 left-0 bg-black/55" style={{ width: `${lo}%` }} />
+        <div className="pointer-events-none absolute inset-y-0 right-0 bg-black/55" style={{ width: `${100 - hi}%` }} />
+        <div className="pointer-events-none absolute inset-y-0 border-y-[3px] border-white/80" style={{ left: `${lo}%`, width: `${hi - lo}%` }} />
+        {handle("minus")}
+        {handle("plus")}
+      </div>
+      <div className="mt-1 flex justify-between text-[10px] text-[#9e9795]">
+        <span>0% · начало</span>
+        <span>выделено {Math.round((hi - lo) * 10) / 10}% спектра</span>
+        <span>конец · 100%</span>
+      </div>
+    </div>
+  );
+}
+
 export function SpeciesDialog({
   species,
   index,
@@ -58,6 +122,10 @@ export function SpeciesDialog({
   // Не преобразуем текст при каждом нажатии клавиши: иначе завершающий перенос строки
   // сразу удаляется из controlled textarea и курсор перескакивает назад.
   const lines = (v: string) => v.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+  const raceNames = Array.from(new Set(lines(racesText)));
+  const raceVal = (r: string) => (Number.isFinite(Number(s.raceShares?.[r])) ? Number(s.raceShares![r]) : Math.round(100 / (raceNames.length || 1)));
+  const draftShares: Record<string, number> = Object.fromEntries(raceNames.map((r) => [r, raceVal(r)]));
+  const raceTotal = raceNames.reduce((n, r) => n + raceVal(r), 0);
   const freqTotal = BLOOD_LEVELS.reduce((n, b) => n + (Number(s.bloodFreq[b]) || 0), 0);
   // Для старых сохранений строим начальный диапазон из прежних цветов «−» и «+».
   // После первого изменения все три независимых диапазона сохраняются в новой структуре.
@@ -90,7 +158,7 @@ export function SpeciesDialog({
             onClick={() => {
               if (confirm("Вернуть параметры вида к исходным (факты сохранятся)?")) {
                 const d = makeSpecies(index);
-                setS({ ...d, id: s.id, name: s.name, single: s.single, races: lines(racesText), facts: s.facts });
+                setS({ ...d, id: s.id, name: s.name, single: s.single, races: lines(racesText), raceShares: equalRaceShares(lines(racesText)), facts: s.facts });
                 // Поле рас сохраняется при сбросе остальных параметров вида.
                 // Оставляем его исходный текст, включая незавершённый перенос строки.
                 setScentsText(d.scents.join("\n"));
@@ -110,7 +178,8 @@ export function SpeciesDialog({
                   ...s,
                   name: s.name.trim() || "Без названия",
                   single: s.single.trim() || s.name.trim(),
-                  races: lines(racesText),
+                  races: raceNames,
+                  raceShares: integerRaceShares({ races: raceNames, raceShares: draftShares }),
                   scents: lines(scentsText),
                   facts: s.facts.filter((f) => f.text.trim()),
                 })
@@ -140,15 +209,25 @@ export function SpeciesDialog({
             Цвета внутри него смешиваются по цветовому кругу, а положения «−» и «+» можно поставить в любую точку диапазона.
             Направление позволяет выбрать, через какие оттенки пройдёт переход.
           </div>
-          <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4">
             {(["R", "RE", "E"] as const).map((grade) => {
               const range = ranges[grade];
               const minusColor = colorAtBloodRange(range, range.minusPosition);
               const plusColor = colorAtBloodRange(range, range.plusPosition);
               return (
-                <div key={grade} className="space-y-2 border border-[#56504f] bg-[#33302f] p-3">
-                  <div className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#f0c4c0]">Градация {grade}</div>
-                  <div className="grid grid-cols-2 gap-2">
+                <div key={grade} className="space-y-3 border border-[#56504f] bg-[#33302f] p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="text-[14px] font-bold uppercase tracking-[0.12em] text-[#f0c4c0]">Градация {grade}</div>
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={() => setRange(grade, { minusPosition: 0, plusPosition: 100 })}
+                      title="Поставить «−» в начало, а «+» в конец спектра"
+                    >
+                      Захватить весь спектр
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                     <label className="text-[10px] text-[#bdb6b4]">
                       Начало диапазона
                       <input className="inp mt-1 !h-9 !p-1" type="color" value={normColor(range.start)} onChange={(e) => setRange(grade, { start: e.target.value })} />
@@ -159,28 +238,53 @@ export function SpeciesDialog({
                       <input className="inp mt-1 !h-9 !p-1" type="color" value={normColor(range.end)} onChange={(e) => setRange(grade, { end: e.target.value })} />
                       <span className="block font-mono">{range.end.toUpperCase()}</span>
                     </label>
+                    <label className="col-span-2 block text-[10px] text-[#bdb6b4]">
+                      Путь между оттенками
+                      <select className="inp mt-1" value={range.direction} onChange={(e) => setRange(grade, { direction: e.target.value as BloodColorRange["direction"] })}>
+                        <option value="forward">Через зелёный / голубой (вперёд)</option>
+                        <option value="backward">Через красный / фиолетовый (назад)</option>
+                      </select>
+                      <span className="mt-1 flex items-center gap-1.5 text-[10px]">
+                        <input type="checkbox" checked={!!range.fullTurn} onChange={(e) => setRange(grade, { fullTurn: e.target.checked })} />
+                        Добавить полный оборот цветового круга (шире спектр)
+                      </span>
+                    </label>
                   </div>
-                  <label className="block text-[10px] text-[#bdb6b4]">
-                    Путь между оттенками
-                    <select className="inp mt-1" value={range.direction} onChange={(e) => setRange(grade, { direction: e.target.value as BloodColorRange["direction"] })}>
-                      <option value="forward">Через зелёный / голубой (вперёд по спектру)</option>
-                      <option value="backward">Через красный / фиолетовый (назад по спектру)</option>
-                    </select>
-                  </label>
-                  <div className="relative h-6 overflow-hidden rounded border border-white/30" style={{ background: bloodRangeGradient(range) }}>
-                    <span className="absolute top-0 flex h-full w-4 -translate-x-1/2 items-center justify-center border-x-2 border-white bg-black/35 text-[11px] font-bold text-white" style={{ left: `${range.minusPosition}%` }}>−</span>
-                    <span className="absolute top-0 flex h-full w-4 -translate-x-1/2 items-center justify-center border-x-2 border-black bg-white/45 text-[11px] font-bold text-black" style={{ left: `${range.plusPosition}%` }}>+</span>
+
+                  <SpectrumBar range={range} onChange={(patch) => setRange(grade, patch)} />
+
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {(["minus", "plus"] as const).map((kind) => {
+                      const isMinus = kind === "minus";
+                      const pos = isMinus ? range.minusPosition : range.plusPosition;
+                      const col = isMinus ? minusColor : plusColor;
+                      const key = isMinus ? "minusPosition" : "plusPosition";
+                      return (
+                        <div key={kind} className="block text-[11px] text-[#ded8d6]">
+                          <span className="flex items-center justify-between gap-2">
+                            <span>{grade}{isMinus ? "−" : "+"} · положение в спектре</span>
+                            <span className="flex items-center gap-1">
+                              <input
+                                className="inp !h-7 !w-16 !p-1 text-right"
+                                type="number"
+                                min={0}
+                                max={100}
+                                step={0.5}
+                                value={pos}
+                                onChange={(e) => setRange(grade, { [key]: clamp(Number(e.target.value) || 0, 0, 100) })}
+                              />
+                              <b>%</b>
+                            </span>
+                          </span>
+                          <input className="inp mt-1 !p-0" type="range" min={0} max={100} step={0.5} value={pos} onChange={(e) => setRange(grade, { [key]: Number(e.target.value) })} />
+                          <span className="mt-1 flex items-center gap-2">
+                            <i className="h-5 w-10 rounded border border-white/30" style={{ background: col }} />
+                            <span className="font-mono text-[10px] text-[#aaa3a1]">{col.toUpperCase()}</span>
+                          </span>
+                        </div>
+                      );
+                    })}
                   </div>
-                  <label className="block text-[11px] text-[#ded8d6]">
-                    <span className="flex items-center justify-between gap-2"><span>{grade}− · положение в спектре</span><b>{range.minusPosition}%</b></span>
-                    <input className="inp mt-1 !p-0" type="range" min={0} max={100} step={1} value={range.minusPosition} onChange={(e) => setRange(grade, { minusPosition: Number(e.target.value) })} />
-                    <span className="mt-1 flex items-center gap-2"><i className="h-5 w-8 rounded border border-white/30" style={{ background: minusColor }} /><span className="font-mono text-[10px] text-[#aaa3a1]">{minusColor.toUpperCase()}</span></span>
-                  </label>
-                  <label className="block text-[11px] text-[#ded8d6]">
-                    <span className="flex items-center justify-between gap-2"><span>{grade}+ · положение в спектре</span><b>{range.plusPosition}%</b></span>
-                    <input className="inp mt-1 !p-0" type="range" min={0} max={100} step={1} value={range.plusPosition} onChange={(e) => setRange(grade, { plusPosition: Number(e.target.value) })} />
-                    <span className="mt-1 flex items-center gap-2"><i className="h-5 w-8 rounded border border-white/30" style={{ background: plusColor }} /><span className="font-mono text-[10px] text-[#aaa3a1]">{plusColor.toUpperCase()}</span></span>
-                  </label>
                   <div className="grid grid-cols-2 gap-1 text-[10px] uppercase">
                     <div className="border border-white/20 p-1"><span className="mb-1 block">Итог {grade}−</span><div className="h-5" style={{ background: bloodColorForLevel(previewSpecies, `${grade}-`) }} /></div>
                     <div className="border border-white/20 p-1"><span className="mb-1 block">Итог {grade}+</span><div className="h-5" style={{ background: bloodColorForLevel(previewSpecies, `${grade}+`) }} /></div>
@@ -203,6 +307,72 @@ export function SpeciesDialog({
             spellCheck={false}
           />
         </Field>
+        <div className="sm:col-span-2 border border-[#5b5b5b] bg-[#2f2f2f] p-3">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <div className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#f0c4c0]">Проценты рас в виде</div>
+            <button
+              type="button"
+              className="btn btn-sm"
+              disabled={!raceNames.length}
+              onClick={() => set({ raceShares: equalRaceShares(raceNames) })}
+            >
+              Разделить поровну
+            </button>
+          </div>
+          {raceNames.length ? (
+            <>
+              <div className="mb-2 flex h-4 overflow-hidden rounded border border-white/25">
+                {raceNames.map((r, i) => (
+                  <div
+                    key={r}
+                    title={`${r}: ${Math.round(raceShareList({ races: raceNames, raceShares: draftShares }).find((x) => x.race === r)?.percent ?? 0)}%`}
+                    style={{
+                      width: `${raceShareList({ races: raceNames, raceShares: draftShares }).find((x) => x.race === r)?.percent ?? 0}%`,
+                      background: `hsl(${(i * 67 + 8) % 360} 45% 55%)`,
+                    }}
+                  />
+                ))}
+              </div>
+              <div className="space-y-1.5">
+                {raceNames.map((r, i) => (
+                  <div key={r} className="grid grid-cols-[minmax(80px,1fr)_2fr_72px] items-center gap-2 text-[12px] uppercase">
+                    <span className="flex items-center gap-1.5 truncate">
+                      <i className="inline-block h-3 w-3 shrink-0 rounded-sm" style={{ background: `hsl(${(i * 67 + 8) % 360} 45% 55%)` }} />
+                      <span className="truncate">{r}</span>
+                    </span>
+                    <input
+                      className="inp !p-0"
+                      type="range"
+                      min={0}
+                      max={100}
+                      value={raceVal(r)}
+                      onChange={(e) => set({ raceShares: { ...draftShares, [r]: Number(e.target.value) } })}
+                    />
+                    <div className="flex items-center gap-1">
+                      <input
+                        className="inp !h-8 !p-1 text-right"
+                        type="number"
+                        min={0}
+                        max={100}
+                        value={raceVal(r)}
+                        onChange={(e) => set({ raceShares: { ...draftShares, [r]: clamp(Number(e.target.value) || 0, 0, 100) } })}
+                      />
+                      <b>%</b>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className={`mt-2 text-[11px] ${raceTotal === 100 ? "text-[#9fd8b4]" : "text-[#e6c27a]"}`}>
+                Сумма: {raceTotal}%{raceTotal !== 100 && " — при сохранении проценты будут пересчитаны пропорционально до 100%"}
+              </div>
+              <div className="mt-1 text-[10px] text-[#9e9795]">
+                Проценты определяют, как часто раса выпадает при случайном создании персонажа этого вида.
+              </div>
+            </>
+          ) : (
+            <div className="text-[11px] text-[#9e9795]">Добавьте расы в поле выше — здесь появятся их проценты.</div>
+          )}
+        </div>
 
         <Section>Насыщенность крови — частоты в случайном потомке</Section>
         {BLOOD_LEVELS.map((b) => (
@@ -247,6 +417,22 @@ export function SpeciesDialog({
             placeholder={"Например, хвоя\nМокрый камень\nМеталл"}
             spellCheck={false}
           />
+        </Field>
+        <Field label={`Интенсивность запаха: ${s.scentIntensity ?? 3}/5`}>
+          <input className="inp !p-0" type="range" min={1} max={5} value={s.scentIntensity ?? 3} onChange={(e) => set({ scentIntensity: Number(e.target.value) })} />
+        </Field>
+        <Field label={`Разброс интенсивности: ±${s.scentIntensityRandom ?? 1}`}>
+          <input className="inp !p-0" type="range" min={0} max={4} value={s.scentIntensityRandom ?? 1} onChange={(e) => set({ scentIntensityRandom: Number(e.target.value) })} />
+        </Field>
+        <Field label={`Стойкость запаха: ${s.scentPersistence ?? 3}/5`}>
+          <input className="inp !p-0" type="range" min={1} max={5} value={s.scentPersistence ?? 3} onChange={(e) => set({ scentPersistence: Number(e.target.value) })} />
+        </Field>
+        <Field label={`Разброс стойкости: ±${s.scentPersistenceRandom ?? 1}`}>
+          <input className="inp !p-0" type="range" min={0} max={4} value={s.scentPersistenceRandom ?? 1} onChange={(e) => set({ scentPersistenceRandom: Number(e.target.value) })} />
+        </Field>
+        <Field label="Характер запаха — возможные варианты для вида" className="sm:col-span-2">
+          <TraitChips options={SCENT_TRAITS} value={s.scentTraits ?? []} onChange={(scentTraits) => set({ scentTraits })} />
+          <div className="mt-1 text-[10px] text-[#9e9795]">Новому персонажу вида случайно достаётся 1–2 характера из выбранных; у потомков они наследуются от родителей.</div>
         </Field>
 
         <Section>Факты крови</Section>

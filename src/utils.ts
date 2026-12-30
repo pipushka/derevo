@@ -83,7 +83,9 @@ export function colorAtBloodRange(range: BloodColorRange, position: number): str
   const ah = a.s < 0.015 ? b.h : a.h;
   const bh = b.s < 0.015 ? ah : b.h;
   const forward = (bh - ah + 360) % 360;
-  const delta = range.direction === "backward" ? (forward === 0 ? 0 : forward - 360) : forward;
+  let delta = range.direction === "backward" ? (forward === 0 ? 0 : forward - 360) : forward;
+  // «Полный оборот» растягивает диапазон ещё на весь цветовой круг (360°) в выбранную сторону.
+  if (range.fullTurn) delta += range.direction === "backward" ? -360 : 360;
   return hslToHex({
     h: ah + delta * t,
     s: a.s + (b.s - a.s) * t,
@@ -288,9 +290,51 @@ export function fullName(c: Character) {
   return `${c.name}${c.surname ? " " + c.surname : ""}`;
 }
 
+/* ---------- расы: проценты внутри вида ---------- */
+/** Нормализованные до 100% доли рас вида. Расы без заданной доли получают равную долю. */
+export function raceShareList(sp: Pick<Species, "races" | "raceShares">): { race: string; percent: number }[] {
+  const races = sp.races || [];
+  if (!races.length) return [];
+  const given = races.filter((r) => Number.isFinite(Number(sp.raceShares?.[r])));
+  const fallback = given.length ? given.reduce((n, r) => n + Number(sp.raceShares![r]), 0) / given.length : 100 / races.length;
+  const raw = races.map((race) => ({ race, w: Math.max(0, Number.isFinite(Number(sp.raceShares?.[race])) ? Number(sp.raceShares![race]) : fallback) }));
+  const total = raw.reduce((n, r) => n + r.w, 0);
+  if (total <= 0) return raw.map((r) => ({ race: r.race, percent: 100 / races.length }));
+  return raw.map((r) => ({ race: r.race, percent: (r.w / total) * 100 }));
+}
+
+/** Случайная раса с учётом процентов. */
+export function pickRaceWeighted(sp: Pick<Species, "races" | "raceShares">): string {
+  const list = raceShareList(sp);
+  if (!list.length) return "";
+  let r = Math.random() * 100;
+  for (const item of list) {
+    r -= item.percent;
+    if (r <= 0) return item.race;
+  }
+  return list[list.length - 1].race;
+}
+
+/** Целые проценты с суммой ровно 100 для сохранения. */
+export function integerRaceShares(sp: Pick<Species, "races" | "raceShares">): Record<string, number> {
+  const list = raceShareList(sp);
+  const ints = list.map((x) => Math.floor(x.percent));
+  let rest = 100 - ints.reduce((n, v) => n + v, 0);
+  const order = list.map((x, i) => ({ i, f: x.percent - Math.floor(x.percent) })).sort((a, b) => b.f - a.f);
+  for (let k = 0; list.length && rest > 0; k = (k + 1) % order.length, rest--) ints[order[k].i]++;
+  return Object.fromEntries(list.map((x, i) => [x.race, ints[i]]));
+}
+
+/* ---------- запах ---------- */
+export const SCENT_SCALE_MAX = 5;
+export const clampScent = (n: unknown, fallback = 3) => clamp(Math.round(Number.isFinite(Number(n)) && n !== null && n !== "" ? Number(n) : fallback), 1, SCENT_SCALE_MAX);
+
 export function sanitizeState(s: AppState): AppState {
   const ids = new Set(s.characters.map((c) => c.id));
   s.characters.forEach((c) => {
+    c.scentIntensity = clampScent(c.scentIntensity);
+    c.scentPersistence = clampScent(c.scentPersistence);
+    c.scentTraits = Array.isArray(c.scentTraits) ? Array.from(new Set(c.scentTraits.filter((t) => typeof t === "string" && t.trim()))) : [];
     c.parents = Array.from(new Set((c.parents || []).filter((p) => ids.has(p) && p !== c.id)))
       .slice(0, maxParentsFor(c, s.species));
     c.partners = (c.partners || []).filter((p) => ids.has(p) && p !== c.id);

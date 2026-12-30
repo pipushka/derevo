@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { BLOOD_LEVELS } from "./data";
+import { BLOOD_LEVELS, SCENT_TRAITS } from "./data";
 import type { AppState, CharDraft, Component, Sentiment, SocialRelationType } from "./types";
 import { bloodColorForLevel, descendantsOf, fullName, maxParentsFor, normColor, plateBackground, primarySpeciesId, spectrumTones, textOn, uid } from "./utils";
-import { Field, NumberInput, Section } from "./ui";
+import { Field, NumberInput, Section, TraitChips } from "./ui";
 
 type Set = (patch: Partial<CharDraft>) => void;
 
@@ -308,13 +308,22 @@ export function StatsFields({ d, set, state }: { d: CharDraft; set: Set; state: 
       <Field label={`Токсичность: ${d.toxicity}/10`}>
         <input className="inp !p-0" type="range" min={0} max={10} value={d.toxicity} onChange={(e) => set({ toxicity: Number(e.target.value) })} />
       </Field>
-      <Field label="Запах" className="sm:col-span-2">
+      <Field label="Запах (описание)" className="sm:col-span-2">
         <input className="inp" list="scent-list" value={d.scent} onChange={(e) => set({ scent: e.target.value })} />
         <datalist id="scent-list">
           {mainSp.scents.map((s) => (
             <option key={s} value={s} />
           ))}
         </datalist>
+      </Field>
+      <Field label={`Интенсивность запаха: ${d.scentIntensity ?? 3}/5`}>
+        <input className="inp !p-0" type="range" min={1} max={5} value={d.scentIntensity ?? 3} onChange={(e) => set({ scentIntensity: Number(e.target.value) })} />
+      </Field>
+      <Field label={`Стойкость запаха: ${d.scentPersistence ?? 3}/5`}>
+        <input className="inp !p-0" type="range" min={1} max={5} value={d.scentPersistence ?? 3} onChange={(e) => set({ scentPersistence: Number(e.target.value) })} />
+      </Field>
+      <Field label="Характер запаха" className="sm:col-span-2">
+        <TraitChips options={SCENT_TRAITS} value={d.scentTraits ?? []} onChange={(scentTraits) => set({ scentTraits })} />
       </Field>
 
       <Section>Факты крови</Section>
@@ -385,6 +394,9 @@ export function emptyDraft(state: AppState, speciesId?: string): CharDraft {
     viscosity: sp.viscosity,
     toxicity: sp.toxicity,
     scent: sp.scents[0] || "",
+    scentIntensity: sp.scentIntensity ?? 3,
+    scentPersistence: sp.scentPersistence ?? 3,
+    scentTraits: (sp.scentTraits ?? []).slice(0, 1),
     facts: [],
     condition: "Здоров",
     parents: [],

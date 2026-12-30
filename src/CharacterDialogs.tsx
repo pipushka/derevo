@@ -176,6 +176,9 @@ export function CreateDialog({
               <span>Вязкость: {rolled.viscosity}/10</span>
               <span>Токсичность: {rolled.toxicity}/10</span>
               <span>Запах: {rolled.scent || "—"}</span>
+              <span>Интенсивность: {rolled.scentIntensity}/5</span>
+              <span>Стойкость: {rolled.scentPersistence}/5</span>
+              <span>Характер: {rolled.scentTraits?.length ? rolled.scentTraits.join(", ") : "—"}</span>
             </div>
             <div className="mt-2 text-[12px] uppercase">
               {rolled.facts.length ? (
