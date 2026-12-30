@@ -102,26 +102,6 @@ export function birthChance(state: AppState, c: Character): BirthChance {
         p: same ? 1 : FLOOR,
         detail: same ? "Единственный родитель передаёт состав целиком." : "При одном родителе состав обычно повторяется — такой исход не предусмотрен.",
       });
-    } else {
-      // основатель: раса выбирается по долям внутри вида
-      const parts = c.comp.filter((x) => x.percent > 0);
-      let p = 1;
-      const names: string[] = [];
-      parts.forEach((part) => {
-        const s = sp(part.speciesId);
-        const list = s ? raceShareList(s) : [];
-        const entry = list.find((x) => x.race === part.race);
-        const share = entry ? entry.percent / 100 : 1;
-        p *= share;
-        names.push(`${label(part)} ${entry ? Math.round(entry.percent) + "%" : "—"}`);
-      });
-      add({
-        key: "race",
-        label: parts.length > 1 ? "Расы химеры" : "Раса",
-        value: parts.map(label).join(" + ") || "—",
-        p,
-        detail: `Доля расы внутри вида: ${names.join("; ")}.${parts.length > 1 ? " Химера без родителей считается как совпадение всех компонентов." : ""}`,
-      });
     }
   } else {
     const parentSpecies = parents.map((x) => primarySpeciesId(x));
@@ -173,6 +153,31 @@ export function birthChance(state: AppState, c: Character): BirthChance {
         detail: `Шанс здорового потомка у этой пары кровей — ${Math.round(h * 100)}%.`,
       });
     }
+  }
+
+  /* ---------- раса (учитывается всегда: и у основателей, и у потомков) ---------- */
+  {
+    const parts = c.comp.filter((x) => x.percent > 0);
+    let p = 1;
+    const names: string[] = [];
+    parts.forEach((part) => {
+      const s = sp(part.speciesId);
+      const list = s ? raceShareList(s) : [];
+      const entry = part.race ? list.find((x) => x.race === part.race) : undefined;
+      // раса не задана / нет в списке рас вида — доля 100% (не снижает шанс), но фактор всё равно показываем
+      const share = entry ? entry.percent / 100 : 1;
+      p *= share;
+      const who = `${part.race || "раса не указана"} (${s?.single ?? "?"})`;
+      names.push(`${who} — ${entry ? `${Math.round(entry.percent * 10) / 10}%` : "100%"}`);
+    });
+    const inherited = parents.length > 0;
+    add({
+      key: "race",
+      label: parts.length > 1 ? "Расы химеры" : "Раса",
+      value: parts.map(label).join(" + ") || "—",
+      p,
+      detail: `Доля расы внутри вида: ${names.join("; ") || "—"}.${parts.length > 1 ? " Для химеры учитывается совпадение всех компонентов." : ""}${inherited ? " Учитывается и у потомков — наравне с наследованием состава." : ""}`,
+    });
   }
 
   /* ---------- насыщенность и редкость крови ---------- */
