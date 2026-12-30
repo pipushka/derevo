@@ -40,108 +40,32 @@ const TreeContent = memo(function TreeContent({ chars, state, layout, s, selecte
       fill={PLUS_COLOR} fontSize={Math.max(8, 11 * s)} fontWeight="700"
       stroke="#323232" strokeWidth={Math.max(0.6, 0.9 * s)} paintOrder="stroke" opacity={opacity}>+</text>
   );
-  const orthogonal = (key: string, d: string, color: string, opacity: number) => (
+  const orthogonal = (key: string, d: string, color: string, opacity: number, dashed = false) => (
     <path key={key} d={d} fill="none" stroke={color} strokeWidth={lineWidth}
+      strokeDasharray={dashed ? `${N(5)} ${N(3.5)}` : undefined}
       strokeLinecap="butt" strokeLinejoin="miter" opacity={opacity} />
   );
 
-  // Плюсы в сетке партнёров. Они не заменяют линии происхождения.
-  const groupedPairKeys = new Set<string>();
-  layout.partnerGroups.forEach(({ hub, partners }) => {
-    const hp = layout.pos[hub];
-    if (!hp) return;
-    partners.forEach((partnerId, index) => {
-      const pp = layout.pos[partnerId];
-      if (!pp) return;
-      groupedPairKeys.add([hub, partnerId].sort().join("|"));
-      const left = pp.x < hp.x ? pp : hp;
-      const right = pp.x < hp.x ? hp : pp;
-      const gapX = (left.x + NODE_W + right.x) / 2;
-      const markerY = pp.y + LABEL_H + PLATE_H / 2;
-      paths.push(plus(gapX, markerY, `group-plus-${hub}-${partnerId}-${index}`, edgeOpacity([hub, partnerId])));
-    });
+  const segPath = (segments: [number, number, number, number][]) =>
+    segments.map(([x1, y1, x2, y2]) => `M${N(x1)} ${N(y1)}L${N(x2)} ${N(y2)}`).join(" ");
+
+  // Партнёрские связи: «+» между партнёрами и (для разных рядов / не соседей)
+  // прямоугольная пунктирная трасса по свободным проходам.
+  layout.partnerLinks.forEach((link) => {
+    const key = [link.a, link.b].sort().join("|");
+    const opacity = edgeOpacity([link.a, link.b]);
+    if (link.segments.length) {
+      paths.push(orthogonal(`pair-${key}`, segPath(link.segments), PARTNER_EDGE, opacity, link.dashed));
+    }
+    if (link.plus) paths.push(plus(link.plus.x, link.plus.y, `plus-${key}`, opacity));
   });
 
-  // Партнёрские связи: в одном ряду — короткая прямая; между рядами —
-  // прямоугольная трасса с одним горизонтальным участком, без плавных дуг.
-  layout.partnerPairs.forEach(([a, b]) => {
-    const pairKey = [a, b].sort().join("|");
-    if (groupedPairKeys.has(pairKey)) return;
-    const pa = layout.pos[a], pb = layout.pos[b];
-    if (!pa || !pb) return;
-    const opacity = edgeOpacity([a, b]);
-    const sameRow = Math.abs(pa.y - pb.y) < 1;
-    if (sameRow) {
-      const left = pa.x <= pb.x ? pa : pb;
-      const right = pa.x <= pb.x ? pb : pa;
-      const x1 = left.x + NODE_W;
-      const x2 = right.x;
-      const y = left.y + LABEL_H + PLATE_H / 2;
-      if (x2 > x1 + 8) paths.push(orthogonal(`pair-line-${pairKey}`, `M${N(x1)} ${N(y)}H${N(x2)}`, PARTNER_EDGE, opacity));
-      paths.push(plus((x1 + x2) / 2, y, `pair-plus-${pairKey}`, opacity));
-    } else {
-      const upper = pa.y < pb.y ? pa : pb;
-      const lower = pa.y < pb.y ? pb : pa;
-      const x1 = upper.x + NODE_W / 2;
-      const x2 = lower.x + NODE_W / 2;
-      const y1 = upper.y + NODE_H;
-      const y2 = lower.y;
-      const laneY = y1 + Math.max(8, (y2 - y1) * 0.5);
-      const d = `M${N(x1)} ${N(y1)}V${N(laneY)}H${N(x2)}V${N(y2)}`;
-      paths.push(orthogonal(`pair-route-${pairKey}`, d, PARTNER_EDGE, opacity));
-      paths.push(plus((x1 + x2) / 2, laneY, `pair-plus-${pairKey}`, opacity));
-    }
-  });
-
-  // Одна общая трасса на одну родительскую пару/тройку и поколение детей.
-  // Родительская скобка рисуется один раз, затем от неё идёт общий ствол,
-  // нижняя шина и отдельные короткие отводы к карточкам детей.
-  layout.familyRoutes.forEach(({ parentIds, childIds, track, childRow }) => {
-    const parents = parentIds.map((id) => ({ id, p: layout.pos[id] })).filter((item) => item.p);
-    const children = childIds.map((id) => ({ id, p: layout.pos[id] })).filter((item) => item.p);
-    if (!parents.length || !children.length) return;
-
-    const opacity = edgeOpacity([...parentIds, ...childIds]);
-    const parentXs = parents.map(({ p }) => p.x + NODE_W / 2).sort((a, b) => a - b);
-    const childXs = children.map(({ p }) => p.x + NODE_W / 2).sort((a, b) => a - b);
-    const parentBottom = Math.max(...parents.map(({ p }) => p.y + NODE_H));
-    const childTop = Math.min(...children.map(({ p }) => p.y));
-
-    // Дорожки семей не пересекаются: layout заранее назначает разные уровни
-    // только тем семейным диапазонам, которые накладываются по горизонтали.
-    const requestedLane = parentBottom + 10 + track * 12;
-    const parentLaneY = childTop > parentBottom + 30
-      ? Math.min(requestedLane, childTop - 20)
-      : parentBottom + Math.max(6, (childTop - parentBottom) / 2);
-    const childLaneY = childTop - 8;
-    const parentHubX = (parentXs[0] + parentXs[parentXs.length - 1]) / 2;
-    const childRailLeft = Math.min(parentHubX, ...childXs);
-    const childRailRight = Math.max(parentHubX, ...childXs);
-
-    const segments: string[] = [];
-    // Вертикальные отводы от каждого родителя и одна общая скобка.
-    parents.forEach(({ p }) => {
-      const x = p.x + NODE_W / 2;
-      segments.push(`M${N(x)} ${N(p.y + NODE_H)}V${N(parentLaneY)}`);
-    });
-    if (parentXs.length > 1) {
-      segments.push(`M${N(parentXs[0])} ${N(parentLaneY)}H${N(parentXs[parentXs.length - 1])}`);
-    }
-
-    // Один общий ствол от родительской скобки к шине детей.
-    segments.push(`M${N(parentHubX)} ${N(parentLaneY)}V${N(childLaneY)}`);
-    if (childRailRight - childRailLeft > 1) {
-      segments.push(`M${N(childRailLeft)} ${N(childLaneY)}H${N(childRailRight)}`);
-    }
-    // Ответвления к детям — только короткие вертикали, без повторения скобки.
-    children.forEach(({ p }) => {
-      const x = p.x + NODE_W / 2;
-      segments.push(`M${N(x)} ${N(childLaneY)}V${N(p.y)}`);
-    });
-
+  // Семейные трассы: у каждой семьи собственные дорожки, рассчитанные в layout,
+  // поэтому линии разных семей не сливаются и не проходят сквозь чужие карточки.
+  layout.familyRoutes.forEach(({ parentIds, childIds, segments }) => {
     paths.push(orthogonal(
-      `family-route-${parentIds.join("-")}-${childRow}-${childIds.join("-")}`,
-      segments.join(" "), EDGE, opacity,
+      `family-route-${parentIds.join("-")}-${childIds.join("-")}`,
+      segPath(segments), EDGE, edgeOpacity([...parentIds, ...childIds]),
     ));
   });
 

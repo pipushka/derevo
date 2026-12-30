@@ -55,26 +55,32 @@ function SpectrumBar({ range, onChange }: { range: BloodColorRange; onChange: (p
     onChange(which === "minus" ? { minusPosition: pos } : { plusPosition: pos });
   const lo = Math.min(range.minusPosition, range.plusPosition);
   const hi = Math.max(range.minusPosition, range.plusPosition);
+  // Крупные маркеры-«окна»: широкая рамка захватывает заметный участок спектра,
+  // цвет внутри остаётся видимым, а «−»/«+» вынесены на крупные плашки сверху и снизу.
   const handle = (which: "minus" | "plus") => {
     const pos = which === "minus" ? range.minusPosition : range.plusPosition;
     const isMinus = which === "minus";
+    const frame = isMinus ? "border-white" : "border-black";
+    const badge = isMinus ? "bg-white text-black" : "bg-black text-white";
     return (
       <div
         key={which}
-        className="pointer-events-none absolute top-0 z-10 h-full -translate-x-1/2"
+        className="pointer-events-none absolute top-0 z-10 h-full w-[clamp(72px,12%,120px)] -translate-x-1/2"
         style={{ left: `${pos}%` }}
       >
-        <div className={`flex h-full w-7 items-center justify-center border-x-[3px] text-[18px] font-bold shadow-[0_0_0_1px_rgba(0,0,0,0.6)] ${isMinus ? "border-white bg-black/45 text-white" : "border-black bg-white/60 text-black"}`}>
-          {isMinus ? "−" : "+"}
+        <div className={`relative flex h-full flex-col justify-between border-[5px] ${frame} shadow-[0_0_0_2px_rgba(255,255,255,0.35),0_0_0_4px_rgba(0,0,0,0.45)]`}>
+          <div className={`flex h-9 items-center justify-center text-[30px] font-black leading-none ${badge}`}>{isMinus ? "−" : "+"}</div>
+          <div className={`absolute inset-y-9 left-1/2 w-px -translate-x-1/2 ${isMinus ? "bg-white/80" : "bg-black/80"}`} />
+          <div className={`flex h-9 items-center justify-center text-[30px] font-black leading-none ${badge}`}>{isMinus ? "−" : "+"}</div>
         </div>
       </div>
     );
   };
   return (
-    <div className="px-3.5">
+    <div className="px-14">
       <div
         ref={ref}
-        className="relative -mx-0 h-20 cursor-ew-resize touch-none select-none rounded border border-white/40"
+        className="relative h-36 cursor-ew-resize touch-none select-none rounded border border-white/40"
         style={{ background: bloodRangeGradient(range) }}
         onPointerDown={(e) => {
           const pos = posFrom(e.clientX);

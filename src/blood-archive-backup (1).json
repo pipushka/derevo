@@ -1,0 +1,5407 @@
+{
+  "version": 2,
+  "species": [
+    {
+      "id": "sp1",
+      "name": "Алкалиты",
+      "single": "Алкалит",
+      "color": "#84d2a2",
+      "bloodColor": "#0edd7c",
+      "bloodBaseColors": {
+        "R": "#0edd7c",
+        "RE": "#0edd7c",
+        "E": "#0edd7c"
+      },
+      "races": [
+        "Инсектоморф",
+        "Ихлориан"
+      ],
+      "bloodFreq": {
+        "R+": 3,
+        "R-": 23,
+        "RE+": 9,
+        "RE-": 47,
+        "E+": 6,
+        "E-": 12
+      },
+      "viscosityEnabled": true,
+      "viscosity": 4,
+      "viscosityRandom": 1,
+      "gradientChance": 5,
+      "toxicity": 9,
+      "toxicityRandom": 2,
+      "scents": [
+        "Химический",
+        "Гнилостный",
+        "Химическо-гнилостный"
+      ],
+      "colorBlendChance": 100,
+      "raceMixChance": 15,
+      "facts": [
+        {
+          "id": "f17977342658380b50",
+          "text": "Долгая регенерация",
+          "sentiment": "neutral",
+          "chance": 50
+        },
+        {
+          "id": "fmxxon2p0wwf0",
+          "text": "Пластины",
+          "sentiment": "neutral",
+          "chance": 70
+        },
+        {
+          "id": "fmxxqq4i9yd1o",
+          "text": "Кровь оставляет химические ожоги",
+          "sentiment": "negative",
+          "chance": 45
+        }
+      ],
+      "bloodRanges": {
+        "R": {
+          "start": "#568500",
+          "end": "#0d3f54",
+          "direction": "forward",
+          "minusPosition": 0,
+          "plusPosition": 100
+        },
+        "RE": {
+          "start": "#81b80a",
+          "end": "#0ca1ac",
+          "direction": "forward",
+          "minusPosition": 0,
+          "plusPosition": 100
+        },
+        "E": {
+          "start": "#aeff00",
+          "end": "#00fbff",
+          "direction": "forward",
+          "minusPosition": 0,
+          "plusPosition": 100
+        }
+      }
+    },
+    {
+      "id": "sp2",
+      "name": "Автофомы",
+      "single": "Автофом",
+      "color": "#df9b4e",
+      "bloodColor": "#e0691a",
+      "bloodBaseColors": {
+        "R": "#e0691a",
+        "RE": "#e0691a",
+        "E": "#e0691a"
+      },
+      "races": [
+        "Тавр",
+        "Эквиус"
+      ],
+      "bloodFreq": {
+        "R+": 12,
+        "R-": 8,
+        "RE+": 42,
+        "RE-": 23,
+        "E+": 9,
+        "E-": 6
+      },
+      "viscosityEnabled": true,
+      "viscosity": 7,
+      "viscosityRandom": 1,
+      "gradientChance": 52,
+      "toxicity": 2,
+      "toxicityRandom": 0,
+      "scents": [
+        "Металлический",
+        "Химический",
+        "Минеральный",
+        "Металлически-химический",
+        "Металлически-минеральный",
+        "Минерально-химический"
+      ],
+      "colorBlendChance": 100,
+      "raceMixChance": 33,
+      "facts": [
+        {
+          "id": "fmxxq39afdywy",
+          "text": "Шизофренический спектр",
+          "sentiment": "negative",
+          "chance": 10
+        },
+        {
+          "id": "fmxxq3n3o3qte",
+          "text": "РАС",
+          "sentiment": "negative",
+          "chance": 40
+        },
+        {
+          "id": "fmxxq3uzr07hl",
+          "text": "Социопатия",
+          "sentiment": "negative",
+          "chance": 50
+        },
+        {
+          "id": "fmxxq429hrudf",
+          "text": "Предрасположенность к ржавчине",
+          "sentiment": "negative",
+          "chance": 40
+        },
+        {
+          "id": "fmxxq4lnv1dj6",
+          "text": "Силиконовые части",
+          "sentiment": "neutral",
+          "chance": 50
+        },
+        {
+          "id": "fmxxq4tu96i8v",
+          "text": "Приспособляемость организма (замена частей)",
+          "sentiment": "positive",
+          "chance": 40
+        },
+        {
+          "id": "fmxxq5b9ey3lv",
+          "text": "Небольшое воспламенение крови",
+          "sentiment": "neutral",
+          "chance": 20
+        },
+        {
+          "id": "fmxxq5tmtp7mu",
+          "text": "Железные пластины",
+          "sentiment": "neutral",
+          "chance": 70
+        },
+        {
+          "id": "fmxxq76tdjd0w",
+          "text": "Латексные части",
+          "sentiment": "neutral",
+          "chance": 25
+        },
+        {
+          "id": "fmxxq7kdy41ql",
+          "text": "Нечеловеческий рацион (ест не только еду)",
+          "sentiment": "positive",
+          "chance": 35
+        },
+        {
+          "id": "fmxxq877oic8l",
+          "text": "Невосприимчивость к ядам, отравлениям",
+          "sentiment": "positive",
+          "chance": 70
+        }
+      ],
+      "bloodRanges": {
+        "R": {
+          "start": "#873512",
+          "end": "#845615",
+          "direction": "forward",
+          "minusPosition": 0,
+          "plusPosition": 100
+        },
+        "RE": {
+          "start": "#a73301",
+          "end": "#c67c15",
+          "direction": "forward",
+          "minusPosition": 0,
+          "plusPosition": 100
+        },
+        "E": {
+          "start": "#ff4000",
+          "end": "#ff8800",
+          "direction": "forward",
+          "minusPosition": 0,
+          "plusPosition": 100
+        }
+      }
+    },
+    {
+      "id": "sp3",
+      "name": "Медикаллы",
+      "single": "Медикалл",
+      "color": "#bdc2be",
+      "bloodColor": "#ebe5e7",
+      "bloodBaseColors": {
+        "R": "#ebe5e7",
+        "RE": "#ebe5e7",
+        "E": "#ebe5e7"
+      },
+      "races": [
+        "Вульпин",
+        "Мустелон"
+      ],
+      "bloodFreq": {
+        "R+": 8,
+        "R-": 6,
+        "RE+": 48,
+        "RE-": 19,
+        "E+": 16,
+        "E-": 3
+      },
+      "viscosityEnabled": true,
+      "viscosity": 1,
+      "viscosityRandom": 0,
+      "gradientChance": 5,
+      "toxicity": 3,
+      "toxicityRandom": 2,
+      "scents": [
+        "Химический"
+      ],
+      "colorBlendChance": 100,
+      "raceMixChance": 49,
+      "facts": [
+        {
+          "id": "fmxxqcbwsftu2",
+          "text": "Повышенная регенерация",
+          "sentiment": "positive",
+          "chance": 60
+        },
+        {
+          "id": "fmxxqcl91z30b",
+          "text": "Кровь подходит для создания обезболивающих",
+          "sentiment": "neutral",
+          "chance": 70
+        },
+        {
+          "id": "fmxxqdzmjhh9l",
+          "text": "Кровь подходит для создания антибиотиков",
+          "sentiment": "neutral",
+          "chance": 15
+        },
+        {
+          "id": "fmxxqe9c56rj7",
+          "text": "Кровь подходит для создания противовирусных",
+          "sentiment": "neutral",
+          "chance": 45
+        },
+        {
+          "id": "fmxxqeu77g8oe",
+          "text": "Кровь подходит для создания седативных",
+          "sentiment": "neutral",
+          "chance": 50
+        },
+        {
+          "id": "fmxxqf4ysids9",
+          "text": "Кровь подходит для создания ядов/противоядий",
+          "sentiment": "neutral",
+          "chance": 25
+        },
+        {
+          "id": "fmxxqfhlajro7",
+          "text": "Вечно опьянённое состояние ",
+          "sentiment": "negative",
+          "chance": 47
+        },
+        {
+          "id": "fmxxqgjy4y00o",
+          "text": "Возможность выжить без органов ",
+          "sentiment": "positive",
+          "chance": 35
+        }
+      ],
+      "bloodRanges": {
+        "R": {
+          "start": "#e1dbdc",
+          "end": "#ebe7e5",
+          "direction": "forward",
+          "minusPosition": 0,
+          "plusPosition": 26
+        },
+        "RE": {
+          "start": "#e6e0e1",
+          "end": "#eee7e7",
+          "direction": "forward",
+          "minusPosition": 0,
+          "plusPosition": 48
+        },
+        "E": {
+          "start": "#ffffff",
+          "end": "#fffafa",
+          "direction": "forward",
+          "minusPosition": 0,
+          "plusPosition": 100
+        }
+      }
+    },
+    {
+      "id": "sp4",
+      "name": "Вэнеиты",
+      "single": "Вэнеит",
+      "color": "#e09a9a",
+      "bloodColor": "#bc1010",
+      "bloodBaseColors": {
+        "R": "#bc1010",
+        "RE": "#bc1010",
+        "E": "#bc1010"
+      },
+      "races": [
+        "Инари",
+        "Вивер"
+      ],
+      "bloodFreq": {
+        "R+": 12,
+        "R-": 1,
+        "RE+": 38,
+        "RE-": 19,
+        "E+": 24,
+        "E-": 6
+      },
+      "viscosityEnabled": false,
+      "viscosity": 0,
+      "viscosityRandom": 1,
+      "gradientChance": 0,
+      "toxicity": 4,
+      "toxicityRandom": 1,
+      "scents": [
+        "Сладкий",
+        "Кислый",
+        "Горький",
+        "Животный"
+      ],
+      "colorBlendChance": 70,
+      "raceMixChance": 50,
+      "facts": [
+        {
+          "id": "fmxxqkg5l2fjk",
+          "text": "Состояние вечно изменённого сознания",
+          "sentiment": "negative",
+          "chance": 45
+        },
+        {
+          "id": "fmxxqkwmrpkby",
+          "text": "Повышенная регенерация",
+          "sentiment": "positive",
+          "chance": 60
+        },
+        {
+          "id": "fmxxql6be2bog",
+          "text": "Повышенная агрессивность",
+          "sentiment": "negative",
+          "chance": 30
+        },
+        {
+          "id": "fmxxqln9kitvg",
+          "text": "Повышенный рост волос",
+          "sentiment": "neutral",
+          "chance": 50
+        },
+        {
+          "id": "fmxxqodzgyqcm",
+          "text": "Иммунитет к яду",
+          "sentiment": "positive",
+          "chance": 60
+        }
+      ],
+      "bloodRanges": {
+        "R": {
+          "start": "#5b0606",
+          "end": "#5a0720",
+          "direction": "forward",
+          "minusPosition": 100,
+          "plusPosition": 0
+        },
+        "RE": {
+          "start": "#ab0707",
+          "end": "#83011b",
+          "direction": "forward",
+          "minusPosition": 100,
+          "plusPosition": 0
+        },
+        "E": {
+          "start": "#f50000",
+          "end": "#ff004c",
+          "direction": "forward",
+          "minusPosition": 100,
+          "plusPosition": 0
+        }
+      }
+    },
+    {
+      "id": "sp5",
+      "name": "Леврои",
+      "single": "Леврой",
+      "color": "#b08ec2",
+      "bloodColor": "#793fe4",
+      "bloodBaseColors": {
+        "R": "#793fe4",
+        "RE": "#793fe4",
+        "E": "#793fe4"
+      },
+      "races": [
+        "Осэннус",
+        "Одиасэн"
+      ],
+      "bloodFreq": {
+        "R+": 2,
+        "R-": 12,
+        "RE+": 5,
+        "RE-": 63,
+        "E+": 1,
+        "E-": 17
+      },
+      "viscosityEnabled": true,
+      "viscosity": 6,
+      "viscosityRandom": 1,
+      "gradientChance": 75,
+      "toxicity": 7,
+      "toxicityRandom": 2,
+      "scents": [
+        "Водный",
+        "Озоновый"
+      ],
+      "colorBlendChance": 100,
+      "raceMixChance": 5,
+      "facts": [
+        {
+          "id": "fmxxqu0z1a5yd",
+          "text": "Агрессия к представителям своего вида",
+          "sentiment": "negative",
+          "chance": 50
+        },
+        {
+          "id": "fmxxqv69t7575",
+          "text": "Повышенная потребность в увлажнении",
+          "sentiment": "negative",
+          "chance": 55
+        }
+      ],
+      "bloodRanges": {
+        "R": {
+          "start": "#510061",
+          "end": "#003647",
+          "direction": "backward",
+          "minusPosition": 100,
+          "plusPosition": 0
+        },
+        "RE": {
+          "start": "#a804be",
+          "end": "#009dbd",
+          "direction": "backward",
+          "minusPosition": 93,
+          "plusPosition": 5
+        },
+        "E": {
+          "start": "#c800ff",
+          "end": "#009dff",
+          "direction": "backward",
+          "minusPosition": 100,
+          "plusPosition": 0
+        }
+      }
+    },
+    {
+      "id": "sp6",
+      "name": "Фламмийцы",
+      "single": "Фламмиец",
+      "color": "#e8dca1",
+      "bloodColor": "#efe70b",
+      "bloodBaseColors": {
+        "R": "#efe70b",
+        "RE": "#efe70b",
+        "E": "#efe70b"
+      },
+      "races": [
+        "Драгонид",
+        "Сетир",
+        "Канис",
+        "Менивр"
+      ],
+      "bloodFreq": {
+        "R+": 13,
+        "R-": 15,
+        "RE+": 39,
+        "RE-": 18,
+        "E+": 13,
+        "E-": 2
+      },
+      "viscosityEnabled": true,
+      "viscosity": 5,
+      "viscosityRandom": 1,
+      "gradientChance": 35,
+      "toxicity": 9,
+      "toxicityRandom": 1,
+      "scents": [
+        "Дымный",
+        "Гнилостный"
+      ],
+      "colorBlendChance": 100,
+      "raceMixChance": 76,
+      "facts": [
+        {
+          "id": "fmxxqyibsjc0a",
+          "text": "Склонность к неконтролируемому самовоспламенению",
+          "sentiment": "negative",
+          "chance": 20
+        },
+        {
+          "id": "fmxxqytiy9mej",
+          "text": "Склонность к гниению",
+          "sentiment": "negative",
+          "chance": 35
+        },
+        {
+          "id": "fmxxqzpc51ix5",
+          "text": "Кремневые части тела (для выбивания искр)",
+          "sentiment": "neutral",
+          "chance": 45
+        }
+      ],
+      "bloodRanges": {
+        "R": {
+          "start": "#617401",
+          "end": "#755c00",
+          "direction": "backward",
+          "minusPosition": 2,
+          "plusPosition": 98
+        },
+        "RE": {
+          "start": "#aacc00",
+          "end": "#ffd500",
+          "direction": "backward",
+          "minusPosition": 2,
+          "plusPosition": 97
+        },
+        "E": {
+          "start": "#d4ff00",
+          "end": "#ffd500",
+          "direction": "backward",
+          "minusPosition": 1,
+          "plusPosition": 99
+        }
+      }
+    },
+    {
+      "id": "sp7",
+      "name": "Хрониксы",
+      "single": "Хроникс",
+      "color": "#85796f",
+      "bloodColor": "#563d2f",
+      "bloodBaseColors": {
+        "R": "#563d2f",
+        "RE": "#563d2f",
+        "E": "#563d2f"
+      },
+      "races": [
+        "Корнус",
+        "Испинид"
+      ],
+      "bloodFreq": {
+        "R+": 14,
+        "R-": 4,
+        "RE+": 49,
+        "RE-": 9,
+        "E+": 18,
+        "E-": 6
+      },
+      "viscosityEnabled": true,
+      "viscosity": 3,
+      "viscosityRandom": 2,
+      "gradientChance": 35,
+      "toxicity": 1,
+      "toxicityRandom": 1,
+      "scents": [
+        "Вызывает першение в горле"
+      ],
+      "colorBlendChance": 55,
+      "raceMixChance": 50,
+      "facts": [
+        {
+          "id": "fmxxr5g1djs49",
+          "text": "Невосприимчивость к боли и холоду",
+          "sentiment": "positive",
+          "chance": 35
+        },
+        {
+          "id": "fmxxr5vpt1wef",
+          "text": "Невосприимчивость к высоким и низким частотам",
+          "sentiment": "positive",
+          "chance": 15
+        },
+        {
+          "id": "fmxxr6a6n5dnh",
+          "text": "Новообразования на местах травм",
+          "sentiment": "negative",
+          "chance": 30
+        }
+      ]
+    },
+    {
+      "id": "sp8",
+      "name": "Аквилиты",
+      "single": "Аквилит",
+      "color": "#91cdd9",
+      "bloodColor": "#cddde4",
+      "bloodBaseColors": {
+        "R": "#cddde4",
+        "RE": "#cddde4",
+        "E": "#cddde4"
+      },
+      "races": [
+        "Мантис",
+        "Никс"
+      ],
+      "bloodFreq": {
+        "R+": 12,
+        "R-": 7,
+        "RE+": 36,
+        "RE-": 25,
+        "E+": 14,
+        "E-": 6
+      },
+      "viscosityEnabled": true,
+      "viscosity": 0,
+      "viscosityRandom": 0,
+      "gradientChance": 10,
+      "toxicity": 0,
+      "toxicityRandom": 0,
+      "scents": [
+        "Отсутсвует"
+      ],
+      "colorBlendChance": 97,
+      "raceMixChance": 50,
+      "facts": [
+        {
+          "id": "fmxxr9ojzigv8",
+          "text": "Гладкий мозг",
+          "sentiment": "negative",
+          "chance": 45
+        },
+        {
+          "id": "fmxxra6dytd73",
+          "text": "Невосприимчивость к боли",
+          "sentiment": "positive",
+          "chance": 30
+        }
+      ]
+    },
+    {
+      "id": "sp9",
+      "name": "Вентуры",
+      "single": "Вентур",
+      "color": "#808185",
+      "bloodColor": "#4e4841",
+      "bloodBaseColors": {
+        "R": "#4e4841",
+        "RE": "#4e4841",
+        "E": "#4e4841"
+      },
+      "races": [
+        "Сарвит",
+        "Леммуриец"
+      ],
+      "bloodFreq": {
+        "R+": 14,
+        "R-": 4,
+        "RE+": 40,
+        "RE-": 17,
+        "E+": 17,
+        "E-": 8
+      },
+      "viscosityEnabled": true,
+      "viscosity": 2,
+      "viscosityRandom": 1,
+      "gradientChance": 35,
+      "toxicity": 1,
+      "toxicityRandom": 0,
+      "scents": [
+        "Вызывет чих"
+      ],
+      "colorBlendChance": 55,
+      "raceMixChance": 50,
+      "facts": [
+        {
+          "id": "fmxxrdmvd9xp3",
+          "text": "Невосприимчивость к боли",
+          "sentiment": "positive",
+          "chance": 60
+        }
+      ]
+    },
+    {
+      "id": "sp10",
+      "name": "Флессианты",
+      "single": "Флессиант",
+      "color": "#d283bd",
+      "bloodColor": "#653448",
+      "bloodBaseColors": {
+        "R": "#653448",
+        "RE": "#653448",
+        "E": "#653448"
+      },
+      "races": [
+        "Парфей",
+        "Хойлен"
+      ],
+      "bloodFreq": {
+        "R+": 10,
+        "R-": 3,
+        "RE+": 43,
+        "RE-": 31,
+        "E+": 8,
+        "E-": 5
+      },
+      "viscosityEnabled": true,
+      "viscosity": 10,
+      "viscosityRandom": 2,
+      "gradientChance": 97,
+      "toxicity": 2,
+      "toxicityRandom": 0,
+      "scents": [
+        "Сладковатый"
+      ],
+      "colorBlendChance": 100,
+      "raceMixChance": 50,
+      "facts": [
+        {
+          "id": "fmxxrgfekefal",
+          "text": "Склонность к раковым заболеванием",
+          "sentiment": "negative",
+          "chance": 70
+        },
+        {
+          "id": "fmxxrhvcsq7oz",
+          "text": "Невосприимчивость к боли",
+          "sentiment": "neutral",
+          "chance": 100
+        },
+        {
+          "id": "fmxxri4hwak7m",
+          "text": "Склонность к ожирению",
+          "sentiment": "negative",
+          "chance": 30
+        },
+        {
+          "id": "fmxxritkby9mf",
+          "text": "Склонность к РАС",
+          "sentiment": "negative",
+          "chance": 45
+        }
+      ]
+    },
+    {
+      "id": "sp11",
+      "name": "Электы",
+      "single": "Элект",
+      "color": "#495fd0",
+      "bloodColor": "#3c3a4b",
+      "bloodBaseColors": {
+        "R": "#3c3a4b",
+        "RE": "#3c3a4b",
+        "E": "#3c3a4b"
+      },
+      "races": [
+        "Гарпир",
+        "Крикспер"
+      ],
+      "bloodFreq": {
+        "R+": 9,
+        "R-": 8,
+        "RE+": 42,
+        "RE-": 16,
+        "E+": 18,
+        "E-": 6
+      },
+      "viscosityEnabled": true,
+      "viscosity": 1,
+      "viscosityRandom": 0,
+      "gradientChance": 83,
+      "toxicity": 3,
+      "toxicityRandom": 1,
+      "scents": [
+        "Едкий"
+      ],
+      "colorBlendChance": 80,
+      "raceMixChance": 20,
+      "facts": [
+        {
+          "id": "fmxxrww0mhffq",
+          "text": "Ментальная нестабильность",
+          "sentiment": "negative",
+          "chance": 50
+        }
+      ]
+    },
+    {
+      "id": "sp12",
+      "name": "Карнэморы",
+      "single": "Карнэмор",
+      "color": "#787878",
+      "bloodColor": "#1f1e1f",
+      "bloodBaseColors": {
+        "R": "#1f1e1f",
+        "RE": "#1f1e1f",
+        "E": "#1f1e1f"
+      },
+      "races": [
+        "Веспертилин",
+        "Мурид"
+      ],
+      "bloodFreq": {
+        "R+": 7,
+        "R-": 2,
+        "RE+": 54,
+        "RE-": 16,
+        "E+": 16,
+        "E-": 5
+      },
+      "viscosityEnabled": true,
+      "viscosity": 9,
+      "viscosityRandom": 1,
+      "gradientChance": 90,
+      "toxicity": 4,
+      "toxicityRandom": 1,
+      "scents": [
+        "Нейтральный"
+      ],
+      "colorBlendChance": 80,
+      "raceMixChance": 10,
+      "facts": [
+        {
+          "id": "fmxxs22lr8d2p",
+          "text": "Склонность к каннибализму",
+          "sentiment": "negative",
+          "chance": 45
+        },
+        {
+          "id": "fmxxs29jh9610",
+          "text": "Склонность к девиациям",
+          "sentiment": "negative",
+          "chance": 60
+        }
+      ]
+    },
+    {
+      "id": "sp13",
+      "name": "Мистранцы",
+      "single": "Мистранец",
+      "color": "#a654c4",
+      "bloodColor": "#ea1f81",
+      "bloodBaseColors": {
+        "R": "#ea1f81",
+        "RE": "#ea1f81",
+        "E": "#ea1f81"
+      },
+      "races": [],
+      "bloodFreq": {
+        "R+": 11,
+        "R-": 0,
+        "RE+": 79,
+        "RE-": 2,
+        "E+": 7,
+        "E-": 1
+      },
+      "viscosityEnabled": true,
+      "viscosity": 5,
+      "viscosityRandom": 2,
+      "gradientChance": 70,
+      "toxicity": 8,
+      "toxicityRandom": 4,
+      "scents": [
+        "Нейтральный"
+      ],
+      "colorBlendChance": 70,
+      "raceMixChance": 50,
+      "facts": [
+        {
+          "id": "fmxxs48aqlgst",
+          "text": "Повышенная агрессия",
+          "sentiment": "negative",
+          "chance": 57
+        }
+      ]
+    }
+  ],
+  "pairRules": [],
+  "characters": [
+    {
+      "name": "Адамант",
+      "surname": "Люциррел Виан",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Инсектоморф",
+          "percent": 100
+        }
+      ],
+      "blood": "E+",
+      "color": "#20dbe6",
+      "color2": "#6cda9d",
+      "gradient": false,
+      "viscosity": 2,
+      "toxicity": 6,
+      "scent": "Тошнотворный",
+      "facts": [
+        {
+          "id": "f17977342658380b50",
+          "text": "Долгая регенерация",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "fmxxon2p0wwf0",
+          "text": "Пластины",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "fmxxqq4i9yd1o",
+          "text": "Кровь оставляет химические ожоги",
+          "sentiment": "negative",
+          "source": "АЛКАЛИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2249,
+      "deathYear": 2497,
+      "id": "p41",
+      "socialRelations": []
+    },
+    {
+      "name": "Приста",
+      "surname": "Морфес Виан",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Инсектоморф",
+          "percent": 100
+        }
+      ],
+      "blood": "RE+",
+      "color": "#20e6cb",
+      "color2": "#6dd796",
+      "gradient": false,
+      "viscosity": 2,
+      "toxicity": 6,
+      "scent": "Тошнотворный",
+      "facts": [
+        {
+          "id": "fmxxon2p0wwf0",
+          "text": "Пластины",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "fmxxqq4i9yd1o",
+          "text": "Кровь оставляет химические ожоги",
+          "sentiment": "negative",
+          "source": "АЛКАЛИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p41"
+      ],
+      "partners": [
+        "p44"
+      ],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2377,
+      "deathYear": 2617,
+      "id": "p42",
+      "socialRelations": []
+    },
+    {
+      "name": "Присцилла",
+      "surname": "Дренноу Виан",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Инсектоморф",
+          "percent": 100
+        }
+      ],
+      "blood": "E+",
+      "color": "#39efbd",
+      "color2": "#6adca0",
+      "gradient": false,
+      "viscosity": 2,
+      "toxicity": 9,
+      "scent": "Тошнотворный",
+      "facts": [
+        {
+          "id": "f17977342658380b50",
+          "text": "Долгая регенерация",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "fmxxon2p0wwf0",
+          "text": "Пластины",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "fmxxqq4i9yd1o",
+          "text": "Кровь оставляет химические ожоги",
+          "sentiment": "negative",
+          "source": "АЛКАЛИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p41"
+      ],
+      "partners": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2377,
+      "deathYear": 2981,
+      "id": "p43",
+      "socialRelations": []
+    },
+    {
+      "name": "Авей",
+      "surname": "Ксенопсилла Виан (Войер)",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Инсектоморф",
+          "percent": 100
+        }
+      ],
+      "blood": "R-",
+      "color": "#609554",
+      "color2": "#68dfa2",
+      "gradient": false,
+      "viscosity": 4,
+      "toxicity": 7,
+      "scent": "Тошнотворный",
+      "facts": [
+        {
+          "id": "fmxxon2p0wwf0",
+          "text": "Пластины",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p53",
+        "p56"
+      ],
+      "partners": [
+        "p42"
+      ],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2402,
+      "deathYear": 2981,
+      "socialRelations": [],
+      "id": "p44"
+    },
+    {
+      "name": "Арабелла",
+      "surname": "Винион Виан",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Инсектоморф",
+          "percent": 100
+        }
+      ],
+      "blood": "RE+",
+      "color": "#1cf9a4",
+      "color2": "#63e2a0",
+      "gradient": false,
+      "viscosity": 2,
+      "toxicity": 7,
+      "scent": "Тошнотворный",
+      "facts": [
+        {
+          "id": "fmxxon2p0wwf0",
+          "text": "Пластины",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p43"
+      ],
+      "partners": [
+        "p65"
+      ],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2578,
+      "deathYear": 2647,
+      "id": "p45",
+      "socialRelations": []
+    },
+    {
+      "name": "Карлай",
+      "surname": "Резмар Виан",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Инсектоморф",
+          "percent": 100
+        }
+      ],
+      "blood": "RE+",
+      "color": "#0ddcda",
+      "color2": "#71cf90",
+      "gradient": false,
+      "viscosity": 3,
+      "toxicity": 6,
+      "scent": "Амиачный",
+      "facts": [
+        {
+          "id": "fmxxon2p0wwf0",
+          "text": "Пластины",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "fmxxqq4i9yd1o",
+          "text": "Кровь оставляет химические ожоги",
+          "sentiment": "negative",
+          "source": "АЛКАЛИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p42"
+      ],
+      "partners": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2498,
+      "deathYear": 2980,
+      "id": "p46",
+      "socialRelations": []
+    },
+    {
+      "name": "Шарлотта",
+      "surname": "Мариандел Виан",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Инсектоморф",
+          "percent": 100
+        }
+      ],
+      "blood": "RE+",
+      "color": "#10d995",
+      "color2": "#21e9cd",
+      "gradient": false,
+      "viscosity": 3,
+      "toxicity": 9,
+      "scent": "Тошнотворный",
+      "facts": [
+        {
+          "id": "fmxxon2p0wwf0",
+          "text": "Пластины",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "fmxxqq4i9yd1o",
+          "text": "Кровь оставляет химические ожоги",
+          "sentiment": "negative",
+          "source": "АЛКАЛИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p42"
+      ],
+      "partners": [
+        "p50"
+      ],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2498,
+      "deathYear": 2649,
+      "id": "p47",
+      "socialRelations": []
+    },
+    {
+      "name": "Джейн",
+      "surname": "Проциона Виан",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Инсектоморф",
+          "percent": 100
+        }
+      ],
+      "blood": "RE+",
+      "color": "#5fbc94",
+      "color2": "#56a166",
+      "gradient": false,
+      "viscosity": 3,
+      "toxicity": 6,
+      "scent": "Тошнотворный",
+      "facts": [
+        {
+          "id": "fmxxon2p0wwf0",
+          "text": "Пластины",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "fmxxqq4i9yd1o",
+          "text": "Кровь оставляет химические ожоги",
+          "sentiment": "negative",
+          "source": "АЛКАЛИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p44",
+        "p42"
+      ],
+      "partners": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2503,
+      "deathYear": 3010,
+      "id": "p48",
+      "socialRelations": []
+    },
+    {
+      "name": "Эстли",
+      "surname": "Келли Аймош",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Инсектоморф",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#435d41",
+      "color2": "#70e39a",
+      "gradient": false,
+      "viscosity": 2,
+      "toxicity": 8,
+      "scent": "Тошнотворный",
+      "facts": [
+        {
+          "id": "f17977342658380b50",
+          "text": "Долгая регенерация",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "fmxxon2p0wwf0",
+          "text": "Пластины",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p47"
+      ],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2502,
+      "deathYear": 2649,
+      "id": "p50",
+      "socialRelations": []
+    },
+    {
+      "name": "Райс",
+      "surname": "Кэролайн Виан",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Инсектоморф",
+          "percent": 100
+        }
+      ],
+      "blood": "RE+",
+      "color": "#2c9466",
+      "color2": "#1ebd89",
+      "gradient": false,
+      "viscosity": 3,
+      "toxicity": 6,
+      "scent": "Тошнотворный",
+      "facts": [
+        {
+          "id": "fmxxon2p0wwf0",
+          "text": "Пластины",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "fmxxqq4i9yd1o",
+          "text": "Кровь оставляет химические ожоги",
+          "sentiment": "negative",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "f17977342658380b50",
+          "text": "Долгая регенерация",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p47",
+        "p50"
+      ],
+      "partners": [
+        "p131"
+      ],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2636,
+      "deathYear": 2981,
+      "id": "p51",
+      "socialRelations": []
+    },
+    {
+      "name": "Райан",
+      "surname": "Джейн Виан",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Инсектоморф",
+          "percent": 100
+        }
+      ],
+      "blood": "E+",
+      "color": "#22c27b",
+      "color2": "#12bc7f",
+      "gradient": false,
+      "viscosity": 3,
+      "toxicity": 9,
+      "scent": "Тошнотворный",
+      "facts": [
+        {
+          "id": "fmxxon2p0wwf0",
+          "text": "Пластины",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "f17977342658380b50",
+          "text": "Долгая регенерация",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "fmxxqq4i9yd1o",
+          "text": "Кровь оставляет химические ожоги",
+          "sentiment": "negative",
+          "source": "АЛКАЛИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p47",
+        "p50"
+      ],
+      "partners": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2636,
+      "id": "p52",
+      "socialRelations": []
+    },
+    {
+      "name": "Адена",
+      "surname": "Иллей Войер",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Инсектоморф",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#399850",
+      "color2": "#70de9f",
+      "gradient": false,
+      "viscosity": 3,
+      "toxicity": 5,
+      "scent": "Тошнотворный",
+      "facts": [
+        {
+          "id": "fmxxon2p0wwf0",
+          "text": "Пластины",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p56"
+      ],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2330,
+      "socialRelations": [],
+      "id": "p53"
+    },
+    {
+      "name": "Даустлин",
+      "surname": "Миневра Войер",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Инсектоморф",
+          "percent": 100
+        }
+      ],
+      "blood": "R-",
+      "color": "#2c7b26",
+      "color2": "#3b5c00",
+      "gradient": false,
+      "viscosity": 4,
+      "toxicity": 6,
+      "scent": "Амиачный",
+      "facts": [],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p53"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2339,
+      "id": "p56"
+    },
+    {
+      "name": "Обри",
+      "surname": "Азаршан Войер",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Инсектоморф",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#307f2d",
+      "color2": "#40922a",
+      "gradient": false,
+      "viscosity": 4,
+      "toxicity": 6,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxon2p0wwf0",
+          "text": "Пластины",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p56",
+        "p53"
+      ],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2406,
+      "id": "p57"
+    },
+    {
+      "name": "Анджель",
+      "surname": "Ландо Войер",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Инсектоморф",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#358f43",
+      "color2": "#53991e",
+      "gradient": false,
+      "viscosity": 3,
+      "toxicity": 6,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxon2p0wwf0",
+          "text": "Пластины",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p56",
+        "p53"
+      ],
+      "partners": [
+        "p59"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2410,
+      "id": "p58"
+    },
+    {
+      "name": "Эсмер",
+      "surname": "Дендрала Сомерсет",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Инсектоморф",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#5d954d",
+      "color2": "#777a90",
+      "gradient": false,
+      "viscosity": 4,
+      "toxicity": 10,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "f17977342658380b50",
+          "text": "Долгая регенерация",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "fmxxon2p0wwf0",
+          "text": "Пластины",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "fmxxqq4i9yd1o",
+          "text": "Кровь оставляет химические ожоги",
+          "sentiment": "negative",
+          "source": "АЛКАЛИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p58"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2406,
+      "id": "p59"
+    },
+    {
+      "name": "Хортенс",
+      "surname": "Олаш Войер",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Инсектоморф",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#3d9146",
+      "color2": "#64a23b",
+      "gradient": false,
+      "viscosity": 4,
+      "toxicity": 10,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "f17977342658380b50",
+          "text": "Долгая регенерация",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "fmxxon2p0wwf0",
+          "text": "Пластины",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "fmxxqq4i9yd1o",
+          "text": "Кровь оставляет химические ожоги",
+          "sentiment": "negative",
+          "source": "АЛКАЛИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p58",
+        "p59"
+      ],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2510,
+      "id": "p60"
+    },
+    {
+      "name": "Тревон",
+      "surname": "Шай Войер",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Инсектоморф",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#377135",
+      "color2": "#679d41",
+      "gradient": false,
+      "viscosity": 3,
+      "toxicity": 8,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxqq4i9yd1o",
+          "text": "Кровь оставляет химические ожоги",
+          "sentiment": "negative",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "fmxxon2p0wwf0",
+          "text": "Пластины",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p59",
+        "p58"
+      ],
+      "partners": [
+        "p62"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2510,
+      "id": "p61"
+    },
+    {
+      "name": "Дезири",
+      "surname": "Иша Тальт",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Ихлориан",
+          "percent": 100
+        }
+      ],
+      "blood": "R-",
+      "color": "#225028",
+      "color2": "#a9c65c",
+      "gradient": false,
+      "viscosity": 4,
+      "toxicity": 10,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "f17977342658380b50",
+          "text": "Долгая регенерация",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "fmxxon2p0wwf0",
+          "text": "Пластины",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p61"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2516,
+      "id": "p62"
+    },
+    {
+      "name": "Фран",
+      "surname": "Крилль Тальт",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Ихлориан",
+          "percent": 100
+        }
+      ],
+      "blood": "R-",
+      "color": "#2f5c34",
+      "color2": "#3c6b1b",
+      "gradient": false,
+      "viscosity": 4,
+      "toxicity": 10,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxon2p0wwf0",
+          "text": "Пластины",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p61",
+        "p62"
+      ],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2584,
+      "id": "p63"
+    },
+    {
+      "name": "Астеро",
+      "surname": "Комали Тальт",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Инсектоморф",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#397238",
+      "color2": "#41762d",
+      "gradient": false,
+      "viscosity": 3,
+      "toxicity": 7,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxqq4i9yd1o",
+          "text": "Кровь оставляет химические ожоги",
+          "sentiment": "negative",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "f17977342658380b50",
+          "text": "Долгая регенерация",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "fmxxon2p0wwf0",
+          "text": "Пластины",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p61",
+        "p62"
+      ],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2584,
+      "id": "p64"
+    },
+    {
+      "name": "Бетс",
+      "surname": "Айо Вебер",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Инсектоморф",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#2abd5b",
+      "color2": "#c4ed5a",
+      "gradient": false,
+      "viscosity": 4,
+      "toxicity": 10,
+      "scent": "Химический",
+      "facts": [],
+      "condition": "Здоров",
+      "parents": [
+        "p68",
+        "p69"
+      ],
+      "partners": [
+        "p45"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2566,
+      "id": "p65"
+    },
+    {
+      "name": "Эстель",
+      "surname": "Жакли Виан",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Инсектоморф",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#2cc162",
+      "color2": "#22d99e",
+      "gradient": false,
+      "viscosity": 2,
+      "toxicity": 10,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxon2p0wwf0",
+          "text": "Пластины",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "fmxxqq4i9yd1o",
+          "text": "Кровь оставляет химические ожоги",
+          "sentiment": "negative",
+          "source": "АЛКАЛИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p65",
+        "p45"
+      ],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2615,
+      "id": "p66"
+    },
+    {
+      "name": "Рей",
+      "surname": "Лавай Виан",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Инсектоморф",
+          "percent": 100
+        }
+      ],
+      "blood": "R+",
+      "color": "#20e68c",
+      "color2": "#32de7b",
+      "gradient": false,
+      "viscosity": 2,
+      "toxicity": 9,
+      "scent": "Тошнотворный",
+      "facts": [],
+      "condition": "Здоров",
+      "parents": [
+        "p45",
+        "p65"
+      ],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2615,
+      "id": "p67"
+    },
+    {
+      "name": "Эквис",
+      "surname": "Криммос Вебер",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Инсектоморф",
+          "percent": 100
+        }
+      ],
+      "blood": "R+",
+      "color": "#25b860",
+      "color2": "#b4be65",
+      "gradient": false,
+      "viscosity": 4,
+      "toxicity": 9,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "f17977342658380b50",
+          "text": "Долгая регенерация",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "fmxxqq4i9yd1o",
+          "text": "Кровь оставляет химические ожоги",
+          "sentiment": "negative",
+          "source": "АЛКАЛИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p69"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2478,
+      "id": "p68"
+    },
+    {
+      "name": "Форзон",
+      "surname": "Пейнло Дрик",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Инсектоморф",
+          "percent": 100
+        }
+      ],
+      "blood": "E-",
+      "color": "#47ff00",
+      "color2": "#b9c862",
+      "gradient": false,
+      "viscosity": 3,
+      "toxicity": 10,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "f17977342658380b50",
+          "text": "Долгая регенерация",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "fmxxqq4i9yd1o",
+          "text": "Кровь оставляет химические ожоги",
+          "sentiment": "negative",
+          "source": "АЛКАЛИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p68"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2484,
+      "id": "p69"
+    },
+    {
+      "name": "Декстер",
+      "surname": "Сарва Вебер",
+      "comp": [
+        {
+          "speciesId": "sp1",
+          "race": "Инсектоморф",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#37e02b",
+      "color2": "#28b145",
+      "gradient": false,
+      "viscosity": 4,
+      "toxicity": 10,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxqq4i9yd1o",
+          "text": "Кровь оставляет химические ожоги",
+          "sentiment": "negative",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "f17977342658380b50",
+          "text": "Долгая регенерация",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        },
+        {
+          "id": "fmxxon2p0wwf0",
+          "text": "Пластины",
+          "sentiment": "neutral",
+          "source": "АЛКАЛИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p69",
+        "p68"
+      ],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2566,
+      "id": "p70"
+    },
+    {
+      "name": "Эвелин",
+      "surname": "Софилэн Росс",
+      "comp": [
+        {
+          "speciesId": "sp2",
+          "race": "Тавр",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#e36d34",
+      "color2": "#dc7619",
+      "gradient": false,
+      "viscosity": 6,
+      "toxicity": 2,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxq7kdy41ql",
+          "text": "Нечеловеческий рацион (ест не только еду)",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq4lnv1dj6",
+          "text": "Силиконовые части",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq877oic8l",
+          "text": "Невосприимчивость к ядам, отравлениям",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq3n3o3qte",
+          "text": "РАС",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq39afdywy",
+          "text": "Шизофренический спектр",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p72",
+        "p73"
+      ],
+      "partners": [
+        "p109"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2956,
+      "deathYear": 3008,
+      "id": "p71"
+    },
+    {
+      "name": "Лорейн",
+      "surname": "Аларион Росс",
+      "comp": [
+        {
+          "speciesId": "sp2",
+          "race": "Тавр",
+          "percent": 100
+        }
+      ],
+      "blood": "E-",
+      "color": "#b64824",
+      "color2": "#9aa45f",
+      "gradient": false,
+      "viscosity": 6,
+      "toxicity": 1,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxq877oic8l",
+          "text": "Невосприимчивость к ядам, отравлениям",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq5tmtp7mu",
+          "text": "Железные пластины",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq429hrudf",
+          "text": "Предрасположенность к ржавчине",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq5b9ey3lv",
+          "text": "Небольшое воспламенение крови",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq4tu96i8v",
+          "text": "Приспособляемость организма (замена частей)",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p74",
+        "p75"
+      ],
+      "partners": [
+        "p73"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2920,
+      "deathYear": 2967,
+      "id": "p72"
+    },
+    {
+      "name": "София",
+      "surname": "Ингиэл Йоккель",
+      "comp": [
+        {
+          "speciesId": "sp6",
+          "race": "Канис",
+          "percent": 100
+        }
+      ],
+      "blood": "R-",
+      "color": "#d8c737",
+      "color2": "#afce5f",
+      "gradient": false,
+      "viscosity": 3,
+      "toxicity": 9,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxqytiy9mej",
+          "text": "Склонность к гниению",
+          "sentiment": "negative",
+          "source": "ФЛАММИЕЦ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p72"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2922,
+      "deathYear": 2967,
+      "id": "p73"
+    },
+    {
+      "name": "Шоквейв",
+      "surname": "Ингерион Росс",
+      "comp": [
+        {
+          "speciesId": "sp2",
+          "race": "Эквиус",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#c53a0e",
+      "color2": "#b0be67",
+      "gradient": false,
+      "viscosity": 7,
+      "toxicity": 2,
+      "scent": "Химический",
+      "facts": [],
+      "condition": "Здоров",
+      "parents": [
+        "p80",
+        "p81"
+      ],
+      "partners": [
+        "p75"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2886,
+      "id": "p74"
+    },
+    {
+      "name": "Алариан",
+      "surname": "Сорвиэн Эйнсворт",
+      "comp": [
+        {
+          "speciesId": "sp2",
+          "race": "Тавр",
+          "percent": 100
+        }
+      ],
+      "blood": "E+",
+      "color": "#c55e16",
+      "color2": "#ff961f",
+      "gradient": false,
+      "viscosity": 7,
+      "toxicity": 1,
+      "scent": "Маслянистый",
+      "facts": [],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p74"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2881,
+      "id": "p75"
+    },
+    {
+      "name": "Блеклейдж",
+      "surname": "Аларион Эйнсворт",
+      "comp": [
+        {
+          "speciesId": "sp2",
+          "race": "Эквиус",
+          "percent": 100
+        }
+      ],
+      "blood": "E-",
+      "color": "#c5420f",
+      "color2": "#c34f0b",
+      "gradient": false,
+      "viscosity": 7,
+      "toxicity": 2,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxq7kdy41ql",
+          "text": "Нечеловеческий рацион (ест не только еду)",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq877oic8l",
+          "text": "Невосприимчивость к ядам, отравлениям",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq4lnv1dj6",
+          "text": "Силиконовые части",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq3uzr07hl",
+          "text": "Социопатия",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p74",
+        "p75"
+      ],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2922,
+      "id": "p78"
+    },
+    {
+      "name": "Меллоу",
+      "surname": "Аларион Эйнсворт",
+      "comp": [
+        {
+          "speciesId": "sp2",
+          "race": "Тавр",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#c55d15",
+      "color2": "#be5010",
+      "gradient": false,
+      "viscosity": 6,
+      "toxicity": 1,
+      "scent": "Маслянистый",
+      "facts": [
+        {
+          "id": "fmxxq4lnv1dj6",
+          "text": "Силиконовые части",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq429hrudf",
+          "text": "Предрасположенность к ржавчине",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p75",
+        "p74"
+      ],
+      "partners": [
+        "p91"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2925,
+      "id": "p79"
+    },
+    {
+      "name": "Шанти",
+      "surname": "Кильрион Эльмон",
+      "comp": [
+        {
+          "speciesId": "sp2",
+          "race": "Эквиус",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#dc2510",
+      "color2": "#a7c46b",
+      "gradient": false,
+      "viscosity": 4,
+      "toxicity": 10,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxq5b9ey3lv",
+          "text": "Небольшое воспламенение крови",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq4tu96i8v",
+          "text": "Приспособляемость организма (замена частей)",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq3uzr07hl",
+          "text": "Социопатия",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq429hrudf",
+          "text": "Предрасположенность к ржавчине",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p81"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2852,
+      "id": "p80"
+    },
+    {
+      "name": "Ингера",
+      "surname": "Висариэн Росс",
+      "comp": [
+        {
+          "speciesId": "sp2",
+          "race": "Тавр",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#cf5922",
+      "color2": "#b4c66b",
+      "gradient": false,
+      "viscosity": 7,
+      "toxicity": 1,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxq5b9ey3lv",
+          "text": "Небольшое воспламенение крови",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq4tu96i8v",
+          "text": "Приспособляемость организма (замена частей)",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq39afdywy",
+          "text": "Шизофренический спектр",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq76tdjd0w",
+          "text": "Латексные части",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq7kdy41ql",
+          "text": "Нечеловеческий рацион (ест не только еду)",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p80",
+        "p101"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2855,
+      "id": "p81"
+    },
+    {
+      "name": "Инес",
+      "surname": "Софион Росс",
+      "comp": [
+        {
+          "speciesId": "sp2",
+          "race": "Тавр",
+          "percent": 100
+        }
+      ],
+      "blood": "R+",
+      "color": "#db6f35",
+      "color2": "#ceaa3a",
+      "gradient": false,
+      "viscosity": 7,
+      "toxicity": 3,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxq877oic8l",
+          "text": "Невосприимчивость к ядам, отравлениям",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq5tmtp7mu",
+          "text": "Железные пластины",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq5b9ey3lv",
+          "text": "Небольшое воспламенение крови",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p72",
+        "p73"
+      ],
+      "partners": [
+        "p88"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "Химера не образовалась: унаследована кровь одного из родителей",
+      "birthYear": 2949,
+      "deathYear": 2980,
+      "id": "p82"
+    },
+    {
+      "name": "Андайрон",
+      "surname": "Софион Росс",
+      "comp": [
+        {
+          "speciesId": "sp2",
+          "race": "Тавр",
+          "percent": 100
+        }
+      ],
+      "blood": "RE+",
+      "color": "#ba5927",
+      "color2": "#cbb133",
+      "gradient": false,
+      "viscosity": 6,
+      "toxicity": 1,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxq877oic8l",
+          "text": "Невосприимчивость к ядам, отравлениям",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq4tu96i8v",
+          "text": "Приспособляемость организма (замена частей)",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq5tmtp7mu",
+          "text": "Железные пластины",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq4lnv1dj6",
+          "text": "Силиконовые части",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Ослаблен",
+      "parents": [
+        "p72",
+        "p73"
+      ],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "Кровь родителей смешалась. Низкая совместимость родительских кровей",
+      "birthYear": 2950,
+      "id": "p83"
+    },
+    {
+      "name": "Северайн",
+      "surname": "Софилэн Росс",
+      "comp": [
+        {
+          "speciesId": "sp6",
+          "race": "Канис",
+          "percent": 100
+        }
+      ],
+      "blood": "E-",
+      "color": "#e3e12a",
+      "color2": "#c4ae28",
+      "gradient": false,
+      "viscosity": 3,
+      "toxicity": 7,
+      "scent": "Кислотный",
+      "facts": [
+        {
+          "id": "fmxxq877oic8l",
+          "text": "Невосприимчивость к ядам, отравлениям",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxqyibsjc0a",
+          "text": "Склонность к неконтролируемому самовоспламенению",
+          "sentiment": "negative",
+          "source": "ФЛАММИЕЦ"
+        },
+        {
+          "id": "fmxxqytiy9mej",
+          "text": "Склонность к гниению",
+          "sentiment": "negative",
+          "source": "ФЛАММИЕЦ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p72",
+        "p73"
+      ],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "Химера не образовалась: унаследована кровь одного из родителей",
+      "birthYear": 2950,
+      "deathYear": 2967,
+      "id": "p84"
+    },
+    {
+      "name": "Блейр",
+      "surname": "Софион Росс",
+      "comp": [
+        {
+          "speciesId": "sp6",
+          "race": "Канис",
+          "percent": 64
+        },
+        {
+          "speciesId": "sp2",
+          "race": "Тавр",
+          "percent": 36
+        }
+      ],
+      "blood": "R-",
+      "color": "#e37d20",
+      "color2": "#b4561e",
+      "gradient": false,
+      "viscosity": 5,
+      "toxicity": 5,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxq877oic8l",
+          "text": "Невосприимчивость к ядам, отравлениям",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq5tmtp7mu",
+          "text": "Железные пластины",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq4tu96i8v",
+          "text": "Приспособляемость организма (замена частей)",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxqytiy9mej",
+          "text": "Склонность к гниению",
+          "sentiment": "negative",
+          "source": "ФЛАММИЕЦ"
+        },
+        {
+          "id": "fmxxq4lnv1dj6",
+          "text": "Силиконовые части",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p72",
+        "p73"
+      ],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "Кровь родителей смешалась",
+      "birthYear": 2959,
+      "id": "p85"
+    },
+    {
+      "name": "Шелла",
+      "surname": "Софилэн Росс",
+      "comp": [
+        {
+          "speciesId": "sp2",
+          "race": "Тавр",
+          "percent": 61
+        },
+        {
+          "speciesId": "sp6",
+          "race": "Канис",
+          "percent": 39
+        }
+      ],
+      "blood": "R-",
+      "color": "#e37d20",
+      "color2": "#b3681d",
+      "gradient": false,
+      "viscosity": 5,
+      "toxicity": 4,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxq5tmtp7mu",
+          "text": "Железные пластины",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxqytiy9mej",
+          "text": "Склонность к гниению",
+          "sentiment": "negative",
+          "source": "ФЛАММИЕЦ"
+        },
+        {
+          "id": "fmxxq4lnv1dj6",
+          "text": "Силиконовые части",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Ослаблен",
+      "parents": [
+        "p72",
+        "p73"
+      ],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "Кровь родителей смешалась. Низкая совместимость родительских кровей",
+      "birthYear": 2959,
+      "id": "p87"
+    },
+    {
+      "name": "Дронс",
+      "surname": "Лайроэн Лимфор",
+      "comp": [
+        {
+          "speciesId": "sp2",
+          "race": "Эквиус",
+          "percent": 100
+        }
+      ],
+      "blood": "R+",
+      "color": "#b26d31",
+      "color2": "#f7a45f",
+      "gradient": false,
+      "viscosity": 7,
+      "toxicity": 2,
+      "scent": "Маслянистый",
+      "facts": [
+        {
+          "id": "fmxxq3uzr07hl",
+          "text": "Социопатия",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq5tmtp7mu",
+          "text": "Железные пластины",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq877oic8l",
+          "text": "Невосприимчивость к ядам, отравлениям",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p82"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2947,
+      "id": "p88"
+    },
+    {
+      "name": "Сэйли",
+      "surname": "Дронсэл Лимфор",
+      "comp": [
+        {
+          "speciesId": "sp2",
+          "race": "Тавр",
+          "percent": 55
+        },
+        {
+          "speciesId": "sp2",
+          "race": "Эквиус",
+          "percent": 45
+        }
+      ],
+      "blood": "R+",
+      "color": "#d06e34",
+      "color2": "#af742f",
+      "gradient": false,
+      "viscosity": 7,
+      "toxicity": 1,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxq5tmtp7mu",
+          "text": "Железные пластины",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq877oic8l",
+          "text": "Невосприимчивость к ядам, отравлениям",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p88",
+        "p82"
+      ],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "Кровь родителей смешалась",
+      "birthYear": 2972,
+      "id": "p90"
+    },
+    {
+      "name": "Мгларр",
+      "surname": "Вэйсэл Дренажж",
+      "comp": [
+        {
+          "speciesId": "sp2",
+          "race": "Эквиус",
+          "percent": 100
+        }
+      ],
+      "blood": "RE+",
+      "color": "#bb6531",
+      "color2": "#dea567",
+      "gradient": false,
+      "viscosity": 8,
+      "toxicity": 2,
+      "scent": "Маслянистый",
+      "facts": [
+        {
+          "id": "fmxxq4lnv1dj6",
+          "text": "Силиконовые части",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq4tu96i8v",
+          "text": "Приспособляемость организма (замена частей)",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq5tmtp7mu",
+          "text": "Железные пластины",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq877oic8l",
+          "text": "Невосприимчивость к ядам, отравлениям",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p79",
+        "p93"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2921,
+      "id": "p91"
+    },
+    {
+      "name": "Толейк",
+      "surname": "Мгларрион Дренажж",
+      "comp": [
+        {
+          "speciesId": "sp2",
+          "race": "Эквиус",
+          "percent": 100
+        }
+      ],
+      "blood": "R-",
+      "color": "#c55d15",
+      "color2": "#b95515",
+      "gradient": true,
+      "viscosity": 7,
+      "toxicity": 2,
+      "scent": "Маслянистый",
+      "facts": [
+        {
+          "id": "fmxxq4lnv1dj6",
+          "text": "Силиконовые части",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq877oic8l",
+          "text": "Невосприимчивость к ядам, отравлениям",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq3uzr07hl",
+          "text": "Социопатия",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq429hrudf",
+          "text": "Предрасположенность к ржавчине",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p91",
+        "p79"
+      ],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "Кровь родителей смешалась",
+      "birthYear": 2945,
+      "id": "p92"
+    },
+    {
+      "name": "Инквелл",
+      "surname": "Шраион Зай'роль",
+      "comp": [
+        {
+          "speciesId": "sp2",
+          "race": "Тавр",
+          "percent": 100
+        }
+      ],
+      "blood": "R-",
+      "color": "#ab2b17",
+      "color2": "#b17471",
+      "gradient": false,
+      "viscosity": 7,
+      "toxicity": 2,
+      "scent": "Маслянистый",
+      "facts": [
+        {
+          "id": "fmxxq3uzr07hl",
+          "text": "Социопатия",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq4lnv1dj6",
+          "text": "Силиконовые части",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq877oic8l",
+          "text": "Невосприимчивость к ядам, отравлениям",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq39afdywy",
+          "text": "Шизофренический спектр",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq7kdy41ql",
+          "text": "Нечеловеческий рацион (ест не только еду)",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p91"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2922,
+      "id": "p93"
+    },
+    {
+      "name": "Варсилла",
+      "surname": "Мгларрэл Зай'роль",
+      "comp": [
+        {
+          "speciesId": "sp2",
+          "race": "Тавр",
+          "percent": 100
+        }
+      ],
+      "blood": "R+",
+      "color": "#b34924",
+      "color2": "#a03413",
+      "gradient": false,
+      "viscosity": 8,
+      "toxicity": 2,
+      "scent": "Маслянистый",
+      "facts": [
+        {
+          "id": "fmxxq3uzr07hl",
+          "text": "Социопатия",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq877oic8l",
+          "text": "Невосприимчивость к ядам, отравлениям",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq4lnv1dj6",
+          "text": "Силиконовые части",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq39afdywy",
+          "text": "Шизофренический спектр",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p93",
+        "p91"
+      ],
+      "partners": [
+        "p96"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "Кровь родителей смешалась",
+      "birthYear": 2943,
+      "id": "p94"
+    },
+    {
+      "name": "Шен",
+      "surname": "Варсиллион Зай'роль",
+      "comp": [
+        {
+          "speciesId": "sp2",
+          "race": "Тавр",
+          "percent": 100
+        }
+      ],
+      "blood": "R+",
+      "color": "#c35b16",
+      "color2": "#b75d17",
+      "gradient": false,
+      "viscosity": 8,
+      "toxicity": 2,
+      "scent": "Маслянистый",
+      "facts": [
+        {
+          "id": "fmxxq4lnv1dj6",
+          "text": "Силиконовые части",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq877oic8l",
+          "text": "Невосприимчивость к ядам, отравлениям",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq429hrudf",
+          "text": "Предрасположенность к ржавчине",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq39afdywy",
+          "text": "Шизофренический спектр",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p92",
+        "p94"
+      ],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2966,
+      "id": "p95"
+    },
+    {
+      "name": "Эррил",
+      "surname": "Прикреллион Мосм",
+      "comp": [
+        {
+          "speciesId": "sp2",
+          "race": "Тавр",
+          "percent": 100
+        }
+      ],
+      "blood": "RE+",
+      "color": "#bd5d18",
+      "color2": "#d3ab70",
+      "gradient": false,
+      "viscosity": 7,
+      "toxicity": 2,
+      "scent": "Маслянистый",
+      "facts": [
+        {
+          "id": "fmxxq3n3o3qte",
+          "text": "РАС",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq3uzr07hl",
+          "text": "Социопатия",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq429hrudf",
+          "text": "Предрасположенность к ржавчине",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq7kdy41ql",
+          "text": "Нечеловеческий рацион (ест не только еду)",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq877oic8l",
+          "text": "Невосприимчивость к ядам, отравлениям",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p94"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2941,
+      "generationOverride": 14,
+      "id": "p96"
+    },
+    {
+      "name": "Шумми",
+      "surname": "Варсиллион Зай'роль",
+      "comp": [
+        {
+          "speciesId": "sp2",
+          "race": "Тавр",
+          "percent": 100
+        }
+      ],
+      "blood": "RE+",
+      "color": "#b95721",
+      "color2": "#c6681d",
+      "gradient": false,
+      "viscosity": 8,
+      "toxicity": 2,
+      "scent": "Маслянистый",
+      "facts": [
+        {
+          "id": "fmxxq429hrudf",
+          "text": "Предрасположенность к ржавчине",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq877oic8l",
+          "text": "Невосприимчивость к ядам, отравлениям",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq4lnv1dj6",
+          "text": "Силиконовые части",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq7kdy41ql",
+          "text": "Нечеловеческий рацион (ест не только еду)",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq39afdywy",
+          "text": "Шизофренический спектр",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq5tmtp7mu",
+          "text": "Железные пластины",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq3uzr07hl",
+          "text": "Социопатия",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p96",
+        "p94"
+      ],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2979,
+      "id": "p97"
+    },
+    {
+      "name": "Арви",
+      "surname": "Варсиллион Зай'роль",
+      "comp": [
+        {
+          "speciesId": "sp2",
+          "race": "Тавр",
+          "percent": 100
+        }
+      ],
+      "blood": "RE+",
+      "color": "#b74f20",
+      "color2": "#c76713",
+      "gradient": false,
+      "viscosity": 7,
+      "toxicity": 2,
+      "scent": "Маслянистый",
+      "facts": [
+        {
+          "id": "fmxxq3uzr07hl",
+          "text": "Социопатия",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq429hrudf",
+          "text": "Предрасположенность к ржавчине",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq877oic8l",
+          "text": "Невосприимчивость к ядам, отравлениям",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq76tdjd0w",
+          "text": "Латексные части",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p96",
+        "p94"
+      ],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2984,
+      "id": "p98"
+    },
+    {
+      "name": "Шляйх",
+      "surname": "Люксилэн Квернайл",
+      "comp": [
+        {
+          "speciesId": "sp2",
+          "race": "Эквиус",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#bb4321",
+      "color2": "#ca7458",
+      "gradient": false,
+      "viscosity": 7,
+      "toxicity": 2,
+      "scent": "Маслянистый",
+      "facts": [
+        {
+          "id": "fmxxq429hrudf",
+          "text": "Предрасположенность к ржавчине",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq7kdy41ql",
+          "text": "Нечеловеческий рацион (ест не только еду)",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq877oic8l",
+          "text": "Невосприимчивость к ядам, отравлениям",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [],
+      "socialRelations": [
+        {
+          "characterId": "p71",
+          "type": "named-sibling"
+        },
+        {
+          "characterId": "p100",
+          "type": "named-sibling"
+        }
+      ],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 975,
+      "deathYear": 999,
+      "id": "p99"
+    },
+    {
+      "name": "Ева",
+      "surname": "Клиопсэл Лэндри",
+      "comp": [
+        {
+          "speciesId": "sp2",
+          "race": "Тавр",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#ab4b1c",
+      "color2": "#be8364",
+      "gradient": false,
+      "viscosity": 8,
+      "toxicity": 2,
+      "scent": "Маслянистый",
+      "facts": [
+        {
+          "id": "fmxxq3uzr07hl",
+          "text": "Социопатия",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq4tu96i8v",
+          "text": "Приспособляемость организма (замена частей)",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq76tdjd0w",
+          "text": "Латексные части",
+          "sentiment": "neutral",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq7kdy41ql",
+          "text": "Нечеловеческий рацион (ест не только еду)",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq877oic8l",
+          "text": "Невосприимчивость к ядам, отравлениям",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq39afdywy",
+          "text": "Шизофренический спектр",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [],
+      "socialRelations": [
+        {
+          "characterId": "p71",
+          "type": "named-sibling"
+        }
+      ],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2803,
+      "deathYear": 2828,
+      "id": "p100"
+    },
+    {
+      "name": "Грэвор",
+      "surname": "",
+      "comp": [
+        {
+          "speciesId": "sp7",
+          "race": "Корнус",
+          "percent": 100
+        }
+      ],
+      "blood": "RE+",
+      "color": "#544845",
+      "color2": "#b68787",
+      "gradient": false,
+      "viscosity": 8,
+      "toxicity": 1,
+      "scent": "Вызывает першение в горле",
+      "facts": [
+        {
+          "id": "fmxxr5g1djs49",
+          "text": "Невосприимчивость к боли и холоду",
+          "sentiment": "positive",
+          "source": "ХРОНИКС"
+        },
+        {
+          "id": "fmxxr6a6n5dnh",
+          "text": "Новообразования на местах травм",
+          "sentiment": "negative",
+          "source": "ХРОНИКС"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p81"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2859,
+      "id": "p101"
+    },
+    {
+      "name": "Чарлайл",
+      "surname": "Ингералэн Росс",
+      "comp": [
+        {
+          "speciesId": "sp7",
+          "race": "Корнус",
+          "percent": 50
+        },
+        {
+          "speciesId": "sp2",
+          "race": "Тавр",
+          "percent": 50
+        }
+      ],
+      "blood": "RE-",
+      "color": "#935134",
+      "color2": "#464134",
+      "gradient": false,
+      "viscosity": 8,
+      "toxicity": 0,
+      "scent": "Вызывает першение в горле",
+      "facts": [
+        {
+          "id": "fmxxq4tu96i8v",
+          "text": "Приспособляемость организма (замена частей)",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Ослаблен",
+      "parents": [
+        "p101",
+        "p81"
+      ],
+      "partners": [
+        "p103"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "Кровь родителей смешалась. Низкая совместимость родительских кровей",
+      "birthYear": 2890,
+      "id": "p102"
+    },
+    {
+      "name": "Равенн",
+      "surname": "Нэш",
+      "comp": [
+        {
+          "speciesId": "sp5",
+          "race": "Осэннус",
+          "percent": 100
+        }
+      ],
+      "blood": "R+",
+      "color": "#633b8b",
+      "color2": "#c79ed8",
+      "gradient": false,
+      "viscosity": 9,
+      "toxicity": 10,
+      "scent": "Рыбный",
+      "facts": [
+        {
+          "id": "fmxxqv69t7575",
+          "text": "Повышенная потребность в увлажнении",
+          "sentiment": "negative",
+          "source": "ЛЕВРОЙ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p102"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2883,
+      "id": "p103"
+    },
+    {
+      "name": "Грэм",
+      "surname": "Чарлайлион Невилл (Нэш)",
+      "comp": [
+        {
+          "speciesId": "sp5",
+          "race": "Осэннус",
+          "percent": 48
+        },
+        {
+          "speciesId": "sp7",
+          "race": "Корнус",
+          "percent": 26
+        },
+        {
+          "speciesId": "sp2",
+          "race": "Тавр",
+          "percent": 26
+        }
+      ],
+      "blood": "R+",
+      "color": "#764569",
+      "color2": "#63338f",
+      "gradient": false,
+      "viscosity": 10,
+      "toxicity": 5,
+      "scent": "Вызывает першение в горле",
+      "facts": [
+        {
+          "id": "fmxxq4tu96i8v",
+          "text": "Приспособляемость организма (замена частей)",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxr6a6n5dnh",
+          "text": "Новообразования на местах травм",
+          "sentiment": "negative",
+          "source": "ХРОНИКС"
+        },
+        {
+          "id": "fmxxr5g1djs49",
+          "text": "Невосприимчивость к боли и холоду",
+          "sentiment": "positive",
+          "source": "ХРОНИКС"
+        },
+        {
+          "id": "fmxxqu0z1a5yd",
+          "text": "Агрессия к представителям своего вида",
+          "sentiment": "negative",
+          "source": "ЛЕВРОЙ"
+        },
+        {
+          "id": "fmxxq3n3o3qte",
+          "text": "РАС",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq3uzr07hl",
+          "text": "Социопатия",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p103",
+        "p102"
+      ],
+      "partners": [
+        "p130"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "Кровь родителей смешалась",
+      "birthYear": 2918,
+      "id": "p104"
+    },
+    {
+      "name": "Карверлейн",
+      "surname": "Чарлайлион Нэш",
+      "comp": [
+        {
+          "speciesId": "sp5",
+          "race": "Осэннус",
+          "percent": 48
+        },
+        {
+          "speciesId": "sp7",
+          "race": "Корнус",
+          "percent": 26
+        },
+        {
+          "speciesId": "sp2",
+          "race": "Тавр",
+          "percent": 26
+        }
+      ],
+      "blood": "R+",
+      "color": "#844b53",
+      "color2": "#804d88",
+      "gradient": false,
+      "viscosity": 7,
+      "toxicity": 5,
+      "scent": "Рыбный",
+      "facts": [
+        {
+          "id": "fmxxq4tu96i8v",
+          "text": "Приспособляемость организма (замена частей)",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p103",
+        "p102"
+      ],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "Кровь родителей смешалась",
+      "birthYear": 2918,
+      "id": "p105"
+    },
+    {
+      "name": "Эиттилиас",
+      "surname": "",
+      "comp": [
+        {
+          "speciesId": "sp3",
+          "race": "Вульпин",
+          "percent": 100
+        }
+      ],
+      "blood": "E-",
+      "color": "#dfdfdf",
+      "color2": "#e9d1d4",
+      "gradient": false,
+      "viscosity": 1,
+      "toxicity": 5,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxqcl91z30b",
+          "text": "Кровь подходит для создания обезболивающих",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqe9c56rj7",
+          "text": "Кровь подходит для создания противовирусных",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqeu77g8oe",
+          "text": "Кровь подходит для создания седативных",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqgjy4y00o",
+          "text": "Возможность выжить без органов",
+          "sentiment": "positive",
+          "source": "МЕДИКАЛЛ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p107"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "id": "p106"
+    },
+    {
+      "name": "Бьяррес",
+      "surname": "Инносэл Вариж",
+      "comp": [
+        {
+          "speciesId": "sp3",
+          "race": "Вульпин",
+          "percent": 100
+        }
+      ],
+      "blood": "R+",
+      "color": "#dad6d6",
+      "color2": "#e1dfdd",
+      "gradient": false,
+      "viscosity": 1,
+      "toxicity": 2,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxqcbwsftu2",
+          "text": "Повышенная регенерация",
+          "sentiment": "positive",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqcl91z30b",
+          "text": "Кровь подходит для создания обезболивающих",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqdzmjhh9l",
+          "text": "Кровь подходит для создания антибиотиков",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqe9c56rj7",
+          "text": "Кровь подходит для создания противовирусных",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqeu77g8oe",
+          "text": "Кровь подходит для создания седативных",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p106"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2916,
+      "id": "p107"
+    },
+    {
+      "name": "Паразайт",
+      "surname": "Бьярресэл Вайтен",
+      "comp": [
+        {
+          "speciesId": "sp3",
+          "race": "Вульпин",
+          "percent": 100
+        }
+      ],
+      "blood": "E-",
+      "color": "#ecebe3",
+      "color2": "#ecebe3",
+      "gradient": false,
+      "viscosity": 1,
+      "toxicity": 4,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxqe9c56rj7",
+          "text": "Кровь подходит для создания противовирусных",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqeu77g8oe",
+          "text": "Кровь подходит для создания седативных",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqgjy4y00o",
+          "text": "Возможность выжить без органов",
+          "sentiment": "positive",
+          "source": "МЕДИКАЛЛ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p107",
+        "p106"
+      ],
+      "partners": [],
+      "socialRelations": [
+        {
+          "characterId": "p110",
+          "type": "adoptive-parent"
+        },
+        {
+          "characterId": "p111",
+          "type": "adoptive-parent"
+        }
+      ],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2952,
+      "id": "p108"
+    },
+    {
+      "name": "Дэмострейт",
+      "surname": "Бьярресэл Вайтен",
+      "comp": [
+        {
+          "speciesId": "sp3",
+          "race": "Вульпин",
+          "percent": 100
+        }
+      ],
+      "blood": "RE+",
+      "color": "#e6e7d9",
+      "color2": "#e6e7d9",
+      "gradient": false,
+      "viscosity": 1,
+      "toxicity": 3,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxqeu77g8oe",
+          "text": "Кровь подходит для создания седативных",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqgjy4y00o",
+          "text": "Возможность выжить без органов",
+          "sentiment": "positive",
+          "source": "МЕДИКАЛЛ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p107",
+        "p106"
+      ],
+      "partners": [
+        "p71"
+      ],
+      "socialRelations": [
+        {
+          "characterId": "p110",
+          "type": "adoptive-parent"
+        }
+      ],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2952,
+      "id": "p109"
+    },
+    {
+      "name": "Стерренаш",
+      "surname": "Алион Вайтен",
+      "comp": [
+        {
+          "speciesId": "sp3",
+          "race": "Вульпин",
+          "percent": 100
+        }
+      ],
+      "blood": "RE+",
+      "color": "#f6eeec",
+      "color2": "#eae0d8",
+      "gradient": false,
+      "viscosity": 1,
+      "toxicity": 1,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxqe9c56rj7",
+          "text": "Кровь подходит для создания противовирусных",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqfhlajro7",
+          "text": "Вечно опьянённое состояние",
+          "sentiment": "negative",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqgjy4y00o",
+          "text": "Возможность выжить без органов",
+          "sentiment": "positive",
+          "source": "МЕДИКАЛЛ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p111"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2878,
+      "id": "p110"
+    },
+    {
+      "name": "Митона",
+      "surname": "Крельсолэн Вайтен",
+      "comp": [
+        {
+          "speciesId": "sp3",
+          "race": "Вульпин",
+          "percent": 100
+        }
+      ],
+      "blood": "RE+",
+      "color": "#efead6",
+      "color2": "#ecdcd7",
+      "gradient": false,
+      "viscosity": 1,
+      "toxicity": 2,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxqcbwsftu2",
+          "text": "Повышенная регенерация",
+          "sentiment": "positive",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqcl91z30b",
+          "text": "Кровь подходит для создания обезболивающих",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqeu77g8oe",
+          "text": "Кровь подходит для создания седативных",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p110"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2879,
+      "id": "p111"
+    },
+    {
+      "name": "Альгам",
+      "surname": "Митонион Вайтен",
+      "comp": [
+        {
+          "speciesId": "sp3",
+          "race": "Вульпин",
+          "percent": 100
+        }
+      ],
+      "blood": "RE+",
+      "color": "#edf3e5",
+      "color2": "#edf3e5",
+      "gradient": false,
+      "viscosity": 1,
+      "toxicity": 1,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxqcl91z30b",
+          "text": "Кровь подходит для создания обезболивающих",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqeu77g8oe",
+          "text": "Кровь подходит для создания седативных",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqfhlajro7",
+          "text": "Вечно опьянённое состояние",
+          "sentiment": "negative",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqgjy4y00o",
+          "text": "Возможность выжить без органов",
+          "sentiment": "positive",
+          "source": "МЕДИКАЛЛ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p111",
+        "p110"
+      ],
+      "partners": [
+        "p113"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2949,
+      "id": "p112"
+    },
+    {
+      "name": "Ресми",
+      "surname": "Сонналэн Вайтен",
+      "comp": [
+        {
+          "speciesId": "sp3",
+          "race": "Мустелон",
+          "percent": 100
+        }
+      ],
+      "blood": "RE+",
+      "color": "#eeebed",
+      "color2": "#ede1d4",
+      "gradient": false,
+      "viscosity": 1,
+      "toxicity": 1,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxqcbwsftu2",
+          "text": "Повышенная регенерация",
+          "sentiment": "positive",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqcl91z30b",
+          "text": "Кровь подходит для создания обезболивающих",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqdzmjhh9l",
+          "text": "Кровь подходит для создания антибиотиков",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p112"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2954,
+      "id": "p113"
+    },
+    {
+      "name": "Леджер",
+      "surname": "Ресмион Вайтен",
+      "comp": [
+        {
+          "speciesId": "sp3",
+          "race": "Вульпин",
+          "percent": 57
+        },
+        {
+          "speciesId": "sp3",
+          "race": "Мустелон",
+          "percent": 43
+        }
+      ],
+      "blood": "RE+",
+      "color": "#f2f0e5",
+      "color2": "#f2f0e5",
+      "gradient": false,
+      "viscosity": 1,
+      "toxicity": 0,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxqeu77g8oe",
+          "text": "Кровь подходит для создания седативных",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqgjy4y00o",
+          "text": "Возможность выжить без органов",
+          "sentiment": "positive",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqcbwsftu2",
+          "text": "Повышенная регенерация",
+          "sentiment": "positive",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqcl91z30b",
+          "text": "Кровь подходит для создания обезболивающих",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p112",
+        "p113"
+      ],
+      "partners": [
+        "p115"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "Кровь родителей смешалась",
+      "birthYear": 2982,
+      "id": "p114"
+    },
+    {
+      "name": "Меган",
+      "surname": "Ивинэл Ликорис",
+      "comp": [
+        {
+          "speciesId": "sp3",
+          "race": "Мустелон",
+          "percent": 100
+        }
+      ],
+      "blood": "RE+",
+      "color": "#f0e9ee",
+      "color2": "#ead5d6",
+      "gradient": false,
+      "viscosity": 1,
+      "toxicity": 3,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxqcl91z30b",
+          "text": "Кровь подходит для создания обезболивающих",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqe9c56rj7",
+          "text": "Кровь подходит для создания противовирусных",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqeu77g8oe",
+          "text": "Кровь подходит для создания седативных",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p114"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2977,
+      "id": "p115"
+    },
+    {
+      "name": "Делэрин",
+      "surname": "Глеклэн Сворр",
+      "comp": [
+        {
+          "speciesId": "sp3",
+          "race": "Мустелон",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#edebeb",
+      "color2": "#e1d8d8",
+      "gradient": false,
+      "viscosity": 1,
+      "toxicity": 4,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxqcl91z30b",
+          "text": "Кровь подходит для создания обезболивающих",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqe9c56rj7",
+          "text": "Кровь подходит для создания противовирусных",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqeu77g8oe",
+          "text": "Кровь подходит для создания седативных",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqfhlajro7",
+          "text": "Вечно опьянённое состояние",
+          "sentiment": "negative",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqgjy4y00o",
+          "text": "Возможность выжить без органов",
+          "sentiment": "positive",
+          "source": "МЕДИКАЛЛ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p117"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2951,
+      "id": "p116"
+    },
+    {
+      "name": "Фокрай",
+      "surname": "Елсион Приддер",
+      "comp": [
+        {
+          "speciesId": "sp3",
+          "race": "Мустелон",
+          "percent": 100
+        }
+      ],
+      "blood": "R+",
+      "color": "#e3d5e4",
+      "color2": "#e4d0d8",
+      "gradient": false,
+      "viscosity": 1,
+      "toxicity": 5,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxqcbwsftu2",
+          "text": "Повышенная регенерация",
+          "sentiment": "positive",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqcl91z30b",
+          "text": "Кровь подходит для создания обезболивающих",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqe9c56rj7",
+          "text": "Кровь подходит для создания противовирусных",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqfhlajro7",
+          "text": "Вечно опьянённое состояние",
+          "sentiment": "negative",
+          "source": "МЕДИКАЛЛ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p116",
+        "p119"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2953,
+      "id": "p117"
+    },
+    {
+      "name": "Хэйзел",
+      "surname": "Дэлерион Сворр",
+      "comp": [
+        {
+          "speciesId": "sp3",
+          "race": "Мустелон",
+          "percent": 100
+        }
+      ],
+      "blood": "R-",
+      "color": "#ebe9e9",
+      "color2": "#ebe9e9",
+      "gradient": false,
+      "viscosity": 1,
+      "toxicity": 5,
+      "scent": "Химический",
+      "facts": [
+        {
+          "id": "fmxxqcl91z30b",
+          "text": "Кровь подходит для создания обезболивающих",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqeu77g8oe",
+          "text": "Кровь подходит для создания седативных",
+          "sentiment": "neutral",
+          "source": "МЕДИКАЛЛ"
+        },
+        {
+          "id": "fmxxqfhlajro7",
+          "text": "Вечно опьянённое состояние",
+          "sentiment": "negative",
+          "source": "МЕДИКАЛЛ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p117",
+        "p116"
+      ],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2979,
+      "id": "p118"
+    },
+    {
+      "name": "Лесли",
+      "surname": "Райлэн Рамазз",
+      "comp": [
+        {
+          "speciesId": "sp10",
+          "race": "Парфей",
+          "percent": 100
+        }
+      ],
+      "blood": "R+",
+      "color": "#715774",
+      "color2": "#b0939f",
+      "gradient": false,
+      "viscosity": 10,
+      "toxicity": 2,
+      "scent": "Сладковатый",
+      "facts": [
+        {
+          "id": "fmxxrgfekefal",
+          "text": "Склонность к раковым заболеванием",
+          "sentiment": "negative",
+          "source": "ФЛЕССИАНТ"
+        },
+        {
+          "id": "fmxxrhvcsq7oz",
+          "text": "Невосприимчивость к боли",
+          "sentiment": "neutral",
+          "source": "ФЛЕССИАНТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p117"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2949,
+      "id": "p119"
+    },
+    {
+      "name": "Кармайкер",
+      "surname": "Риззлион Кеннерт",
+      "comp": [
+        {
+          "speciesId": "sp4",
+          "race": "Вивер",
+          "percent": 100
+        }
+      ],
+      "blood": "E+",
+      "color": "#ea3b16",
+      "color2": "#f75c89",
+      "gradient": false,
+      "viscosity": 0,
+      "toxicity": 4,
+      "scent": "Кислый",
+      "facts": [
+        {
+          "id": "fmxxqkg5l2fjk",
+          "text": "Состояние вечного изменённого сознания",
+          "sentiment": "negative",
+          "source": "ВЭНЕИТ"
+        },
+        {
+          "id": "fmxxql6be2bog",
+          "text": "Повышенная агрессивность",
+          "sentiment": "negative",
+          "source": "ВЭНЕИТ"
+        },
+        {
+          "id": "fmxxqodzgyqcm",
+          "text": "Иммунитет к яду",
+          "sentiment": "positive",
+          "source": "ВЭНЕИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p121"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2916,
+      "id": "p120"
+    },
+    {
+      "name": "Бьянка",
+      "surname": "Скриллэл Кеннерт",
+      "comp": [
+        {
+          "speciesId": "sp4",
+          "race": "Инари",
+          "percent": 100
+        }
+      ],
+      "blood": "R+",
+      "color": "#721d16",
+      "color2": "#c25b68",
+      "gradient": false,
+      "viscosity": 0,
+      "toxicity": 4,
+      "scent": "Сладкий",
+      "facts": [
+        {
+          "id": "fmxxqkwmrpkby",
+          "text": "Повышенная регенерация",
+          "sentiment": "positive",
+          "source": "ВЭНЕИТ"
+        },
+        {
+          "id": "fmxxqln9kitvg",
+          "text": "Повышенный рост волос",
+          "sentiment": "neutral",
+          "source": "ВЭНЕИТ"
+        },
+        {
+          "id": "fmxxqodzgyqcm",
+          "text": "Иммунитет к яду",
+          "sentiment": "positive",
+          "source": "ВЭНЕИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p120"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2919,
+      "id": "p121"
+    },
+    {
+      "name": "Ашеран",
+      "surname": "Бьянкион Кеннерт",
+      "comp": [
+        {
+          "speciesId": "sp4",
+          "race": "Инари",
+          "percent": 100
+        }
+      ],
+      "blood": "R+",
+      "color": "#6c1817",
+      "color2": "#6c1817",
+      "gradient": false,
+      "viscosity": 0,
+      "toxicity": 3,
+      "scent": "Сладкий",
+      "facts": [
+        {
+          "id": "fmxxqkwmrpkby",
+          "text": "Повышенная регенерация",
+          "sentiment": "positive",
+          "source": "ВЭНЕИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p120",
+        "p121"
+      ],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2950,
+      "id": "p122"
+    },
+    {
+      "name": "Плайсайкер",
+      "surname": "",
+      "comp": [
+        {
+          "speciesId": "sp4",
+          "race": "Вивер",
+          "percent": 100
+        }
+      ],
+      "blood": "R-",
+      "color": "#570515",
+      "color2": "#986c6c",
+      "gradient": false,
+      "viscosity": 0,
+      "toxicity": 3,
+      "scent": "Горький",
+      "facts": [
+        {
+          "id": "fmxxqkg5l2fjk",
+          "text": "Состояние вечно изменённого сознания",
+          "sentiment": "negative",
+          "source": "ВЭНЕИТ"
+        },
+        {
+          "id": "fmxxqln9kitvg",
+          "text": "Повышенный рост волос",
+          "sentiment": "neutral",
+          "source": "ВЭНЕИТ"
+        },
+        {
+          "id": "fmxxqodzgyqcm",
+          "text": "Иммунитет к яду",
+          "sentiment": "positive",
+          "source": "ВЭНЕИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p124"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2946,
+      "id": "p123"
+    },
+    {
+      "name": "Инрезза",
+      "surname": "",
+      "comp": [
+        {
+          "speciesId": "sp4",
+          "race": "Вивер",
+          "percent": 100
+        }
+      ],
+      "blood": "E+",
+      "color": "#f80000",
+      "color2": "#e86157",
+      "gradient": false,
+      "viscosity": 0,
+      "toxicity": 4,
+      "scent": "Сладкий",
+      "facts": [
+        {
+          "id": "fmxxqkg5l2fjk",
+          "text": "Состояние вечно изменённого сознания",
+          "sentiment": "negative",
+          "source": "ВЭНЕИТ"
+        },
+        {
+          "id": "fmxxql6be2bog",
+          "text": "Повышенная агрессивность",
+          "sentiment": "negative",
+          "source": "ВЭНЕИТ"
+        },
+        {
+          "id": "fmxxqodzgyqcm",
+          "text": "Иммунитет к яду",
+          "sentiment": "positive",
+          "source": "ВЭНЕИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p123"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2951,
+      "id": "p124"
+    },
+    {
+      "name": "Вендетта",
+      "surname": "",
+      "comp": [
+        {
+          "speciesId": "sp4",
+          "race": "Вивер",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#830108",
+      "color2": "#be000b",
+      "gradient": false,
+      "viscosity": 0,
+      "toxicity": 4,
+      "scent": "Сладкий",
+      "facts": [
+        {
+          "id": "fmxxqkg5l2fjk",
+          "text": "Состояние вечно изменённого сознания",
+          "sentiment": "negative",
+          "source": "ВЭНЕИТ"
+        },
+        {
+          "id": "fmxxqln9kitvg",
+          "text": "Повышенный рост волос",
+          "sentiment": "neutral",
+          "source": "ВЭНЕИТ"
+        },
+        {
+          "id": "fmxxqodzgyqcm",
+          "text": "Иммунитет к яду",
+          "sentiment": "positive",
+          "source": "ВЭНЕИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p123",
+        "p124"
+      ],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2971,
+      "id": "p125"
+    },
+    {
+      "name": "Жанниет",
+      "surname": "",
+      "comp": [
+        {
+          "speciesId": "sp4",
+          "race": "Вивер",
+          "percent": 100
+        }
+      ],
+      "blood": "RE+",
+      "color": "#af120d",
+      "color2": "#c65e59",
+      "gradient": false,
+      "viscosity": 0,
+      "toxicity": 3,
+      "scent": "Горький",
+      "facts": [
+        {
+          "id": "fmxxqkg5l2fjk",
+          "text": "Состояние вечно изменённого сознания",
+          "sentiment": "negative",
+          "source": "ВЭНЕИТ"
+        },
+        {
+          "id": "fmxxqkwmrpkby",
+          "text": "Повышенная регенерация",
+          "sentiment": "positive",
+          "source": "ВЭНЕИТ"
+        },
+        {
+          "id": "fmxxql6be2bog",
+          "text": "Повышенная агрессивность",
+          "sentiment": "negative",
+          "source": "ВЭНЕИТ"
+        },
+        {
+          "id": "fmxxqln9kitvg",
+          "text": "Повышенный рост волос",
+          "sentiment": "neutral",
+          "source": "ВЭНЕИТ"
+        },
+        {
+          "id": "fmxxqodzgyqcm",
+          "text": "Иммунитет к яду",
+          "sentiment": "positive",
+          "source": "ВЭНЕИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p127"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2968,
+      "id": "p126"
+    },
+    {
+      "name": "Джоннибек",
+      "surname": "",
+      "comp": [
+        {
+          "speciesId": "sp4",
+          "race": "Вивер",
+          "percent": 100
+        }
+      ],
+      "blood": "E+",
+      "color": "#f00502",
+      "color2": "#f36063",
+      "gradient": false,
+      "viscosity": 0,
+      "toxicity": 4,
+      "scent": "Горький",
+      "facts": [
+        {
+          "id": "fmxxqkwmrpkby",
+          "text": "Повышенная регенерация",
+          "sentiment": "positive",
+          "source": "ВЭНЕИТ"
+        },
+        {
+          "id": "fmxxqodzgyqcm",
+          "text": "Иммунитет к яду",
+          "sentiment": "positive",
+          "source": "ВЭНЕИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p126"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2969,
+      "id": "p127"
+    },
+    {
+      "name": "Виего",
+      "surname": "",
+      "comp": [
+        {
+          "speciesId": "sp4",
+          "race": "Вивер",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#dc060e",
+      "color2": "#dc060e",
+      "gradient": false,
+      "viscosity": 0,
+      "toxicity": 3,
+      "scent": "Горький",
+      "facts": [
+        {
+          "id": "fmxxqkwmrpkby",
+          "text": "Повышенная регенерация",
+          "sentiment": "positive",
+          "source": "ВЭНЕИТ"
+        },
+        {
+          "id": "fmxxql6be2bog",
+          "text": "Повышенная агрессивность",
+          "sentiment": "negative",
+          "source": "ВЭНЕИТ"
+        },
+        {
+          "id": "fmxxqln9kitvg",
+          "text": "Повышенный рост волос",
+          "sentiment": "neutral",
+          "source": "ВЭНЕИТ"
+        },
+        {
+          "id": "fmxxqodzgyqcm",
+          "text": "Иммунитет к яду",
+          "sentiment": "positive",
+          "source": "ВЭНЕИТ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p126",
+        "p127"
+      ],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 3008,
+      "id": "p128"
+    },
+    {
+      "name": "Илин",
+      "surname": "Валентайн Невилл",
+      "comp": [
+        {
+          "speciesId": "sp5",
+          "race": "Осэннус",
+          "percent": 100
+        }
+      ],
+      "blood": "R-",
+      "color": "#4d11a2",
+      "color2": "#c158d0",
+      "gradient": false,
+      "viscosity": 5,
+      "toxicity": 9,
+      "scent": "Водный",
+      "facts": [
+        {
+          "id": "fmxxqu0z1a5yd",
+          "text": "Агрессия к представителям своего вида",
+          "sentiment": "negative",
+          "source": "ЛЕВРОЙ"
+        },
+        {
+          "id": "fmxxqv69t7575",
+          "text": "Повышенная потребность в увлажнении",
+          "sentiment": "negative",
+          "source": "ЛЕВРОЙ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2881,
+      "id": "p129"
+    },
+    {
+      "name": "Альма",
+      "surname": "Эсмер Невилл",
+      "comp": [
+        {
+          "speciesId": "sp5",
+          "race": "Осэннус",
+          "percent": 100
+        }
+      ],
+      "blood": "R-",
+      "color": "#3f0e74",
+      "color2": "#3e218d",
+      "gradient": false,
+      "viscosity": 5,
+      "toxicity": 8,
+      "scent": "Водный",
+      "facts": [
+        {
+          "id": "fmxxqu0z1a5yd",
+          "text": "Агрессия к представителям своего вида",
+          "sentiment": "negative",
+          "source": "ЛЕВРОЙ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p129"
+      ],
+      "partners": [
+        "p104"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2917,
+      "id": "p130"
+    },
+    {
+      "name": "Дафф",
+      "surname": "Хайррена Невилл",
+      "comp": [
+        {
+          "speciesId": "sp5",
+          "race": "Осэннус",
+          "percent": 90
+        },
+        {
+          "speciesId": "sp7",
+          "race": "Корнус",
+          "percent": 10
+        }
+      ],
+      "blood": "E+",
+      "color": "#2d1e6d",
+      "color2": "#684462",
+      "gradient": true,
+      "viscosity": 6,
+      "toxicity": 7,
+      "scent": "Водный",
+      "facts": [
+        {
+          "id": "fmxxr6a6n5dnh",
+          "text": "Новообразования на местах травм",
+          "sentiment": "negative",
+          "source": "ХРОНИКС"
+        },
+        {
+          "id": "fmxxq3uzr07hl",
+          "text": "Социопатия",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxqu0z1a5yd",
+          "text": "Агрессия к представителям своего вида",
+          "sentiment": "negative",
+          "source": "ЛЕВРОЙ"
+        },
+        {
+          "id": "fmxxqv69t7575",
+          "text": "Повышенная потребность в увлажнении",
+          "sentiment": "negative",
+          "source": "ЛЕВРОЙ"
+        },
+        {
+          "id": "fmxxq39afdywy",
+          "text": "Шизофренический спектр",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxr5g1djs49",
+          "text": "Невосприимчивость к боли и холоду",
+          "sentiment": "positive",
+          "source": "ХРОНИКС"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p104",
+        "p130"
+      ],
+      "partners": [
+        "p51"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "Кровь родителей смешалась",
+      "birthYear": 2950,
+      "id": "p131"
+    },
+    {
+      "name": "Дэлан",
+      "surname": "Шарриар Невилл",
+      "comp": [
+        {
+          "speciesId": "sp5",
+          "race": "Осэннус",
+          "percent": 65
+        },
+        {
+          "speciesId": "sp7",
+          "race": "Корнус",
+          "percent": 35
+        }
+      ],
+      "blood": "RE-",
+      "color": "#635c7b",
+      "color2": "#31297d",
+      "gradient": true,
+      "viscosity": 10,
+      "toxicity": 4,
+      "scent": "Водный",
+      "facts": [
+        {
+          "id": "fmxxq4tu96i8v",
+          "text": "Приспособляемость организма (замена частей)",
+          "sentiment": "positive",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxr5g1djs49",
+          "text": "Невосприимчивость к боли и холоду",
+          "sentiment": "positive",
+          "source": "ХРОНИКС"
+        },
+        {
+          "id": "fmxxqu0z1a5yd",
+          "text": "Агрессия к представителям своего вида",
+          "sentiment": "negative",
+          "source": "ЛЕВРОЙ"
+        },
+        {
+          "id": "fmxxq3uzr07hl",
+          "text": "Социопатия",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p104",
+        "p130"
+      ],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2957,
+      "id": "p132"
+    },
+    {
+      "name": "Делис",
+      "surname": "Нинна Невилл",
+      "comp": [
+        {
+          "speciesId": "sp5",
+          "race": "Осэннус",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#383082",
+      "color2": "#645079",
+      "gradient": true,
+      "viscosity": 6,
+      "toxicity": 6,
+      "scent": "Водный",
+      "facts": [
+        {
+          "id": "fmxxr5g1djs49",
+          "text": "Невосприимчивость к боли и холоду",
+          "sentiment": "positive",
+          "source": "ХРОНИКС"
+        },
+        {
+          "id": "fmxxq3n3o3qte",
+          "text": "РАС",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq3uzr07hl",
+          "text": "Социопатия",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p130",
+        "p104"
+      ],
+      "partners": [
+        "p134"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2957,
+      "id": "p133"
+    },
+    {
+      "name": "Витнэй",
+      "surname": "Ракрри Шрэл",
+      "comp": [
+        {
+          "speciesId": "sp5",
+          "race": "Одиасэн",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#145bb8",
+      "color2": "#6fb3be",
+      "gradient": false,
+      "viscosity": 5,
+      "toxicity": 8,
+      "scent": "Озоновый",
+      "facts": [
+        {
+          "id": "fmxxqu0z1a5yd",
+          "text": "Агрессия к представителям своего вида",
+          "sentiment": "negative",
+          "source": "ЛЕВРОЙ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p133"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2948,
+      "id": "p134"
+    },
+    {
+      "name": "Урвел",
+      "surname": "Дэлан Шрэл",
+      "comp": [
+        {
+          "speciesId": "sp5",
+          "race": "Одиасэн",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#225ead",
+      "color2": "#225ead",
+      "gradient": false,
+      "viscosity": 5,
+      "toxicity": 10,
+      "scent": "Озоновый",
+      "facts": [
+        {
+          "id": "fmxxqu0z1a5yd",
+          "text": "Агрессия к представителям своего вида",
+          "sentiment": "negative",
+          "source": "ЛЕВРОЙ"
+        },
+        {
+          "id": "fmxxq3n3o3qte",
+          "text": "РАС",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        },
+        {
+          "id": "fmxxq3uzr07hl",
+          "text": "Социопатия",
+          "sentiment": "negative",
+          "source": "АВТОФОМ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p134",
+        "p133"
+      ],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2983,
+      "id": "p135"
+    },
+    {
+      "name": "Шаррс",
+      "surname": "Экво Ганслер",
+      "comp": [
+        {
+          "speciesId": "sp5",
+          "race": "Одиасэн",
+          "percent": 100
+        }
+      ],
+      "blood": "RE+",
+      "color": "#5f287b",
+      "color2": "#60abc7",
+      "gradient": false,
+      "viscosity": 6,
+      "toxicity": 7,
+      "scent": "Озоновый",
+      "facts": [
+        {
+          "id": "fmxxqu0z1a5yd",
+          "text": "Агрессия к представителям своего вида",
+          "sentiment": "negative",
+          "source": "ЛЕВРОЙ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p137"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2924,
+      "id": "p136"
+    },
+    {
+      "name": "Хелси",
+      "surname": "Прис Ганслер",
+      "comp": [
+        {
+          "speciesId": "sp5",
+          "race": "Одиасэн",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#5e4c64",
+      "color2": "#aac35c",
+      "gradient": false,
+      "viscosity": 5,
+      "toxicity": 10,
+      "scent": "Водный",
+      "facts": [
+        {
+          "id": "fmxxqu0z1a5yd",
+          "text": "Агрессия к представителям своего вида",
+          "sentiment": "negative",
+          "source": "ЛЕВРОЙ"
+        },
+        {
+          "id": "fmxxqv69t7575",
+          "text": "Повышенная потребность в увлажнении",
+          "sentiment": "negative",
+          "source": "ЛЕВРОЙ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [],
+      "partners": [
+        "p136"
+      ],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2918,
+      "id": "p137"
+    },
+    {
+      "name": "Вольс",
+      "surname": "Крекрила Ганслер",
+      "comp": [
+        {
+          "speciesId": "sp5",
+          "race": "Одиасэн",
+          "percent": 100
+        }
+      ],
+      "blood": "RE-",
+      "color": "#463e87",
+      "color2": "#463e87",
+      "gradient": false,
+      "viscosity": 5,
+      "toxicity": 8,
+      "scent": "Озоновый",
+      "facts": [
+        {
+          "id": "fmxxqv69t7575",
+          "text": "Повышенная потребность в увлажнении",
+          "sentiment": "negative",
+          "source": "ЛЕВРОЙ"
+        },
+        {
+          "id": "fmxxqu0z1a5yd",
+          "text": "Агрессия к представителям своего вида",
+          "sentiment": "negative",
+          "source": "ЛЕВРОЙ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p137",
+        "p136"
+      ],
+      "partners": [],
+      "socialRelations": [],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2951,
+      "id": "p138"
+    },
+    {
+      "name": "Эшлин",
+      "surname": "Бриста Ганслер",
+      "comp": [
+        {
+          "speciesId": "sp5",
+          "race": "Одиасэн",
+          "percent": 100
+        }
+      ],
+      "blood": "RE+",
+      "color": "#5f3474",
+      "color2": "#56566f",
+      "gradient": false,
+      "viscosity": 5,
+      "toxicity": 9,
+      "scent": "Озоновый",
+      "facts": [
+        {
+          "id": "fmxxqu0z1a5yd",
+          "text": "Агрессия к представителям своего вида",
+          "sentiment": "negative",
+          "source": "ЛЕВРОЙ"
+        }
+      ],
+      "condition": "Здоров",
+      "parents": [
+        "p137",
+        "p136"
+      ],
+      "partners": [],
+      "socialRelations": [
+        {
+          "characterId": "p130",
+          "type": "adoptive-parent"
+        },
+        {
+          "characterId": "p131",
+          "type": "named-sibling"
+        }
+      ],
+      "notes": "",
+      "geneticNote": "",
+      "birthYear": 2952,
+      "id": "p139"
+    }
+  ],
+  "nextId": 140
+}
