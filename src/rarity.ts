@@ -109,7 +109,7 @@ export function birthChance(state: AppState, c: Character): BirthChance {
       const names: string[] = [];
       parts.forEach((part) => {
         const s = sp(part.speciesId);
-        const list = s ? raceShareList(s) : [];
+    const list = s ? raceShareList(s, state.characters) : [];
         const entry = list.find((x) => x.race === part.race);
         const share = entry ? entry.percent / 100 : 1;
         p *= share;
