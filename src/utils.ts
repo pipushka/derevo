@@ -198,6 +198,29 @@ export function racesForSpecies(speciesId: string, species: Species[], character
 }
 
 /**
+ * Возвращает вероятности для каждой расы внутри вида.
+ * В модели Species нет отдельных весов рас, поэтому базовая вероятность
+ * распределяется равномерно. Переданные персонажи дополняют справочник
+ * расами, которые уже встречаются в их составе крови.
+ */
+export function raceShareList(
+  speciesItem: Species,
+  characters: Pick<Character, "comp">[] = [],
+): { race: string; percent: number }[] {
+  const races = racesForSpecies(speciesItem.id, [speciesItem], characters);
+  if (!races.length) {
+    return [{ race: speciesItem.single || speciesItem.name, percent: 100 }];
+  }
+
+  const share = Math.floor((100 / races.length) * 100) / 100;
+  return races.map((race, index) => ({
+    race,
+    // Остаток отдаём последней расе, чтобы сумма всегда была ровно 100%.
+    percent: index === races.length - 1 ? 100 - share * (races.length - 1) : share,
+  }));
+}
+
+/**
  * Мистранцы могут иметь трёх биологических родителей.
  * Проверяем название вида и расы, чтобы правило продолжало работать,
  * даже если пользователь переименовал вид или завёл мистранцев как расу.
