@@ -93,48 +93,56 @@ const TreeContent = memo(function TreeContent({ chars, state, layout, s, selecte
     }
   });
 
-  // Каждый ребёнок получает собственный маршрут. Линии разных детей НЕ
-  // объединяются в общий ствол/шину. Один родитель даёт индивидуальную трассу,
-  // два или три родителя — отдельную скобу для конкретного ребёнка.
-  chars.forEach((child) => {
-    const childPos = layout.pos[child.id];
-    if (!childPos) return;
-    const parentIds = Array.from(new Set((child.parents || []).filter((id) => id !== child.id && Boolean(layout.pos[id]))));
-    if (!parentIds.length) return;
-    const childX = childPos.x + NODE_W / 2;
-    const childTop = childPos.y;
-    const parentPositions = parentIds.map((id) => ({ id, p: layout.pos[id] })).filter((item) => item.p);
-    if (!parentPositions.length) return;
-    const opacity = edgeOpacity([child.id, ...parentIds]);
+  // Одна общая трасса на одну родительскую пару/тройку и поколение детей.
+  // Родительская скобка рисуется один раз, затем от неё идёт общий ствол,
+  // нижняя шина и отдельные короткие отводы к карточкам детей.
+  layout.familyRoutes.forEach(({ parentIds, childIds, track, childRow }) => {
+    const parents = parentIds.map((id) => ({ id, p: layout.pos[id] })).filter((item) => item.p);
+    const children = childIds.map((id) => ({ id, p: layout.pos[id] })).filter((item) => item.p);
+    if (!parents.length || !children.length) return;
 
-    if (parentPositions.length === 1) {
-      const parent = parentPositions[0].p;
-      const startX = parent.x + NODE_W / 2;
-      const startY = parent.y + NODE_H;
-      // Короткая прямоугольная трасса: вертикаль, горизонталь, вертикаль.
-      // Если узлы стоят на одной оси, остаётся одна чистая вертикальная линия.
-      if (Math.abs(startX - childX) < 1) {
-        paths.push(orthogonal(`parent-${parentPositions[0].id}-${child.id}`, `M${N(startX)} ${N(startY)}V${N(childTop)}`, EDGE, opacity));
-      } else {
-        const laneY = startY + Math.max(8, (childTop - startY) * 0.5);
-        const d = `M${N(startX)} ${N(startY)}V${N(laneY)}H${N(childX)}V${N(childTop)}`;
-        paths.push(orthogonal(`parent-${parentPositions[0].id}-${child.id}`, d, EDGE, opacity));
-      }
-      return;
+    const opacity = edgeOpacity([...parentIds, ...childIds]);
+    const parentXs = parents.map(({ p }) => p.x + NODE_W / 2).sort((a, b) => a - b);
+    const childXs = children.map(({ p }) => p.x + NODE_W / 2).sort((a, b) => a - b);
+    const parentBottom = Math.max(...parents.map(({ p }) => p.y + NODE_H));
+    const childTop = Math.min(...children.map(({ p }) => p.y));
+
+    // Дорожки семей не пересекаются: layout заранее назначает разные уровни
+    // только тем семейным диапазонам, которые накладываются по горизонтали.
+    const requestedLane = parentBottom + 10 + track * 12;
+    const parentLaneY = childTop > parentBottom + 30
+      ? Math.min(requestedLane, childTop - 20)
+      : parentBottom + Math.max(6, (childTop - parentBottom) / 2);
+    const childLaneY = childTop - 8;
+    const parentHubX = (parentXs[0] + parentXs[parentXs.length - 1]) / 2;
+    const childRailLeft = Math.min(parentHubX, ...childXs);
+    const childRailRight = Math.max(parentHubX, ...childXs);
+
+    const segments: string[] = [];
+    // Вертикальные отводы от каждого родителя и одна общая скобка.
+    parents.forEach(({ p }) => {
+      const x = p.x + NODE_W / 2;
+      segments.push(`M${N(x)} ${N(p.y + NODE_H)}V${N(parentLaneY)}`);
+    });
+    if (parentXs.length > 1) {
+      segments.push(`M${N(parentXs[0])} ${N(parentLaneY)}H${N(parentXs[parentXs.length - 1])}`);
     }
 
-    // Два или три родителя: отдельная прямоугольная скоба только для этого
-    // ребёнка. Каждый родитель получает собственный вертикальный отвод,
-    // затем все отводы соединяются общей горизонталью и спускаются к ребёнку.
-    const sorted = [...parentPositions].sort((a, b) => a.p.x - b.p.x);
-    const parentXs = sorted.map(({ p }) => p.x + NODE_W / 2);
-    const topY = Math.max(...sorted.map(({ p }) => p.y + NODE_H)) + 10;
-    const midX = (parentXs[0] + parentXs[parentXs.length - 1]) / 2;
-    const childLaneY = Math.max(topY + 10, childTop - Math.min(18, Math.max(8, (childTop - topY) * 0.25)));
-    const branches = sorted.map(({ id, p }) => `M${N(p.x + NODE_W / 2)} ${N(p.y + NODE_H)}V${N(topY)}`);
-    const rail = `M${N(parentXs[0])} ${N(topY)}H${N(parentXs[parentXs.length - 1])}`;
-    const drop = `M${N(midX)} ${N(topY)}V${N(childLaneY)}H${N(childX)}V${N(childTop)}`;
-    paths.push(orthogonal(`parents-${sorted.map((item) => item.id).join("-")}-${child.id}`, [...branches, rail, drop].join(" "), EDGE, opacity));
+    // Один общий ствол от родительской скобки к шине детей.
+    segments.push(`M${N(parentHubX)} ${N(parentLaneY)}V${N(childLaneY)}`);
+    if (childRailRight - childRailLeft > 1) {
+      segments.push(`M${N(childRailLeft)} ${N(childLaneY)}H${N(childRailRight)}`);
+    }
+    // Ответвления к детям — только короткие вертикали, без повторения скобки.
+    children.forEach(({ p }) => {
+      const x = p.x + NODE_W / 2;
+      segments.push(`M${N(x)} ${N(childLaneY)}V${N(p.y)}`);
+    });
+
+    paths.push(orthogonal(
+      `family-route-${parentIds.join("-")}-${childRow}-${childIds.join("-")}`,
+      segments.join(" "), EDGE, opacity,
+    ));
   });
 
   const labelSize = Math.max(6, 10.5 * s);

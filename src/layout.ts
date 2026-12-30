@@ -10,6 +10,7 @@ export const NODE_H = LABEL_H + PLATE_H;
 export const SAME_ROW_YEAR_GAP = 25;
 
 const ROW_GAP = 42;
+const FAMILY_TRACK_GAP = 12;
 const BLOCK_GAP = 24;
 export const PARTNER_GAP = 20;
 const PARTNER_STACK_GAP = 8;
@@ -23,6 +24,7 @@ export interface Layout {
   height: number;
   partnerPairs: [string, string][];
   partnerGroups: { hub: string; partners: string[] }[];
+  familyRoutes: { parentIds: string[]; childIds: string[]; track: number; parentRow: number; childRow: number }[];
 }
 
 interface Block {
@@ -66,7 +68,7 @@ class DSU {
  * от количества партнёров у её наиболее связанного персонажа.
  */
 export function computeLayout(chars: Character[], species: Species[]): Layout {
-  if (!chars.length) return { pos: {}, generationRows: {}, width: 360, height: 240, partnerPairs: [], partnerGroups: [] };
+  if (!chars.length) return { pos: {}, generationRows: {}, width: 360, height: 240, partnerPairs: [], partnerGroups: [], familyRoutes: [] };
 
   const byId = new Map(chars.map((character) => [character.id, character]));
   const order = new Map(chars.map((character, index) => [character.id, index]));
@@ -321,12 +323,6 @@ export function computeLayout(chars: Character[], species: Species[]): Layout {
   };
 
   const rowHeights = rows.map((row) => Math.max(NODE_H, ...row.map((block) => block.height)));
-  const rowTops: number[] = [];
-  let rowCursor = 0;
-  rowHeights.forEach((height, index) => {
-    rowTops[index] = rowCursor;
-    rowCursor += height + ROW_GAP;
-  });
 
   // Начальная раскладка: независимые семьи группируются по доминирующему виду.
   rows.forEach((row) => {
@@ -432,8 +428,60 @@ export function computeLayout(chars: Character[], species: Species[]): Layout {
     placeRow(rows[rowIndex], desired);
   }
 
-  // Переводим координаты из поколенческих рядов в координаты бесконечного поля.
+  // Группируем всех детей одной и той же родительской пары/тройки в одну
+  // семейную трассу. Каждая семья получает отдельный горизонтальный уровень.
+  type FamilyDraft = { parentIds: string[]; childIds: string[]; parentRow: number; childRow: number; minX: number; maxX: number; track: number };
+  const familyDrafts = new Map<string, FamilyDraft>();
+  chars.forEach((child) => {
+    const parentIds = validParents(child).sort();
+    if (!parentIds.length) return;
+    const childRow = generation.get(child.id)!;
+    const parentRow = Math.max(...parentIds.map((id) => generation.get(id) ?? 0));
+    const key = `${parentIds.join("|")}::${childRow}`;
+    const existing = familyDrafts.get(key);
+    if (existing) existing.childIds.push(child.id);
+    else familyDrafts.set(key, { parentIds, childIds: [child.id], parentRow, childRow, minX: 0, maxX: 0, track: 0 });
+  });
+
   const minLeft = Math.min(...blocks.map((block) => block.left));
+  const xOf = (id: string) => {
+    const block = blockOf.get(id)!;
+    return PAD + block.left - minLeft + block.offsets[id].x;
+  };
+  const familiesByGap = new Map<string, FamilyDraft[]>();
+  familyDrafts.forEach((family) => {
+    const xs = [...family.parentIds, ...family.childIds].map((id) => xOf(id) + NODE_W / 2);
+    family.minX = Math.min(...xs);
+    family.maxX = Math.max(...xs);
+    const gapKey = `${family.parentRow}:${family.childRow}`;
+    familiesByGap.set(gapKey, [...(familiesByGap.get(gapKey) || []), family]);
+  });
+
+  // Раскраска интервалов: семьи с пересекающимися горизонтальными диапазонами
+  // получают разные дорожки. Непересекающиеся семьи могут использовать одну.
+  const trackCounts = new Map<number, number>();
+  familiesByGap.forEach((families) => {
+    const trackEnds: number[] = [];
+    families.sort((a, b) => a.minX - b.minX || a.maxX - b.maxX);
+    families.forEach((family) => {
+      let track = trackEnds.findIndex((end) => end + 16 < family.minX);
+      if (track < 0) track = trackEnds.length;
+      family.track = track;
+      trackEnds[track] = family.maxX;
+    });
+    if (families.length) trackCounts.set(families[0].parentRow, Math.max(trackCounts.get(families[0].parentRow) || 0, trackEnds.length));
+  });
+
+  const rowGaps = Array.from({ length: Math.max(0, rows.length - 1) }, (_, index) =>
+    Math.max(ROW_GAP, 24 + (trackCounts.get(index) || 0) * FAMILY_TRACK_GAP),
+  );
+  const rowTops: number[] = [];
+  let rowCursor = 0;
+  rowHeights.forEach((height, index) => {
+    rowTops[index] = rowCursor;
+    rowCursor += height + (rowGaps[index] ?? ROW_GAP);
+  });
+
   const positions: Record<string, { x: number; y: number }> = {};
   let maxRight = 0;
   blocks.forEach((block) => {
@@ -448,7 +496,15 @@ export function computeLayout(chars: Character[], species: Species[]): Layout {
     maxRight = Math.max(maxRight, PAD + block.left - minLeft + block.width);
   });
 
-  const totalHeight = PAD * 2 + rowHeights.reduce((sum, height) => sum + height, 0) + Math.max(0, rows.length - 1) * ROW_GAP;
+  const familyRoutes = Array.from(familyDrafts.values()).map((family) => ({
+    parentIds: family.parentIds,
+    childIds: family.childIds.sort((a, b) => xOf(a) - xOf(b)),
+    track: family.track,
+    parentRow: family.parentRow,
+    childRow: family.childRow,
+  }));
+
+  const totalHeight = PAD * 2 + rowHeights.reduce((sum, height) => sum + height, 0) + rowGaps.reduce((sum, gap) => sum + gap, 0);
   return {
     pos: positions,
     generationRows,
@@ -456,5 +512,6 @@ export function computeLayout(chars: Character[], species: Species[]): Layout {
     height: Math.max(240, totalHeight),
     partnerPairs,
     partnerGroups,
+    familyRoutes,
   };
 }
