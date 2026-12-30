@@ -3,6 +3,7 @@ import { LABEL_H, NODE_H, NODE_W, PLATE_H, type Layout } from "./layout";
 import type { AppState, Character } from "./types";
 import { clamp, fullName, plateBackground, speciesLabel, textOn } from "./utils";
 import { kinshipNetworkIds } from "./kinship";
+import { birthChanceMap, formatPercent } from "./rarity";
 
 export interface View {
   x: number;
@@ -69,6 +70,7 @@ const TreeContent = memo(function TreeContent({ chars, state, layout, s, selecte
     ));
   });
 
+  const chances = useMemo(() => birthChanceMap(state), [state]);
   const labelSize = Math.max(6, 10.5 * s);
   const nameSize = Math.max(7, 16 * s);
   return (
@@ -84,6 +86,7 @@ const TreeContent = memo(function TreeContent({ chars, state, layout, s, selecte
         const p = layout.pos[c.id];
         if (!p) return null;
         const sel = c.id === selectedId;
+        const chance = chances.get(c.id);
         return (
           <div
             key={c.id}
@@ -106,6 +109,8 @@ const TreeContent = memo(function TreeContent({ chars, state, layout, s, selecte
                 height: R(LABEL_H * s),
                 fontSize: labelSize,
                 lineHeight: `${R(LABEL_H * s)}px`,
+                display: "flex",
+                justifyContent: "space-between",
                 color: "#e8e4e3",
                 fontWeight: 500,
                 letterSpacing: "0.03em",
@@ -115,7 +120,17 @@ const TreeContent = memo(function TreeContent({ chars, state, layout, s, selecte
                 textTransform: "uppercase",
               }}
             >
-              {speciesLabel(c, state.species)} <span style={{ color: "#ffb3af" }}>{c.blood}</span>
+              <span style={{ overflow: "hidden", textOverflow: "ellipsis", minWidth: 0 }}>
+                {speciesLabel(c, state.species)} <span style={{ color: "#ffb3af" }}>{c.blood}</span>
+              </span>
+              {chance && (
+                <span
+                  title={`Шанс родиться таким: ${chance.impossible ? "≈0%" : formatPercent(chance.p)} · ${chance.tier.label}`}
+                  style={{ flexShrink: 0, marginLeft: R(4 * s), color: chance.tier.color, fontWeight: 700 }}
+                >
+                  ◆ {chance.impossible ? "≈0%" : formatPercent(chance.p)}
+                </span>
+              )}
             </div>
             <div
               style={{

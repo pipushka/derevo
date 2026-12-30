@@ -5,6 +5,7 @@ import { compText, fullName, normColor, speciesLabel } from "./utils";
 import { getInbreedingReport, getRelativeGroups } from "./kinship";
 import type { View } from "./TreeCanvas";
 import { ScaleDots } from "./ui";
+import BirthChancePanel from "./BirthChancePanel";
 
 interface Props {
   state: AppState;
@@ -83,7 +84,9 @@ export default function DetailPopup({ state, char: c, layout, view, box, ...cb }
         </div>
       )}
 
-      <div className="mt-3 text-[16px] font-bold uppercase">Факты крови:</div>
+      <BirthChancePanel state={state} char={c} />
+
+      <div className="mt-4 border-t border-[#454545] pt-3 text-[16px] font-bold uppercase">Факты крови:</div>
       <div className="text-[13px] uppercase leading-snug">
         {c.facts.length ? (
           c.facts.map((f) => (

@@ -114,15 +114,73 @@ function legacyBloodColorForLevel(species: Species, blood: string): string {
   });
 }
 
-export function bloodColorForLevel(species: Species, blood: string): string {
+export type BloodZone = { from: number; to: number };
+
+/** Зоны по умолчанию: «−» занимает первую половину спектра, «+» — вторую. */
+export const DEFAULT_MINUS_ZONE: BloodZone = { from: 0, to: 50 };
+export const DEFAULT_PLUS_ZONE: BloodZone = { from: 50, to: 100 };
+
+const zoneNum = (v: unknown, fallback: number) => (Number.isFinite(Number(v)) && v !== null && v !== "" ? clamp(Number(v), 0, 100) : fallback);
+
+/** Допустимый участок спектра для знака «−» или «+» внутри заданной градации. */
+export function bloodZone(range: BloodColorRange, sign: "minus" | "plus"): BloodZone {
+  const def = sign === "minus" ? DEFAULT_MINUS_ZONE : DEFAULT_PLUS_ZONE;
+  const a = zoneNum(sign === "minus" ? range.minusFrom : range.plusFrom, def.from);
+  const b = zoneNum(sign === "minus" ? range.minusTo : range.plusTo, def.to);
+  return { from: Math.min(a, b), to: Math.max(a, b) };
+}
+
+export function bloodZoneForLevel(species: Species, blood: string): { range: BloodColorRange; zone: BloodZone } | null {
   const group = blood.replace(/[+-]$/, "") as "R" | "RE" | "E";
   const range = species.bloodRanges?.[group];
-  if (range) {
-    const position = blood.endsWith("+") ? range.plusPosition : range.minusPosition;
-    return colorAtBloodRange(range, position);
-  }
+  if (!range) return null;
+  return { range, zone: bloodZone(range, blood.endsWith("+") ? "plus" : "minus") };
+}
+
+/** Базовый (центральный) цвет допустимой зоны градации. */
+export function bloodColorForLevel(species: Species, blood: string): string {
+  const found = bloodZoneForLevel(species, blood);
+  if (found) return colorAtBloodRange(found.range, (found.zone.from + found.zone.to) / 2);
   // Совместимость со старыми сохранениями: до настройки нового спектра цвета остаются прежними.
   return legacyBloodColorForLevel(species, blood);
+}
+
+/** Случайный цвет строго внутри допустимой зоны градации (для генерации потомков). */
+export function randomBloodColor(species: Species, blood: string): string {
+  const found = bloodZoneForLevel(species, blood);
+  if (!found) return legacyBloodColorForLevel(species, blood);
+  const { zone, range } = found;
+  return colorAtBloodRange(range, zone.from + Math.random() * (zone.to - zone.from));
+}
+
+/** Ряд оттенков, равномерно взятых по допустимой зоне градации. */
+export function bloodZoneTones(species: Species, blood: string, count = 11): string[] {
+  const found = bloodZoneForLevel(species, blood);
+  if (!found) return spectrumTones(legacyBloodColorForLevel(species, blood));
+  const { zone, range } = found;
+  return Array.from({ length: count }, (_, i) => colorAtBloodRange(range, zone.from + ((zone.to - zone.from) * i) / Math.max(1, count - 1)));
+}
+
+/**
+ * Если цвет выходит за допустимую зону градации — возвращает ближайший допустимый оттенок
+ * (чуть заглубляясь в зону), иначе оставляет цвет как есть.
+ */
+export function snapToBloodZone(species: Species, blood: string, hex: string): string {
+  const found = bloodZoneForLevel(species, blood);
+  if (!found) return hex;
+  const { zone, range } = found;
+  const src = toRgb(hex);
+  let best = 0, bestDist = Infinity;
+  for (let i = 0; i <= 200; i++) {
+    const rgb = toRgb(colorAtBloodRange(range, i / 2));
+    const dist = rgb.reduce((n, v, k) => n + (v - src[k]) ** 2, 0);
+    if (dist < bestDist) { bestDist = dist; best = i / 2; }
+  }
+  if (best >= zone.from - 0.01 && best <= zone.to + 0.01) return hex;
+  const width = zone.to - zone.from;
+  const inward = Math.random() * Math.min(width, 100) * 0.15;
+  const pos = best < zone.from ? zone.from + inward : zone.to - inward;
+  return colorAtBloodRange(range, pos);
 }
 
 export function textOn(hex: string) {

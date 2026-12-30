@@ -16,8 +16,12 @@ export interface BloodColorRange {
   end: string;
   direction: SpectrumDirection;
   fullTurn?: boolean; // добавить полный оборот по цветовому кругу — диапазон охватывает весь спектр
-  minusPosition: number; // положение насыщенности со знаком «−», 0..100
-  plusPosition: number; // положение насыщенности со знаком «+», 0..100
+  /** Допустимый участок спектра (0..100 %) для насыщенности со знаком «−». По умолчанию — первая половина. */
+  minusFrom: number;
+  minusTo: number;
+  /** Допустимый участок спектра (0..100 %) для насыщенности со знаком «+». По умолчанию — вторая половина. */
+  plusFrom: number;
+  plusTo: number;
 }
 
 export interface Species {

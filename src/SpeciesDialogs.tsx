@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { BLOOD_LEVELS, SCENT_TRAITS, equalRaceShares, makeSpecies } from "./data";
 import { getPairRule } from "./genetics";
 import type { AppState, BloodColorRange, BloodGrade, Fact, PairRule, Sentiment, Species } from "./types";
-import { bloodColorForLevel, bloodRangeGradient, clamp, colorAtBloodRange, integerRaceShares, normColor, pairKey, raceShareList, uid } from "./utils";
+import { bloodColorForLevel, bloodRangeGradient, bloodZone, clamp, colorAtBloodRange, integerRaceShares, normColor, pairKey, raceShareList, uid } from "./utils";
 import { Field, Modal, NumberInput, Section, TraitChips } from "./ui";
 
 function FactRows({ facts, onChange, hint }: { facts: Fact[]; onChange: (f: Fact[]) => void; hint: string }) {
@@ -40,71 +40,142 @@ function FactRows({ facts, onChange, hint }: { facts: Fact[]; onChange: (f: Fact
   );
 }
 
+type ZoneKey = "minus" | "plus";
+const zoneKeys = (sign: ZoneKey) => (sign === "minus" ? (["minusFrom", "minusTo"] as const) : (["plusFrom", "plusTo"] as const));
+
 /**
- * Большая полоса спектра: захватываемые маркеры «−» и «+» можно перетаскивать по всему диапазону (0–100%).
- * Область между маркерами подсвечивается, всё остальное слегка затемняется.
+ * Дорожка допустимой зоны для одного знака. Тянуть можно левую границу, правую границу
+ * или всю зону целиком; вне зоны клик переносит ближайшую границу.
  */
-function SpectrumBar({ range, onChange }: { range: BloodColorRange; onChange: (patch: Partial<BloodColorRange>) => void }) {
+function ZoneLane({ sign, range, onChange }: { sign: ZoneKey; range: BloodColorRange; onChange: (patch: Partial<BloodColorRange>) => void }) {
   const ref = useRef<HTMLDivElement>(null);
-  const active = useRef<"minus" | "plus" | null>(null);
+  const drag = useRef<{ kind: "from" | "to" | "move"; startPos: number; from: number; to: number } | null>(null);
+  const isMinus = sign === "minus";
+  const { from, to } = bloodZone(range, sign);
+  const [kFrom, kTo] = zoneKeys(sign);
   const posFrom = (clientX: number) => {
     const rect = ref.current!.getBoundingClientRect();
-    return Math.round(clamp(((clientX - rect.left) / rect.width) * 100, 0, 100) * 2) / 2;
+    return clamp(((clientX - rect.left) / rect.width) * 100, 0, 100);
   };
-  const apply = (which: "minus" | "plus", pos: number) =>
-    onChange(which === "minus" ? { minusPosition: pos } : { plusPosition: pos });
-  const lo = Math.min(range.minusPosition, range.plusPosition);
-  const hi = Math.max(range.minusPosition, range.plusPosition);
-  // Крупные маркеры-«окна»: широкая рамка захватывает заметный участок спектра,
-  // цвет внутри остаётся видимым, а «−»/«+» вынесены на крупные плашки сверху и снизу.
-  const handle = (which: "minus" | "plus") => {
-    const pos = which === "minus" ? range.minusPosition : range.plusPosition;
-    const isMinus = which === "minus";
-    const frame = isMinus ? "border-white" : "border-black";
-    const badge = isMinus ? "bg-white text-black" : "bg-black text-white";
-    return (
-      <div
-        key={which}
-        className="pointer-events-none absolute top-0 z-10 h-full w-[clamp(72px,12%,120px)] -translate-x-1/2"
-        style={{ left: `${pos}%` }}
-      >
-        <div className={`relative flex h-full flex-col justify-between border-[5px] ${frame} shadow-[0_0_0_2px_rgba(255,255,255,0.35),0_0_0_4px_rgba(0,0,0,0.45)]`}>
-          <div className={`flex h-9 items-center justify-center text-[30px] font-black leading-none ${badge}`}>{isMinus ? "−" : "+"}</div>
-          <div className={`absolute inset-y-9 left-1/2 w-px -translate-x-1/2 ${isMinus ? "bg-white/80" : "bg-black/80"}`} />
-          <div className={`flex h-9 items-center justify-center text-[30px] font-black leading-none ${badge}`}>{isMinus ? "−" : "+"}</div>
-        </div>
-      </div>
-    );
+  const snap = (v: number) => Math.round(v * 2) / 2;
+  const MIN = 1;
+  const begin = (e: React.PointerEvent, kind: "from" | "to" | "move") => {
+    e.stopPropagation();
+    ref.current!.setPointerCapture(e.pointerId);
+    drag.current = { kind, startPos: posFrom(e.clientX), from, to };
   };
+  const frame = isMinus ? "border-white" : "border-black";
+  const badge = isMinus ? "bg-white text-black" : "bg-black text-white";
+  const grip = isMinus ? "bg-white text-black" : "bg-black text-white";
   return (
-    <div className="px-14">
+    <div className="flex items-stretch gap-2">
+      <div className={`flex w-8 shrink-0 items-center justify-center text-[26px] font-black leading-none ${badge} border border-white/40`}>{isMinus ? "−" : "+"}</div>
       <div
         ref={ref}
-        className="relative h-36 cursor-ew-resize touch-none select-none rounded border border-white/40"
+        className="relative h-14 flex-1 cursor-pointer touch-none select-none overflow-hidden border border-white/40"
         style={{ background: bloodRangeGradient(range) }}
         onPointerDown={(e) => {
           const pos = posFrom(e.clientX);
-          const dm = Math.abs(pos - range.minusPosition);
-          const dp = Math.abs(pos - range.plusPosition);
-          const which = dm < dp || (dm === dp && pos <= range.minusPosition) ? "minus" : "plus";
-          active.current = which;
+          const kind = Math.abs(pos - from) <= Math.abs(pos - to) ? "from" : "to";
           e.currentTarget.setPointerCapture(e.pointerId);
-          apply(which, pos);
+          drag.current = { kind, startPos: pos, from, to };
+          onChange(kind === "from" ? { [kFrom]: Math.min(snap(pos), to - MIN) } : { [kTo]: Math.max(snap(pos), from + MIN) });
         }}
-        onPointerMove={(e) => active.current && apply(active.current, posFrom(e.clientX))}
-        onPointerUp={() => (active.current = null)}
-        onPointerCancel={() => (active.current = null)}
+        onPointerMove={(e) => {
+          const d = drag.current;
+          if (!d) return;
+          const pos = posFrom(e.clientX);
+          if (d.kind === "from") onChange({ [kFrom]: clamp(snap(pos), 0, d.to - MIN) });
+          else if (d.kind === "to") onChange({ [kTo]: clamp(snap(pos), d.from + MIN, 100) });
+          else {
+            const width = d.to - d.from;
+            const nf = clamp(snap(d.from + pos - d.startPos), 0, 100 - width);
+            onChange({ [kFrom]: nf, [kTo]: nf + width });
+          }
+        }}
+        onPointerUp={() => (drag.current = null)}
+        onPointerCancel={() => (drag.current = null)}
       >
-        <div className="pointer-events-none absolute inset-y-0 left-0 bg-black/55" style={{ width: `${lo}%` }} />
-        <div className="pointer-events-none absolute inset-y-0 right-0 bg-black/55" style={{ width: `${100 - hi}%` }} />
-        <div className="pointer-events-none absolute inset-y-0 border-y-[3px] border-white/80" style={{ left: `${lo}%`, width: `${hi - lo}%` }} />
-        {handle("minus")}
-        {handle("plus")}
+        <div className="pointer-events-none absolute inset-y-0 left-0 bg-black/70" style={{ width: `${from}%` }} />
+        <div className="pointer-events-none absolute inset-y-0 right-0 bg-black/70" style={{ width: `${100 - to}%` }} />
+        <div
+          className={`absolute inset-y-0 cursor-grab border-[3px] ${frame} shadow-[0_0_0_1px_rgba(255,255,255,0.45),0_0_0_3px_rgba(0,0,0,0.5)] active:cursor-grabbing`}
+          style={{ left: `${from}%`, width: `${to - from}%` }}
+          onPointerDown={(e) => begin(e, "move")}
+          title="Перетащить всю зону"
+        >
+          <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+            <span className={`flex h-7 min-w-7 items-center justify-center px-1.5 text-[20px] font-black leading-none ${badge}`}>
+              {isMinus ? "−" : "+"} <span className="ml-1 text-[11px] font-bold">{Math.round((to - from) * 10) / 10}%</span>
+            </span>
+          </div>
+          <div
+            className={`absolute inset-y-0 left-0 flex w-3.5 cursor-ew-resize items-center justify-center text-[10px] ${grip}`}
+            onPointerDown={(e) => begin(e, "from")}
+            title="Левая граница"
+          >
+            ⋮
+          </div>
+          <div
+            className={`absolute inset-y-0 right-0 flex w-3.5 cursor-ew-resize items-center justify-center text-[10px] ${grip}`}
+            onPointerDown={(e) => begin(e, "to")}
+            title="Правая граница"
+          >
+            ⋮
+          </div>
+        </div>
       </div>
-      <div className="mt-1 flex justify-between text-[10px] text-[#9e9795]">
-        <span>0% · начало</span>
-        <span>выделено {Math.round((hi - lo) * 10) / 10}% спектра</span>
-        <span>конец · 100%</span>
+    </div>
+  );
+}
+
+function SpectrumBar({ range, onChange }: { range: BloodColorRange; onChange: (patch: Partial<BloodColorRange>) => void }) {
+  return (
+    <div className="space-y-1.5">
+      <ZoneLane sign="minus" range={range} onChange={onChange} />
+      <ZoneLane sign="plus" range={range} onChange={onChange} />
+      <div className="ml-10 flex justify-between text-[10px] text-[#9e9795]">
+        <span>0%</span>
+        <span>25%</span>
+        <span>50%</span>
+        <span>75%</span>
+        <span>100%</span>
+      </div>
+    </div>
+  );
+}
+
+function ZoneInputs({ sign, range, onChange }: { sign: ZoneKey; range: BloodColorRange; onChange: (patch: Partial<BloodColorRange>) => void }) {
+  const isMinus = sign === "minus";
+  const { from, to } = bloodZone(range, sign);
+  const [kFrom, kTo] = zoneKeys(sign);
+  const cFrom = colorAtBloodRange(range, from);
+  const cTo = colorAtBloodRange(range, to);
+  const num = (value: number, onValue: (n: number) => void, label: string) => (
+    <label className="flex items-center gap-1 text-[10px] text-[#bdb6b4]">
+      {label}
+      <input
+        className="inp !h-7 !w-16 !p-1 text-right"
+        type="number"
+        min={0}
+        max={100}
+        step={0.5}
+        value={value}
+        onChange={(e) => onValue(clamp(Number(e.target.value) || 0, 0, 100))}
+      />
+      %
+    </label>
+  );
+  return (
+    <div className="space-y-1.5 border border-white/15 bg-black/10 p-2 text-[11px] text-[#ded8d6]">
+      <div className="font-bold uppercase tracking-wide">Допустимо для {isMinus ? "−" : "+"} · {Math.round((to - from) * 10) / 10}% спектра</div>
+      <div className="flex flex-wrap items-center gap-3">
+        {num(from, (n) => onChange({ [kFrom]: Math.min(n, to) }), "от")}
+        {num(to, (n) => onChange({ [kTo]: Math.max(n, from) }), "до")}
+      </div>
+      <div className="flex items-center gap-2">
+        <i className="h-4 flex-1 border border-white/30" style={{ background: `linear-gradient(90deg, ${cFrom}, ${cTo})` }} />
+        <span className="font-mono text-[10px] text-[#aaa3a1]">{cFrom.toUpperCase()} → {cTo.toUpperCase()}</span>
       </div>
     </div>
   );
@@ -140,8 +211,10 @@ export function SpeciesDialog({
     start: bloodColorForLevel(legacySpecies, `${grade}-`),
     end: bloodColorForLevel(legacySpecies, `${grade}+`),
     direction: "forward",
-    minusPosition: 0,
-    plusPosition: 100,
+    minusFrom: 0,
+    minusTo: 50,
+    plusFrom: 50,
+    plusTo: 100,
   });
   const ranges: Record<BloodGrade, BloodColorRange> = {
     R: s.bloodRanges?.R ?? legacyRange("R"),
@@ -150,7 +223,6 @@ export function SpeciesDialog({
   };
   const setRange = (grade: BloodGrade, patch: Partial<BloodColorRange>) =>
     set({ bloodRanges: { ...ranges, [grade]: { ...ranges[grade], ...patch } } });
-  const previewSpecies: Species = { ...s, bloodRanges: ranges };
   return (
     <Modal
       wide
@@ -211,27 +283,43 @@ export function SpeciesDialog({
         <Section>Цветовые спектры насыщенности</Section>
         <div className="sm:col-span-2 border border-[#5b5b5b] bg-[#2b2b2b] p-3">
           <div className="mb-2 text-[12px] leading-relaxed text-[#c5bfbd]">
-            Для каждой градации настрой собственный диапазон между <b>любыми двумя цветами</b> — например, от жёлтого до синего.
-            Цвета внутри него смешиваются по цветовому кругу, а положения «−» и «+» можно поставить в любую точку диапазона.
-            Направление позволяет выбрать, через какие оттенки пройдёт переход.
+            Для каждой градации (R, RE, E) задай спектр между <b>любыми двумя цветами</b>. Знаки «−» и «+» — это не точки, а <b>участки спектра</b>:
+            по умолчанию «−» охватывает первую половину, «+» — вторую. Персонаж с такой насыщенностью получает цвет крови, случайно выбранный
+            внутри своего участка. Границы каждой зоны можно тянуть мышью (левая, правая или вся зона целиком) либо вводить числами; зоны могут пересекаться.
           </div>
           <div className="grid grid-cols-1 gap-4">
             {(["R", "RE", "E"] as const).map((grade) => {
               const range = ranges[grade];
-              const minusColor = colorAtBloodRange(range, range.minusPosition);
-              const plusColor = colorAtBloodRange(range, range.plusPosition);
               return (
                 <div key={grade} className="space-y-3 border border-[#56504f] bg-[#33302f] p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="text-[14px] font-bold uppercase tracking-[0.12em] text-[#f0c4c0]">Градация {grade}</div>
-                    <button
-                      type="button"
-                      className="btn btn-sm"
-                      onClick={() => setRange(grade, { minusPosition: 0, plusPosition: 100 })}
-                      title="Поставить «−» в начало, а «+» в конец спектра"
-                    >
-                      Захватить весь спектр
-                    </button>
+                    <div className="flex flex-wrap gap-1.5">
+                      <button
+                        type="button"
+                        className="btn btn-sm"
+                        onClick={() => setRange(grade, { minusFrom: 0, minusTo: 50, plusFrom: 50, plusTo: 100 })}
+                        title="«−» берёт первую половину спектра, «+» — вторую"
+                      >
+                        Пополам: − | +
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-sm"
+                        onClick={() => setRange(grade, { minusFrom: 50, minusTo: 100, plusFrom: 0, plusTo: 50 })}
+                        title="«−» берёт вторую половину спектра, «+» — первую"
+                      >
+                        Пополам: + | −
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-sm"
+                        onClick={() => setRange(grade, { minusFrom: 0, minusTo: 100, plusFrom: 0, plusTo: 100 })}
+                        title="Оба знака используют весь спектр"
+                      >
+                        Весь спектр обоим
+                      </button>
+                    </div>
                   </div>
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                     <label className="text-[10px] text-[#bdb6b4]">
@@ -260,47 +348,15 @@ export function SpeciesDialog({
                   <SpectrumBar range={range} onChange={(patch) => setRange(grade, patch)} />
 
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    {(["minus", "plus"] as const).map((kind) => {
-                      const isMinus = kind === "minus";
-                      const pos = isMinus ? range.minusPosition : range.plusPosition;
-                      const col = isMinus ? minusColor : plusColor;
-                      const key = isMinus ? "minusPosition" : "plusPosition";
-                      return (
-                        <div key={kind} className="block text-[11px] text-[#ded8d6]">
-                          <span className="flex items-center justify-between gap-2">
-                            <span>{grade}{isMinus ? "−" : "+"} · положение в спектре</span>
-                            <span className="flex items-center gap-1">
-                              <input
-                                className="inp !h-7 !w-16 !p-1 text-right"
-                                type="number"
-                                min={0}
-                                max={100}
-                                step={0.5}
-                                value={pos}
-                                onChange={(e) => setRange(grade, { [key]: clamp(Number(e.target.value) || 0, 0, 100) })}
-                              />
-                              <b>%</b>
-                            </span>
-                          </span>
-                          <input className="inp mt-1 !p-0" type="range" min={0} max={100} step={0.5} value={pos} onChange={(e) => setRange(grade, { [key]: Number(e.target.value) })} />
-                          <span className="mt-1 flex items-center gap-2">
-                            <i className="h-5 w-10 rounded border border-white/30" style={{ background: col }} />
-                            <span className="font-mono text-[10px] text-[#aaa3a1]">{col.toUpperCase()}</span>
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                  <div className="grid grid-cols-2 gap-1 text-[10px] uppercase">
-                    <div className="border border-white/20 p-1"><span className="mb-1 block">Итог {grade}−</span><div className="h-5" style={{ background: bloodColorForLevel(previewSpecies, `${grade}-`) }} /></div>
-                    <div className="border border-white/20 p-1"><span className="mb-1 block">Итог {grade}+</span><div className="h-5" style={{ background: bloodColorForLevel(previewSpecies, `${grade}+`) }} /></div>
+                    <ZoneInputs sign="minus" range={range} onChange={(patch) => setRange(grade, patch)} />
+                    <ZoneInputs sign="plus" range={range} onChange={(patch) => setRange(grade, patch)} />
                   </div>
                 </div>
               );
             })}
           </div>
           <div className="mt-3 text-[10px] leading-relaxed text-[#9e9795]">
-            Пример: выбери жёлтый в начале и синий в конце, затем поставь R− на 15%, а R+ на 85%. Тогда обе насыщенности получат разные оттенки из одного непрерывного спектра. Знак «+» больше не обязан просто осветлять, а «−» — затемнять: решают выбранные тобой позиции.
+            Пример: от жёлтого до синего. R− = 0–50% (жёлтый → зелёный), R+ = 50–100% (голубой → синий). Хочешь уже — сузь зону вручную, например R+ = 70–90%.
           </div>
         </div>
         <Field label="Расы внутри вида (каждая с новой строки)" className="sm:col-span-2">

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { BLOOD_LEVELS, SCENT_TRAITS } from "./data";
 import type { AppState, CharDraft, Component, Sentiment, SocialRelationType } from "./types";
-import { bloodColorForLevel, descendantsOf, fullName, maxParentsFor, normColor, plateBackground, primarySpeciesId, spectrumTones, textOn, uid } from "./utils";
+import { bloodColorForLevel, bloodZoneForLevel, bloodZoneTones, descendantsOf, fullName, maxParentsFor, normColor, plateBackground, primarySpeciesId, textOn, uid } from "./utils";
 import { Field, NumberInput, Section, TraitChips } from "./ui";
 
 type Set = (patch: Partial<CharDraft>) => void;
@@ -283,9 +283,9 @@ export function StatsFields({ d, set, state }: { d: CharDraft; set: Set; state: 
       <Field label="Основной цвет">
         <input className="inp" type="color" value={normColor(d.color)} onChange={(e) => set({ color: e.target.value })} />
       </Field>
-      <Field label={`Спектр градации ${d.blood} · выбрать оттенок`}>
+      <Field label={`Допустимые цвета ${d.blood}${(() => { const z = bloodZoneForLevel(mainSp, d.blood)?.zone; return z ? ` · ${z.from}–${z.to}% спектра` : ""; })()} · выбрать оттенок`}>
         <div className="flex flex-wrap gap-1.5">
-          {spectrumTones(bloodColorForLevel(mainSp, d.blood)).map((tone) => (
+          {bloodZoneTones(mainSp, d.blood).map((tone) => (
             <button key={tone} type="button" className="h-6 w-6 border border-white/40" title={tone} style={{ background: tone, outline: d.color.toLowerCase() === tone.toLowerCase() ? "2px solid white" : "none", outlineOffset: 1 }} onClick={() => set({ color: tone, color2: d.gradient ? d.color2 : tone })} />
           ))}
         </div>

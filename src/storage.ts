@@ -24,8 +24,12 @@ function fixSpecies(raw: any[]): Species[] {
         end: normColor(range.end, r.bloodColor || d.bloodColor),
         direction: range.direction === "backward" ? "backward" : "forward",
         fullTurn: range.fullTurn === true,
-        minusPosition: clamp(Number(range.minusPosition ?? 0), 0, 100),
-        plusPosition: clamp(Number(range.plusPosition ?? 100), 0, 100),
+        // Старые сохранения хранили одну точку; новый формат — допустимый участок спектра.
+        // По умолчанию «−» охватывает первую половину спектра, «+» — вторую.
+        minusFrom: clamp(Number(range.minusFrom ?? 0), 0, 100),
+        minusTo: clamp(Number(range.minusTo ?? 50), 0, 100),
+        plusFrom: clamp(Number(range.plusFrom ?? 50), 0, 100),
+        plusTo: clamp(Number(range.plusTo ?? 100), 0, 100),
       }]];
     })) : undefined;
     return {
