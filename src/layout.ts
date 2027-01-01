@@ -248,6 +248,52 @@ export function computeLayout(chars: Character[], species: Species[]): Layout {
   // с основным персонажем. Партнёры другого года остаются в собственных рядах:
   // связь между ними будет нарисована отдельной межпоколенной линией.
   const partnerGroups: { hub: string; partners: string[] }[] = [];
+  // Цепочки партнёров одного поколения (X — A — B — Y): если у каждого не больше двух
+  // партнёров в этом же ряду, вся цепочка выстраивается в одну строку по порядку связей.
+  // Так никто из партнёров не выпадает из ряда и не уходит в отдельный обходной маршрут.
+  const sameGenNeighbors = (id: string) => (partnerAdjacency.get(id) || [])
+    .filter((other) => other !== id && generation.get(other) === generation.get(id));
+  const visitedChain = new Set<string>();
+  const columnStepChain = NODE_W + PARTNER_GAP;
+  chars.forEach((start) => {
+    if (visitedChain.has(start.id) || sameGenNeighbors(start.id).length === 0) return;
+
+    const component: string[] = [];
+    const stack = [start.id];
+    visitedChain.add(start.id);
+    while (stack.length) {
+      const id = stack.pop()!;
+      component.push(id);
+      sameGenNeighbors(id).forEach((other) => {
+        if (!visitedChain.has(other)) {
+          visitedChain.add(other);
+          stack.push(other);
+        }
+      });
+    }
+
+    const edgeCount = component.reduce((sum, id) => sum + sameGenNeighbors(id).length, 0) / 2;
+    const isChain = component.every((id) => sameGenNeighbors(id).length <= 2) && edgeCount === component.length - 1;
+    if (!isChain || component.some((id) => assigned.has(id))) return;
+
+    // Начинаем с конца цепочки, который раньше стоит в списке персонажей.
+    const ends = component
+      .filter((id) => sameGenNeighbors(id).length === 1)
+      .sort((a, b) => order.get(a)! - order.get(b)!);
+    if (ends.length === 0) return;
+    const sequence: string[] = [];
+    let current: string | undefined = ends[0];
+    while (current !== undefined) {
+      const currentId: string = current;
+      sequence.push(currentId);
+      current = sameGenNeighbors(currentId).find((id) => !sequence.includes(id));
+    }
+
+    const offsets: Record<string, { x: number; y: number }> = {};
+    sequence.forEach((id, index) => { offsets[id] = { x: columnStepChain * index, y: 0 }; });
+    makeBlock(sequence, offsets, NODE_W * sequence.length + PARTNER_GAP * (sequence.length - 1), NODE_H);
+  });
+
   const hubs = chars
     .map((character) => ({ id: character.id, partners: (partnerAdjacency.get(character.id) || []).filter((id) => id !== character.id) }))
     .filter((item) => item.partners.length >= 2)
@@ -611,12 +657,22 @@ export function computeLayout(chars: Character[], species: Species[]): Layout {
     partners.forEach((partnerId) => {
       groupedPairKeys.add(pairKey(hub, partnerId));
       linkBuilders.push(() => {
-        const left = xOf(partnerId) < xOf(hub) ? partnerId : hub;
-        const right = left === hub ? partnerId : hub;
-        return {
-          a: hub, b: partnerId, segments: [], dashed: false, grouped: true,
-          plus: { x: (xOf(left) + NODE_W + xOf(right)) / 2, y: yOf(partnerId) + LABEL_H + PLATE_H / 2 },
-        };
+        const segments: Seg[] = [];
+        if (Math.abs(yOf(hub) - yOf(partnerId)) < 1) {
+          // Партнёр в том же ряду: короткая горизонталь между карточками с «+».
+          const left = xOf(partnerId) < xOf(hub) ? partnerId : hub;
+          const right = left === hub ? partnerId : hub;
+          const y = yOf(hub) + LABEL_H + PLATE_H / 2;
+          pushSeg(segments, xOf(left) + NODE_W, y, xOf(right), y);
+        } else {
+          // Партнёр во втором ряду: уголок от его сбоку-карточки к низу основного персонажа.
+          const partnerY = yOf(partnerId) + LABEL_H + PLATE_H / 2;
+          const edgeX = xOf(partnerId) < xOf(hub) ? xOf(partnerId) + NODE_W : xOf(partnerId);
+          const hubCx = centerX(hub);
+          pushSeg(segments, edgeX, partnerY, hubCx, partnerY);
+          pushSeg(segments, hubCx, partnerY, hubCx, bottomOf(hub));
+        }
+        return { a: hub, b: partnerId, segments, dashed: false, grouped: true, plus: plusOnLongest(segments) };
       });
     });
   });
